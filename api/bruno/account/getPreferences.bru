@@ -1,0 +1,19 @@
+meta {
+  name: The caller's own sidebar and Home arrangement in this workspace
+  type: http
+  seq: 138
+}
+
+get {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}/preferences
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+docs {
+  Empty lists when the caller never chose anything. Nobody else can read them.
+}

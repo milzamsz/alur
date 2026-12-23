@@ -1,0 +1,27 @@
+meta {
+  name: Add a webhook
+  type: http
+  seq: 313
+}
+
+post {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}/webhooks
+  body: json
+  auth: bearer
+}
+
+headers {
+  Content-Type: application/json
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {}
+}
+
+docs {
+  Every chosen event (none chosen means all) is posted as JSON to the address, signed in X-Alur-Signature (sha256= and the hex HMAC-SHA256 of the body with the secret). The address must be https and must not lead to a private network. The secret is in this answer only. A workspace has at most 20.
+}

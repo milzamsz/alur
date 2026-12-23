@@ -1,0 +1,29 @@
+meta {
+  name: Edit a page
+  type: http
+  seq: 122
+}
+
+patch {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}/pages/{{id}}
+  body: json
+  auth: bearer
+}
+
+headers {
+  Content-Type: application/json
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {
+    "base_version": 1
+  }
+}
+
+docs {
+  base_version is the version the editor started from. A stale one is a 409 and changes nothing. A change to the title or text adds a version to the history.
+}

@@ -1,0 +1,19 @@
+meta {
+  name: What the workspace lets the assistant do
+  type: http
+  seq: 54
+}
+
+get {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}/ai/settings
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+docs {
+  Every member may read it. A workspace that never chose has everything on.
+}

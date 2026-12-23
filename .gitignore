@@ -1,0 +1,9 @@
+.openapi.base.yaml
+collab/node_modules
+*.actual.png
+*.cdx.json
+
+# varlock
+/node_modules/
+/.env.local
+/.env.*.local

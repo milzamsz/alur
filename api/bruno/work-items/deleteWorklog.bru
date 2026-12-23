@@ -1,0 +1,19 @@
+meta {
+  name: Remove a log of time
+  type: http
+  seq: 276
+}
+
+delete {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}/projects/{{ref}}/work-items/{{seq}}/worklogs/{{id}}
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+docs {
+  Its author or a project admin.
+}

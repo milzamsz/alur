@@ -1,0 +1,26 @@
+meta {
+  name: What the consent page shows for an authorization request
+  type: http
+  seq: 17
+}
+
+get {
+  url: {{baseUrl}}/api/v2/oauth/info
+  body: none
+  auth: bearer
+}
+
+params:query {
+  client_id: example
+  redirect_uri: example
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+docs {
+  A cookie session only, never an API token. The redirect_uri must match one registered for the client exactly.
+
+  This call needs a browser session, not a token: sign in to the web app instead of using the token variable.
+}

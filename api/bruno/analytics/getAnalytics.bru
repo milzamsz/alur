@@ -1,0 +1,30 @@
+meta {
+  name: Measure work items and slice the numbers
+  type: http
+  seq: 68
+}
+
+get {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}/analytics
+  body: none
+  auth: bearer
+}
+
+params:query {
+  ~measure: example
+  ~date: example
+  ~from: example
+  ~to: example
+  ~slice: example
+  ~segment: example
+  ~projects: example
+  ~q: example
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+docs {
+  Counts, effort (the sum of estimate points) and the time work took (median, mean and percentiles in days), over the projects the caller can see. A work item with several assignees, labels or modules counts once in each. Archived and deleted work does not count. Time slices are in UTC.
+}

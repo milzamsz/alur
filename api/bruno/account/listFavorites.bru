@@ -1,0 +1,19 @@
+meta {
+  name: What the caller starred and may still open, in the order they placed it, with their folders
+  type: http
+  seq: 90
+}
+
+get {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}/favorites
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+docs {
+  At most 100. Starred items of projects the caller can no longer see, archived items, and wiki pages for a guest are left out. Private to the caller.
+}

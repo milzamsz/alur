@@ -1,0 +1,19 @@
+meta {
+  name: Throw one of the caller's drafts away
+  type: http
+  seq: 87
+}
+
+delete {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}/drafts/{{id}}
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+docs {
+  A draft that is not the caller's answers 404.
+}

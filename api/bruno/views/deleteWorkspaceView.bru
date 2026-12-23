@@ -1,0 +1,19 @@
+meta {
+  name: Remove a view of the whole workspace
+  type: http
+  seq: 310
+}
+
+delete {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}/views/{{id}}
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+docs {
+  The owner, or a workspace owner or admin for a shared view.
+}

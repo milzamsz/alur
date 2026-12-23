@@ -1,0 +1,29 @@
+meta {
+  name: Put a work item in a cycle, or take it out
+  type: http
+  seq: 253
+}
+
+put {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}/projects/{{ref}}/work-items/{{seq}}/cycle
+  body: json
+  auth: bearer
+}
+
+headers {
+  Content-Type: application/json
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {
+    "cycle_id": "00000000-0000-0000-0000-000000000000"
+  }
+}
+
+docs {
+  cycle_id null takes the item out of its cycle.
+}

@@ -1,0 +1,15 @@
+meta {
+  name: Revoke a pending invitation
+  type: http
+  seq: 110
+}
+
+delete {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}/invitations/{{id}}
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}

@@ -1,0 +1,19 @@
+meta {
+  name: Whether GitHub is set up for the workspace
+  type: http
+  seq: 106
+}
+
+get {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}/integrations/github
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+docs {
+  Owners and admins only. webhook_path is where a repository webhook sends events; GitHub needs the site address in front of it. The secret is not shown here.
+}

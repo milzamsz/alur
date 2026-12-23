@@ -1,0 +1,31 @@
+meta {
+  name: Create an API token bound to one workspace
+  type: http
+  seq: 29
+}
+
+post {
+  url: {{baseUrl}}/api/v2/tokens
+  body: json
+  auth: bearer
+}
+
+headers {
+  Content-Type: application/json
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {
+    "name": "example",
+    "scope": "read",
+    "workspace": "example"
+  }
+}
+
+docs {
+  The secret is returned once, here, and never again.
+}

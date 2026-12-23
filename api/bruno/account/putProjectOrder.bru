@@ -1,0 +1,31 @@
+meta {
+  name: Set the order of the project list
+  type: http
+  seq: 143
+}
+
+put {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}/project-order
+  body: json
+  auth: bearer
+}
+
+headers {
+  Content-Type: application/json
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {
+    "ids": [
+      "00000000-0000-0000-0000-000000000000"
+    ]
+  }
+}
+
+docs {
+  Private to the caller. Ids that are not projects of the workspace are ignored.
+}

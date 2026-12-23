@@ -1,0 +1,25 @@
+meta {
+  name: Edit a comment (its author)
+  type: http
+  seq: 245
+}
+
+patch {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}/projects/{{ref}}/work-items/{{seq}}/comments/{{id}}
+  body: json
+  auth: bearer
+}
+
+headers {
+  Content-Type: application/json
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {
+    "body": "example"
+  }
+}

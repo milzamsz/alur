@@ -1,0 +1,30 @@
+meta {
+  name: Note that the caller opened a work item, page or project
+  type: http
+  seq: 288
+}
+
+post {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}/recents
+  body: json
+  auth: bearer
+}
+
+headers {
+  Content-Type: application/json
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {
+    "id": "00000000-0000-0000-0000-000000000000",
+    "kind": "work_item"
+  }
+}
+
+docs {
+  Opening it again moves it to the top. The caller's newest 50 are kept. Allowed in a read-only workspace.
+}

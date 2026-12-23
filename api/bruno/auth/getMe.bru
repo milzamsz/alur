@@ -1,0 +1,15 @@
+meta {
+  name: The signed-in person
+  type: http
+  seq: 15
+}
+
+get {
+  url: {{baseUrl}}/api/v2/me
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}

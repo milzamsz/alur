@@ -1,0 +1,27 @@
+meta {
+  name: Change a saved view
+  type: http
+  seq: 226
+}
+
+patch {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}/projects/{{ref}}/views/{{id}}
+  body: json
+  auth: bearer
+}
+
+headers {
+  Content-Type: application/json
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {}
+}
+
+docs {
+  The owner may, and a project admin may change a shared view that is not theirs. Making a view shared needs edit access.
+}

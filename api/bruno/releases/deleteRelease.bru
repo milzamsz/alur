@@ -1,0 +1,19 @@
+meta {
+  name: Delete a release
+  type: http
+  seq: 198
+}
+
+delete {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}/projects/{{ref}}/releases/{{id}}
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+docs {
+  Its work items stay.
+}

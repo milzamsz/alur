@@ -1,0 +1,19 @@
+meta {
+  name: Remove a model
+  type: http
+  seq: 52
+}
+
+delete {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}/ai/providers/{{id}}
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+docs {
+  If it was the default, the oldest of those left takes over. Owners and admins only.
+}

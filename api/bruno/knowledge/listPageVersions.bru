@@ -1,0 +1,15 @@
+meta {
+  name: Version history of a page, newest first
+  type: http
+  seq: 133
+}
+
+get {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}/pages/{{id}}/versions
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}

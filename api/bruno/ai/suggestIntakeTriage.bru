@@ -1,0 +1,19 @@
+meta {
+  name: Advice on triaging an intake request
+  type: http
+  seq: 170
+}
+
+post {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}/projects/{{ref}}/intake/{{id}}/ai/suggest
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+docs {
+  A priority, and work items of the project the request may repeat (only ones that really exist). It decides nothing.
+}

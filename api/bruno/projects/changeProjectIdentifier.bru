@@ -1,0 +1,29 @@
+meta {
+  name: Change the project identifier
+  type: http
+  seq: 161
+}
+
+put {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}/projects/{{ref}}/identifier
+  body: json
+  auth: bearer
+}
+
+headers {
+  Content-Type: application/json
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {
+    "identifier": "example"
+  }
+}
+
+docs {
+  The old identifier keeps working as an alias, so existing work item keys still open.
+}

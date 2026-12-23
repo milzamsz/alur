@@ -1,0 +1,29 @@
+meta {
+  name: Move the unfinished work of a cycle to another cycle
+  type: http
+  seq: 158
+}
+
+post {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}/projects/{{ref}}/cycles/{{id}}/rollover
+  body: json
+  auth: bearer
+}
+
+headers {
+  Content-Type: application/json
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {
+    "to_cycle_id": "00000000-0000-0000-0000-000000000000"
+  }
+}
+
+docs {
+  Work items that are not completed or cancelled move; each gets an activity entry. Needs edit access to the project.
+}

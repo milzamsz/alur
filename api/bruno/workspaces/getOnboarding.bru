@@ -1,0 +1,22 @@
+meta {
+  name: How far along a new workspace is
+  type: http
+  seq: 118
+}
+
+get {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}/onboarding
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+docs {
+  Counted from what exists (projects, work items, invitations), never from what a browser says it did. Only
+  owners and admins see a checklist; for anyone else `visible` is false and there are no steps. A workspace is
+  activated when it has a project, five work items and a colleague invited; the moment is recorded the first
+  time it is seen and does not change.
+}

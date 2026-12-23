@@ -1,0 +1,19 @@
+meta {
+  name: Confirm that a file was uploaded
+  type: http
+  seq: 128
+}
+
+post {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}/pages/{{id}}/files/{{file}}/complete
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+docs {
+  Only whoever asked for the upload may complete it, once, after the bytes reached the storage at the announced size. The url in the answer is what the page text points at.
+}

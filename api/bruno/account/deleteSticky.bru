@@ -1,0 +1,15 @@
+meta {
+  name: Throw one of the caller's notes away
+  type: http
+  seq: 292
+}
+
+delete {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}/stickies/{{id}}
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}

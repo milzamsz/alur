@@ -1,0 +1,29 @@
+meta {
+  name: Change a person's workspace role
+  type: http
+  seq: 113
+}
+
+patch {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}/members/{{user}}
+  body: json
+  auth: bearer
+}
+
+headers {
+  Content-Type: application/json
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {
+    "role": "owner"
+  }
+}
+
+docs {
+  Only owners and admins. The last owner cannot be demoted.
+}

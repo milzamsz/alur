@@ -1,0 +1,26 @@
+meta {
+  name: Relate this work item to another
+  type: http
+  seq: 270
+}
+
+post {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}/projects/{{ref}}/work-items/{{seq}}/relations
+  body: json
+  auth: bearer
+}
+
+headers {
+  Content-Type: application/json
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {
+    "target": "example",
+    "type": "blocks"
+  }
+}

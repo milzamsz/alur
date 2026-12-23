@@ -1,0 +1,19 @@
+meta {
+  name: How a page is shared
+  type: http
+  seq: 131
+}
+
+get {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}/pages/{{id}}/sharing
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+docs {
+  Anyone who may read the page sees whether it is locked or restricted and whether they may change it. Only the page's managers (its author, and the workspace owners and admins) see the list of people.
+}

@@ -1,0 +1,27 @@
+meta {
+  name: Plan a release
+  type: http
+  seq: 197
+}
+
+post {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}/projects/{{ref}}/releases
+  body: json
+  auth: bearer
+}
+
+headers {
+  Content-Type: application/json
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {}
+}
+
+docs {
+  Needs edit access to the project. Names are unique in the project, ignoring case.
+}

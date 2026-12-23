@@ -1,0 +1,15 @@
+meta {
+  name: Web links kept on a work item, oldest first
+  type: http
+  seq: 257
+}
+
+get {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}/projects/{{ref}}/work-items/{{seq}}/links
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}

@@ -1,0 +1,31 @@
+meta {
+  name: Allow a file to be attached to a question for the assistant
+  type: http
+  seq: 42
+}
+
+post {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}/ai/attachments
+  body: json
+  auth: bearer
+}
+
+headers {
+  Content-Type: application/json
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {
+    "content_type": "example",
+    "filename": "example",
+    "size": 1
+  }
+}
+
+docs {
+  An image (png, jpeg, gif, webp) or a PDF, up to 10 MB. The answer says where to send the bytes; then confirm with the complete call, then pass the id as attachment_ids when asking. 503 when the server has no storage.
+}

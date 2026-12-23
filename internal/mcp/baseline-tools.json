@@ -1,0 +1,2701 @@
+{
+  "tools": [
+    {
+      "name": "add_comment",
+      "title": "Comment on a work item",
+      "description": "Adds a comment to a work item, for example a progress note or a link to a pull request. The creator and the assignees are notified. Needs a token with read and write access.",
+      "input_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "body": {
+            "description": "the comment text",
+            "type": "string"
+          },
+          "work_item": {
+            "description": "identifier such as ALUR-12, or the work item id",
+            "type": "string"
+          },
+          "workspace": {
+            "description": "slug of the workspace; leave empty for the workspace this token is bound to",
+            "type": "string"
+          }
+        },
+        "required": [
+          "work_item",
+          "body"
+        ],
+        "type": "object"
+      },
+      "access": "write",
+      "assistant": true
+    },
+    {
+      "name": "add_criteria",
+      "title": "Add acceptance criteria to a work item",
+      "description": "Appends acceptance criteria (a checklist that says when the item is done) to a work item, in the order given; each is at most 500 characters and an item keeps at most 50. They are advice: nothing about the item's state depends on them. Returns the criteria added and all of them. Needs a token with read and write access.",
+      "input_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "items": {
+            "description": "texts of the criteria to append, at most 500 characters each",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "work_item": {
+            "description": "identifier such as ALUR-12, or the work item id",
+            "type": "string"
+          },
+          "workspace": {
+            "description": "slug of the workspace; leave empty for the workspace this token is bound to",
+            "type": "string"
+          }
+        },
+        "required": [
+          "work_item",
+          "items"
+        ],
+        "type": "object"
+      },
+      "access": "write",
+      "assistant": true
+    },
+    {
+      "name": "add_customer_request",
+      "title": "Record a customer request",
+      "description": "Records that a customer asked for a work item or a module, in their words, optionally marked important. Give the customer id (from the customers of the workspace) and either work_item or module_id. The source is api. Needs a token with read and write access.",
+      "input_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "body": {
+            "description": "what the customer asked, in their words",
+            "type": "string"
+          },
+          "customer_id": {
+            "description": "id of the customer",
+            "type": "string"
+          },
+          "important": {
+            "description": "mark the request important",
+            "type": "boolean"
+          },
+          "module_id": {
+            "description": "id of the module, instead of a work item",
+            "type": "string"
+          },
+          "work_item": {
+            "description": "identifier such as ALUR-12, or the work item id",
+            "type": "string"
+          },
+          "workspace": {
+            "description": "slug of the workspace; leave empty for the workspace this token is bound to",
+            "type": "string"
+          }
+        },
+        "required": [
+          "customer_id"
+        ],
+        "type": "object"
+      },
+      "access": "write",
+      "assistant": true
+    },
+    {
+      "name": "add_relation",
+      "title": "Add a relation",
+      "description": "Relates work_item to other, both given by identifier such as ALUR-12. type is blocks (work_item blocks other), blocked_by (other blocks work_item), relates or duplicates (work_item duplicates other). A relation to itself, or one that already exists, fails with validation_failed; relates counts in both directions. The app does not check blocking cycles. Needs edit access to the item that blocks or duplicates. Returns the work item with its relations. Needs a token with read and write access.",
+      "input_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "other": {
+            "description": "identifier of the other work item, such as ALUR-13",
+            "type": "string"
+          },
+          "type": {
+            "description": "blocks, blocked_by, relates or duplicates",
+            "type": "string",
+            "enum": [
+              "blocks",
+              "blocked_by",
+              "relates",
+              "duplicates"
+            ]
+          },
+          "work_item": {
+            "description": "identifier such as ALUR-12, or the work item id",
+            "type": "string"
+          },
+          "workspace": {
+            "description": "slug of the workspace; leave empty for the workspace this token is bound to",
+            "type": "string"
+          }
+        },
+        "required": [
+          "work_item",
+          "other",
+          "type"
+        ],
+        "type": "object"
+      },
+      "access": "write",
+      "assistant": false
+    },
+    {
+      "name": "archive_project",
+      "title": "Archive a project",
+      "description": "Archives a project: it is marked archived and moves to the end of the project list. Nothing is deleted, work items can still be changed, and restore_project undoes it. Fails with validation_failed on confirm unless you pass confirm true. Only project admins and workspace owners and admins may use it. Recorded in the audit log. Needs a token with read and write access.",
+      "input_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "confirm": {
+            "description": "must be true to archive the project; never assume it",
+            "type": "boolean"
+          },
+          "project": {
+            "description": "project id, identifier (such as ALUR) or name",
+            "type": "string"
+          },
+          "workspace": {
+            "description": "slug of the workspace; leave empty for the workspace this token is bound to",
+            "type": "string"
+          }
+        },
+        "required": [
+          "project"
+        ],
+        "type": "object"
+      },
+      "access": "write",
+      "assistant": false
+    },
+    {
+      "name": "comment_on_pull_request",
+      "title": "Comment on a pull request",
+      "description": "Posts a comment on GitHub: on a line of a file (path and line) or on the pull request itself. It is sent as the user's own GitHub account when they linked one with access, otherwise by the GitHub App with a line naming the user. The user needs edit access to the repository's project. Needs a token with read and write access.",
+      "input_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "body": {
+            "description": "the comment in Markdown",
+            "type": "string"
+          },
+          "line": {
+            "description": "line number in the file for a line comment",
+            "type": "integer"
+          },
+          "number": {
+            "description": "the pull request number",
+            "type": "integer"
+          },
+          "path": {
+            "description": "file path for a line comment; leave empty to comment on the pull request itself",
+            "type": "string"
+          },
+          "repository": {
+            "description": "the repository as owner/name",
+            "type": "string"
+          },
+          "side": {
+            "description": "RIGHT (the new version, default) or LEFT (the old version)",
+            "type": "string"
+          },
+          "workspace": {
+            "description": "slug of the workspace; leave empty for the workspace this token is bound to",
+            "type": "string"
+          }
+        },
+        "required": [
+          "repository",
+          "number",
+          "body"
+        ],
+        "type": "object"
+      },
+      "access": "write",
+      "assistant": false
+    },
+    {
+      "name": "create_cycle",
+      "title": "Create a cycle",
+      "description": "Creates a cycle (sprint) in a project and returns it. Dates are YYYY-MM-DD; end_date must not be before start_date. Names are unique per project, ignoring case. Cycles may overlap, like in the app. Needs a token with read and write access.",
+      "input_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "description": {
+            "description": "details as plain text",
+            "type": "string"
+          },
+          "end_date": {
+            "description": "YYYY-MM-DD, not before start_date",
+            "type": "string"
+          },
+          "name": {
+            "description": "cycle name, at most 80 characters, unique in the project",
+            "type": "string"
+          },
+          "project": {
+            "description": "project id, identifier (such as ALUR) or name",
+            "type": "string"
+          },
+          "start_date": {
+            "description": "YYYY-MM-DD",
+            "type": "string"
+          },
+          "workspace": {
+            "description": "slug of the workspace; leave empty for the workspace this token is bound to",
+            "type": "string"
+          }
+        },
+        "required": [
+          "project",
+          "name",
+          "start_date",
+          "end_date"
+        ],
+        "type": "object"
+      },
+      "access": "write",
+      "assistant": false
+    },
+    {
+      "name": "create_cycles",
+      "title": "Create a run of cycles",
+      "description": "Creates count back-to-back cycles of length_days days each (1 to 52 cycles, 1 to 90 days), the first starting on first_start_date. They are named \"<name_prefix> 1\", \"<name_prefix> 2\" and so on. All or nothing: if any name is taken or any value is invalid no cycle is created. Returns the created cycles. Needs a token with read and write access.",
+      "input_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "count": {
+            "description": "number of cycles, 1 to 52",
+            "type": "integer"
+          },
+          "first_start_date": {
+            "description": "YYYY-MM-DD, the first day of the first cycle",
+            "type": "string"
+          },
+          "length_days": {
+            "description": "days per cycle, 1 to 90; 7 makes weekly cycles",
+            "type": "integer"
+          },
+          "name_prefix": {
+            "description": "cycles are named with this prefix and a number, for example Sprint gives Sprint 1, Sprint 2",
+            "type": "string"
+          },
+          "project": {
+            "description": "project id, identifier (such as ALUR) or name",
+            "type": "string"
+          },
+          "workspace": {
+            "description": "slug of the workspace; leave empty for the workspace this token is bound to",
+            "type": "string"
+          }
+        },
+        "required": [
+          "project",
+          "name_prefix",
+          "first_start_date",
+          "length_days",
+          "count"
+        ],
+        "type": "object"
+      },
+      "access": "write",
+      "assistant": false
+    },
+    {
+      "name": "create_label",
+      "title": "Create a label",
+      "description": "Creates a label in a project and returns it. Names are unique per project, ignoring case; a duplicate fails with validation_failed on name. color is a hex color such as #3b82f6; without a valid one the label gets grey. parent is the name of an existing label group, to file the label under it. group (single or multi) makes the label itself a group that other labels can be filed under; a group cannot have a parent. Needs a token with read and write access.",
+      "input_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "color": {
+            "description": "hex color such as #3b82f6; default grey",
+            "type": "string"
+          },
+          "group": {
+            "description": "Not available yet: a call that sets it is refused. single or multi: makes this label a group; a work item may carry one label of a single group",
+            "type": "string"
+          },
+          "name": {
+            "description": "label name, at most 40 characters, unique in the project",
+            "type": "string"
+          },
+          "parent": {
+            "description": "Not available yet: a call that sets it is refused. name of the label group to file this label under",
+            "type": "string"
+          },
+          "project": {
+            "description": "project id, identifier (such as ALUR) or name",
+            "type": "string"
+          },
+          "workspace": {
+            "description": "slug of the workspace; leave empty for the workspace this token is bound to",
+            "type": "string"
+          }
+        },
+        "required": [
+          "project",
+          "name"
+        ],
+        "type": "object"
+      },
+      "access": "write",
+      "assistant": false
+    },
+    {
+      "name": "create_milestone",
+      "title": "Create a milestone",
+      "description": "Creates a milestone at the end of a module's milestones and returns it. Without module the milestone belongs to the project itself. work_items puts work items into it (for a module milestone they are added to the module too); 1 to 200 items; an unknown or foreign item, or more than 200, fails with validation_failed and creates nothing. Needs a token with read and write access.",
+      "input_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "description": {
+            "description": "what the milestone delivers",
+            "type": "string"
+          },
+          "module": {
+            "description": "module id or name; leave empty to create a milestone of the project itself",
+            "type": "string"
+          },
+          "name": {
+            "description": "name of the milestone",
+            "type": "string"
+          },
+          "project": {
+            "description": "project id, identifier (such as ALUR) or name",
+            "type": "string"
+          },
+          "target_date": {
+            "description": "target date as YYYY-MM-DD",
+            "type": "string"
+          },
+          "work_items": {
+            "description": "identifiers of work items of the project to put into the milestone; a work item has one project milestone and one milestone per module",
+            "items": {
+              "type": "string"
+            },
+            "type": [
+              "null",
+              "array"
+            ]
+          },
+          "workspace": {
+            "description": "slug of the workspace; leave empty for the workspace this token is bound to",
+            "type": "string"
+          }
+        },
+        "required": [
+          "project",
+          "name"
+        ],
+        "type": "object"
+      },
+      "access": "write",
+      "assistant": false
+    },
+    {
+      "name": "create_module",
+      "title": "Create a module",
+      "description": "Creates a module in a project and returns it. Names are unique per project, ignoring case; a duplicate fails with validation_failed on name. lead is the email of a workspace member. Dates are YYYY-MM-DD and target_date must not be before start_date. Needs a token with read and write access.",
+      "input_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "description": {
+            "description": "details as plain text, one paragraph per line",
+            "type": "string"
+          },
+          "lead": {
+            "description": "Not available yet: a call that sets it is refused. email of the workspace member who leads the module",
+            "type": "string"
+          },
+          "name": {
+            "description": "module name, at most 80 characters, unique in the project",
+            "type": "string"
+          },
+          "project": {
+            "description": "project id, identifier (such as ALUR) or name",
+            "type": "string"
+          },
+          "start_date": {
+            "description": "Not available yet: a call that sets it is refused. YYYY-MM-DD",
+            "type": "string"
+          },
+          "target_date": {
+            "description": "Not available yet: a call that sets it is refused. YYYY-MM-DD",
+            "type": "string"
+          },
+          "workspace": {
+            "description": "slug of the workspace; leave empty for the workspace this token is bound to",
+            "type": "string"
+          }
+        },
+        "required": [
+          "project",
+          "name"
+        ],
+        "type": "object"
+      },
+      "access": "write",
+      "assistant": false
+    },
+    {
+      "name": "create_state",
+      "title": "Create a state",
+      "description": "Adds a workflow state to a project and returns it. group is backlog, unstarted, started, completed or cancelled and decides how progress is counted. Names are unique per project, ignoring case. Only project admins and workspace owners and admins may use it. Needs a token with read and write access.",
+      "input_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "color": {
+            "description": "hex color such as #3b82f6; default grey",
+            "type": "string"
+          },
+          "group": {
+            "description": "backlog, unstarted, started, completed or cancelled",
+            "type": "string",
+            "enum": [
+              "backlog",
+              "unstarted",
+              "started",
+              "completed",
+              "cancelled"
+            ]
+          },
+          "name": {
+            "description": "state name, at most 40 characters, unique in the project",
+            "type": "string"
+          },
+          "project": {
+            "description": "project id, identifier (such as ALUR) or name",
+            "type": "string"
+          },
+          "workspace": {
+            "description": "slug of the workspace; leave empty for the workspace this token is bound to",
+            "type": "string"
+          }
+        },
+        "required": [
+          "project",
+          "name",
+          "group"
+        ],
+        "type": "object"
+      },
+      "access": "write",
+      "assistant": false
+    },
+    {
+      "name": "create_work_item",
+      "title": "Create a work item",
+      "description": "Creates a work item in a project and returns it with its new identifier. Only title is required; the state defaults to the project's default state. State, labels, cycle and modules are given by name or id, assignees by email or id, estimate by label, value or id. Labels, assignees, cycle, modules and estimate are checked before anything is created. acceptance_criteria are created with the item; template fills the title, description and priority from a project template. Needs a token with read and write access.",
+      "input_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "acceptance_criteria": {
+            "description": "texts of acceptance criteria to create with the item (at most 500 characters each, 50 in all); created in the same step as the item",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "assignees": {
+            "description": "ids or emails of workspace members who can be given work in the project, or me; replaces the list. Someone who cannot be assigned is refused and nothing is written",
+            "items": {
+              "type": "string"
+            },
+            "type": [
+              "null",
+              "array"
+            ]
+          },
+          "cycle": {
+            "description": "cycle name or id of the project; none, an empty text or null takes the item out of its cycle. Needs cycles turned on",
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "description": {
+            "description": "details as plain text, one paragraph per line",
+            "type": "string"
+          },
+          "due_date": {
+            "description": "YYYY-MM-DD; none clears it",
+            "type": "string"
+          },
+          "estimate": {
+            "description": "a size from the project's estimate scale: its id, its label (such as M) or its value (such as 3); none clears it. Needs estimates turned on",
+            "type": [
+              "null",
+              "string",
+              "integer"
+            ]
+          },
+          "labels": {
+            "description": "label names (any case) or ids of the project; replaces the list, [] removes all. An unknown label is refused and nothing is written. Not together with add_labels or remove_labels",
+            "items": {
+              "type": "string"
+            },
+            "type": [
+              "null",
+              "array"
+            ]
+          },
+          "modules": {
+            "description": "module names or ids of the project; replaces the list, [] removes the item from all. Needs modules turned on",
+            "items": {
+              "type": "string"
+            },
+            "type": [
+              "null",
+              "array"
+            ]
+          },
+          "parent": {
+            "description": "identifier of the parent work item; none makes it a top level item",
+            "type": "string"
+          },
+          "priority": {
+            "description": "urgent, high, medium, low or none",
+            "type": "string",
+            "enum": [
+              "urgent",
+              "high",
+              "medium",
+              "low",
+              "none"
+            ]
+          },
+          "project": {
+            "description": "project id, identifier or name",
+            "type": "string"
+          },
+          "start_date": {
+            "description": "YYYY-MM-DD; none clears it",
+            "type": "string"
+          },
+          "state": {
+            "description": "state name or id of the project",
+            "type": "string"
+          },
+          "template": {
+            "description": "name or id of a template of the project, from list_templates: it gives the title when none is given, its text goes before any description given (a blank line between) and it gives the priority when none is given",
+            "type": "string"
+          },
+          "title": {
+            "description": "short summary, at most 300 characters",
+            "type": "string"
+          },
+          "workspace": {
+            "description": "slug of the workspace; leave empty for the workspace this token is bound to",
+            "type": "string"
+          }
+        },
+        "required": [
+          "project"
+        ],
+        "type": "object"
+      },
+      "access": "write",
+      "assistant": true
+    },
+    {
+      "name": "create_work_items",
+      "title": "Create work items in a batch",
+      "description": "Creates up to 100 work items in one project, in order, with the fields of create_work_item. Not atomic: every item gets its own result in items, {\"ok\":true,\"identifier\":...} or {\"ok\":false,\"error\":{...}}, and a failed item does not stop the rest. Give an item a ref (any text, unique in the call) so later items can name it as parent_ref; parent is the identifier of an existing work item instead. parent_ref must point to an earlier item that was created. Needs a token with read and write access.",
+      "input_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "items": {
+            "description": "1 to 100 work items",
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "assignees": {
+                  "description": "ids or emails of workspace members who can be given work in the project, or me; replaces the list. Someone who cannot be assigned is refused and nothing is written",
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": [
+                    "null",
+                    "array"
+                  ]
+                },
+                "cycle": {
+                  "description": "cycle name or id of the project; none, an empty text or null takes the item out of its cycle. Needs cycles turned on",
+                  "type": [
+                    "null",
+                    "string"
+                  ]
+                },
+                "description": {
+                  "description": "details as plain text, one paragraph per line",
+                  "type": "string"
+                },
+                "due_date": {
+                  "description": "YYYY-MM-DD; none clears it",
+                  "type": "string"
+                },
+                "estimate": {
+                  "description": "a size from the project's estimate scale: its id, its label (such as M) or its value (such as 3); none clears it. Needs estimates turned on",
+                  "type": [
+                    "null",
+                    "string",
+                    "integer"
+                  ]
+                },
+                "labels": {
+                  "description": "label names (any case) or ids of the project; replaces the list, [] removes all. An unknown label is refused and nothing is written. Not together with add_labels or remove_labels",
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": [
+                    "null",
+                    "array"
+                  ]
+                },
+                "modules": {
+                  "description": "module names or ids of the project; replaces the list, [] removes the item from all. Needs modules turned on",
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": [
+                    "null",
+                    "array"
+                  ]
+                },
+                "parent": {
+                  "description": "identifier of the parent work item; none makes it a top level item",
+                  "type": "string"
+                },
+                "parent_ref": {
+                  "description": "ref of an earlier item of this call to use as parent; instead of parent",
+                  "type": "string"
+                },
+                "priority": {
+                  "description": "urgent, high, medium, low or none",
+                  "type": "string",
+                  "enum": [
+                    "urgent",
+                    "high",
+                    "medium",
+                    "low",
+                    "none"
+                  ]
+                },
+                "ref": {
+                  "description": "a name for this item, unique in the call, so later items can use it as parent_ref",
+                  "type": "string"
+                },
+                "start_date": {
+                  "description": "YYYY-MM-DD; none clears it",
+                  "type": "string"
+                },
+                "state": {
+                  "description": "state name or id of the project",
+                  "type": "string"
+                },
+                "title": {
+                  "description": "short summary, at most 300 characters",
+                  "type": "string"
+                }
+              },
+              "type": "object"
+            },
+            "type": [
+              "null",
+              "array"
+            ]
+          },
+          "project": {
+            "description": "project id, identifier (such as ALUR) or name",
+            "type": "string"
+          },
+          "workspace": {
+            "description": "slug of the workspace; leave empty for the workspace this token is bound to",
+            "type": "string"
+          }
+        },
+        "required": [
+          "project",
+          "items"
+        ],
+        "type": "object"
+      },
+      "access": "write",
+      "assistant": false
+    },
+    {
+      "name": "decide_intake",
+      "title": "Decide on an intake request",
+      "description": "Triage a work item: accept moves a pending intake request into the project's default state (with an optional priority, which some projects require); decline closes it as cancelled; duplicate closes it as a duplicate of duplicate_of and moves its attachments, pull request links, customer requests and followers there; snooze hides a pending request until snooze_until (RFC 3339) or, with until_activity, until something happens to it; unsnooze shows it again. The optional comment is posted on the item and, for requests from the public form, shown to the requester. Needs a token with read and write access.",
+      "input_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "action": {
+            "description": "accept, decline, duplicate, snooze or unsnooze",
+            "type": "string"
+          },
+          "comment": {
+            "description": "optional comment about the decision",
+            "type": "string"
+          },
+          "duplicate_of": {
+            "description": "with duplicate: identifier of the work item to keep",
+            "type": "string"
+          },
+          "priority": {
+            "description": "with accept: urgent, high, medium, low or none",
+            "type": "string"
+          },
+          "snooze_until": {
+            "description": "with snooze: RFC 3339 time to show the request again",
+            "type": "string"
+          },
+          "until_activity": {
+            "description": "with snooze: hide until new activity instead of until a time",
+            "type": "boolean"
+          },
+          "work_item": {
+            "description": "identifier such as ALUR-12, or the work item id",
+            "type": "string"
+          },
+          "workspace": {
+            "description": "slug of the workspace; leave empty for the workspace this token is bound to",
+            "type": "string"
+          }
+        },
+        "required": [
+          "work_item",
+          "action"
+        ],
+        "type": "object"
+      },
+      "access": "write",
+      "assistant": true
+    },
+    {
+      "name": "decide_triage_suggestion",
+      "title": "Accept or dismiss a triage suggestion",
+      "description": "Accepts a pending triage suggestion, which applies it (adds the assignee, label or module, marks a pending intake request as a duplicate, or relates the items), or dismisses it. The user needs edit rights on the work item. Needs a token with read and write access.",
+      "input_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "accept": {
+            "description": "true accepts and applies the suggestion, false dismisses it",
+            "type": "boolean"
+          },
+          "suggestion": {
+            "description": "id of the suggestion, from get_triage_suggestions",
+            "type": "string"
+          },
+          "workspace": {
+            "description": "slug of the workspace; leave empty for the workspace this token is bound to",
+            "type": "string"
+          }
+        },
+        "required": [
+          "suggestion",
+          "accept"
+        ],
+        "type": "object"
+      },
+      "access": "write",
+      "assistant": true
+    },
+    {
+      "name": "delegate_work_item",
+      "title": "Delegate a work item to an agent",
+      "description": "Makes an mcp agent the delegate of a work item: the assignees stay its owners and the agent carries it out. An empty agent takes the item back and stops the open run. Coding agents (which start a run on a machine of the workspace) are delegated by people in alur.work, or by loops that may start agent runs. Needs a token with read and write access.",
+      "input_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "agent": {
+            "description": "agent id or name; leave empty to take the item back from its delegate",
+            "type": "string"
+          },
+          "instructions": {
+            "description": "extra instructions for the coding agent",
+            "type": "string"
+          },
+          "work_item": {
+            "description": "identifier such as ALUR-12, or the work item id",
+            "type": "string"
+          },
+          "workspace": {
+            "description": "slug of the workspace; leave empty for the workspace this token is bound to",
+            "type": "string"
+          }
+        },
+        "required": [
+          "work_item"
+        ],
+        "type": "object"
+      },
+      "access": "write",
+      "assistant": false
+    },
+    {
+      "name": "delete_label",
+      "title": "Delete a label",
+      "description": "Deletes a label, given by name or id, and removes it from the work items that had it. Work items are never deleted. A label group can only be deleted after its labels are moved out. Needs a token with read and write access.",
+      "input_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "label": {
+            "description": "label name or id",
+            "type": "string"
+          },
+          "project": {
+            "description": "project id, identifier (such as ALUR) or name",
+            "type": "string"
+          },
+          "workspace": {
+            "description": "slug of the workspace; leave empty for the workspace this token is bound to",
+            "type": "string"
+          }
+        },
+        "required": [
+          "project",
+          "label"
+        ],
+        "type": "object"
+      },
+      "access": "write",
+      "assistant": false
+    },
+    {
+      "name": "delete_module",
+      "title": "Delete a module",
+      "description": "Deletes a module, given by name or id, together with its milestones. Work items are never deleted: they only lose the link to the module. Needs a token with read and write access.",
+      "input_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "module": {
+            "description": "module name or id",
+            "type": "string"
+          },
+          "project": {
+            "description": "project id, identifier (such as ALUR) or name",
+            "type": "string"
+          },
+          "workspace": {
+            "description": "slug of the workspace; leave empty for the workspace this token is bound to",
+            "type": "string"
+          }
+        },
+        "required": [
+          "project",
+          "module"
+        ],
+        "type": "object"
+      },
+      "access": "write",
+      "assistant": false
+    },
+    {
+      "name": "delete_state",
+      "title": "Delete a state",
+      "description": "Deletes an unused state, given by name or id. Fails with state_in_use when work items are in it (move them with update_work_item or update_work_items first) and for the default state of the project. Work items are never deleted. Only project admins and workspace owners and admins may use it. Needs a token with read and write access.",
+      "input_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "project": {
+            "description": "project id, identifier (such as ALUR) or name",
+            "type": "string"
+          },
+          "state": {
+            "description": "state name or id",
+            "type": "string"
+          },
+          "workspace": {
+            "description": "slug of the workspace; leave empty for the workspace this token is bound to",
+            "type": "string"
+          }
+        },
+        "required": [
+          "project",
+          "state"
+        ],
+        "type": "object"
+      },
+      "access": "write",
+      "assistant": false
+    },
+    {
+      "name": "get_attention",
+      "title": "Get what needs attention in a project",
+      "description": "Lists the open work items of one project that need a look, in five groups of at most ten items each with the number of items the group holds in all: blocked (has a blocked_by relation to an item that is still open; the blocker identifiers are given), urgent (priority urgent or high and not blocked), overdue (due before today), stale (in a started state and not updated for 14 days) and unassigned_started (in a started state with nobody assigned). Open means not completed, not cancelled and not archived. An item can be in several groups. Needs the read scope.",
+      "input_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "project": {
+            "description": "project id, identifier (such as ALUR) or name",
+            "type": "string"
+          },
+          "workspace": {
+            "description": "slug of the workspace; leave empty for the workspace this token is bound to",
+            "type": "string"
+          }
+        },
+        "required": [
+          "project"
+        ],
+        "type": "object"
+      },
+      "access": "read",
+      "assistant": true
+    },
+    {
+      "name": "get_billing",
+      "title": "Get billing",
+      "description": "Returns the subscription of a workspace: the plan, the subscription status, the resolved access state (free, trial, paid, grace or blocked) with trial and access end dates, and the plans that can be bought. It never starts a checkout or returns payment links. Only workspace owners may view billing. Needs the read scope.",
+      "input_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "workspace": {
+            "description": "slug of the workspace; leave empty for the workspace this token is bound to",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "access": "read",
+      "assistant": false
+    },
+    {
+      "name": "get_cycle_report",
+      "title": "Get cycle report",
+      "description": "Reports on one cycle of a project: per day the scope, the started and the completed work (estimate points, or work item counts when the project does not estimate) and the target line; the success in percent (completed plus a quarter of the started work, over the scope); and the capacity: the average completed scope of the last three finished cycles next to the scope planned for this one. Leave cycle empty for the current cycle. Needs the read scope.",
+      "input_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "cycle": {
+            "description": "cycle id or name; leave empty for the current cycle, or the next one in a cooldown",
+            "type": "string"
+          },
+          "project": {
+            "description": "project id, identifier (such as ALUR) or name",
+            "type": "string"
+          },
+          "workspace": {
+            "description": "slug of the workspace; leave empty for the workspace this token is bound to",
+            "type": "string"
+          }
+        },
+        "required": [
+          "project"
+        ],
+        "type": "object"
+      },
+      "access": "read",
+      "assistant": true
+    },
+    {
+      "name": "get_page",
+      "title": "Get page",
+      "description": "Returns one page with its content as plain text. Needs the read scope.",
+      "input_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "page_id": {
+            "description": "id of the page, from list_pages or search",
+            "type": "string"
+          },
+          "workspace": {
+            "description": "slug of the workspace; leave empty for the workspace this token is bound to",
+            "type": "string"
+          }
+        },
+        "required": [
+          "page_id"
+        ],
+        "type": "object"
+      },
+      "access": "read",
+      "assistant": true
+    },
+    {
+      "name": "get_project",
+      "title": "Get project",
+      "description": "Returns one project with everything needed to file and plan work in it: work item counts (total, open, and by state group), its workflow states (with their group: backlog, unstarted, started, completed, cancelled), labels, cycles and modules with progress by state group, and the workspace members that can be assigned, all under workflow. Call it before creating or updating work items to learn the valid state, label, cycle and module names. Needs the read scope.",
+      "input_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "project": {
+            "description": "project id, identifier (such as ALUR) or name",
+            "type": "string"
+          },
+          "workspace": {
+            "description": "slug of the workspace; leave empty for the workspace this token is bound to",
+            "type": "string"
+          }
+        },
+        "required": [
+          "project"
+        ],
+        "type": "object"
+      },
+      "access": "read",
+      "assistant": true
+    },
+    {
+      "name": "get_proposal",
+      "title": "Get a plan proposal",
+      "description": "Returns a plan proposal made with propose_plan: its status (proposed, applied or rejected), the operations with before/after for updates and whether a target changed since (stale), and, once applied, the result with the identifiers and page ids that were created. Use it to find out whether the person applied the plan. Needs the read scope.",
+      "input_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "proposal_id": {
+            "description": "id returned by propose_plan",
+            "type": "string"
+          },
+          "workspace": {
+            "description": "slug of the workspace; leave empty for the workspace this token is bound to",
+            "type": "string"
+          }
+        },
+        "required": [
+          "proposal_id"
+        ],
+        "type": "object"
+      },
+      "access": "read",
+      "assistant": true
+    },
+    {
+      "name": "get_pull_request_diff",
+      "title": "Get pull request diff",
+      "description": "Returns the unified diff of a pull request, cut at max_bytes (default 60000, at most 200000). Generated, binary and very large files are listed without their patch. Works when the GitHub App is installed for the workspace. Needs the read scope.",
+      "input_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "max_bytes": {
+            "description": "cut the diff after this many bytes; default 60000, at most 200000",
+            "type": "integer"
+          },
+          "number": {
+            "description": "the pull request number",
+            "type": "integer"
+          },
+          "repository": {
+            "description": "the repository as owner/name",
+            "type": "string"
+          },
+          "workspace": {
+            "description": "slug of the workspace; leave empty for the workspace this token is bound to",
+            "type": "string"
+          }
+        },
+        "required": [
+          "repository",
+          "number"
+        ],
+        "type": "object"
+      },
+      "access": "read",
+      "assistant": true
+    },
+    {
+      "name": "get_triage_suggestions",
+      "title": "Get triage suggestions",
+      "description": "Lists the AI triage suggestions of a work item: kind (assignee, label, module, duplicate, related), value (the id of the member, label, module or other work item), label (its name or title), identifier (of the other work item), the model's short reason, and status (pending, accepted, applied automatically). Dismissed suggestions and kinds the project turned off are left out. Needs the read scope.",
+      "input_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "work_item": {
+            "description": "identifier such as ALUR-12, or the work item id",
+            "type": "string"
+          },
+          "workspace": {
+            "description": "slug of the workspace; leave empty for the workspace this token is bound to",
+            "type": "string"
+          }
+        },
+        "required": [
+          "work_item"
+        ],
+        "type": "object"
+      },
+      "access": "read",
+      "assistant": true
+    },
+    {
+      "name": "get_work_item",
+      "title": "Get work item",
+      "description": "Returns one work item by identifier (such as ALUR-12) or id, with its state and state group, sub_items_total and sub_items_done (the progress of its direct children: completed over not cancelled and not archived), timestamps, description, acceptance_criteria (the checklist, in order, with criteria_total and criteria_done), sub-items (up to 100), relations and comments (the latest 50, with comments_total) and child_progress (the eligible direct children: completed over total, with a ratio when there are any). Needs the read scope.",
+      "input_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "work_item": {
+            "description": "identifier such as ALUR-12, or the work item id",
+            "type": "string"
+          },
+          "workspace": {
+            "description": "slug of the workspace; leave empty for the workspace this token is bound to",
+            "type": "string"
+          }
+        },
+        "required": [
+          "work_item"
+        ],
+        "type": "object"
+      },
+      "access": "read",
+      "assistant": true
+    },
+    {
+      "name": "get_workspace",
+      "title": "Get workspace",
+      "description": "Returns a workspace: its name and slug, the user's role and permissions, the members, the pending invitations (only for members who may manage members), and the seats used and allowed by the plan. Needs the read scope.",
+      "input_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "workspace": {
+            "description": "slug of the workspace; leave empty for the workspace this token is bound to",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "access": "read",
+      "assistant": false
+    },
+    {
+      "name": "invite_member",
+      "title": "Invite a member",
+      "description": "Invites a person to a workspace by email with the role member or admin. The invitation is emailed to them and shows up in get_workspace until they accept. Fails with seat_limit when the plan has no free seat and already_member for existing members. Only owners and admins may invite. Needs a token with read and write access.",
+      "input_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "email": {
+            "description": "email address of the person to invite",
+            "type": "string"
+          },
+          "role": {
+            "description": "member or admin",
+            "type": "string"
+          },
+          "workspace": {
+            "description": "slug of the workspace; leave empty for the workspace this token is bound to",
+            "type": "string"
+          }
+        },
+        "required": [
+          "email",
+          "role"
+        ],
+        "type": "object"
+      },
+      "access": "write",
+      "assistant": false
+    },
+    {
+      "name": "link_page",
+      "title": "Link a page to a work item",
+      "description": "Links a page to a work item, so the page shows on the item and the item shows on the page. The page has to be in the item's project or in the workspace wiki, and you have to be able to see it. Linking the same page again changes nothing. Removing the link later never deletes the page. Needs a token with read and write access.",
+      "input_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "page_id": {
+            "description": "id of the page, from list_pages or search",
+            "type": "string"
+          },
+          "work_item": {
+            "description": "identifier such as ALUR-12, or the work item id",
+            "type": "string"
+          },
+          "workspace": {
+            "description": "slug of the workspace; leave empty for the workspace this token is bound to",
+            "type": "string"
+          }
+        },
+        "required": [
+          "work_item",
+          "page_id"
+        ],
+        "type": "object"
+      },
+      "access": "write",
+      "assistant": true
+    },
+    {
+      "name": "list_activity",
+      "title": "List workspace activity",
+      "description": "Lists the audit log of a workspace, newest first: who did what and when, such as renames, invitations and role changes. Returns up to limit events (default 50, at most 200) and next_cursor; pass next_cursor as cursor to get the next page, null means there are no more events. Only owners and admins may view activity. Needs the read scope.",
+      "input_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "cursor": {
+            "description": "next_cursor of the previous page; leave empty for the newest events",
+            "type": "string"
+          },
+          "limit": {
+            "description": "number of events, 1 to 200; default 50",
+            "type": "integer"
+          },
+          "workspace": {
+            "description": "slug of the workspace; leave empty for the workspace this token is bound to",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "access": "read",
+      "assistant": false
+    },
+    {
+      "name": "list_agents",
+      "title": "List agents",
+      "description": "Lists the agent accounts of the workspace: coding agents (claude_code, codex, custom) that work through alur-runner, and mcp agents that connect through MCP. A work item's delegate_id names one of them. Needs the read scope.",
+      "input_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "workspace": {
+            "description": "slug of the workspace; leave empty for the workspace this token is bound to",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "access": "read",
+      "assistant": true
+    },
+    {
+      "name": "list_customer_requests",
+      "title": "List customer requests",
+      "description": "Lists what customers asked for: each request names the customer, the work item or module, the customer's words (body), the source (manual, form, email, slack, api, import) and whether it is marked important. Filter by customer id, work_item (identifier such as ALUR-12) or module id, or only important ones. Requests on projects the user cannot see are left out. Needs the read scope.",
+      "input_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "customer_id": {
+            "description": "only the requests of this customer",
+            "type": "string"
+          },
+          "important": {
+            "description": "only requests marked important",
+            "type": "boolean"
+          },
+          "module_id": {
+            "description": "only the requests on this module",
+            "type": "string"
+          },
+          "work_item": {
+            "description": "only the requests on this work item: identifier such as ALUR-12, or the id",
+            "type": "string"
+          },
+          "workspace": {
+            "description": "slug of the workspace; leave empty for the workspace this token is bound to",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "access": "read",
+      "assistant": true
+    },
+    {
+      "name": "list_milestones",
+      "title": "List milestones",
+      "description": "Lists the milestones of a module in order, or when module is left out the milestones of every module of the project, by module: name, target date, progress (completed share of the work items that were not cancelled, and the started share), the ids of their work items, and next, which marks the first unfinished milestone. Needs the read scope.",
+      "input_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "module": {
+            "description": "module id or name; leave empty to list the milestones of every module of the project",
+            "type": "string"
+          },
+          "project": {
+            "description": "project id, identifier (such as ALUR) or name",
+            "type": "string"
+          },
+          "workspace": {
+            "description": "slug of the workspace; leave empty for the workspace this token is bound to",
+            "type": "string"
+          }
+        },
+        "required": [
+          "project"
+        ],
+        "type": "object"
+      },
+      "access": "read",
+      "assistant": true
+    },
+    {
+      "name": "list_page_backlinks",
+      "title": "List the work items linked to a page",
+      "description": "Lists the work items a page is linked to: id, identifier, title, state and project. Only work items of projects you can see are listed. Needs the read scope.",
+      "input_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "page_id": {
+            "description": "id of the page, from list_pages or search",
+            "type": "string"
+          },
+          "workspace": {
+            "description": "slug of the workspace; leave empty for the workspace this token is bound to",
+            "type": "string"
+          }
+        },
+        "required": [
+          "page_id"
+        ],
+        "type": "object"
+      },
+      "access": "read",
+      "assistant": true
+    },
+    {
+      "name": "list_pages",
+      "title": "List pages",
+      "description": "Lists the pages (documents) of a project, or without a project the pages of the workspace wiki: id, title and when they changed. Wiki pages have no project_id. Needs the read scope.",
+      "input_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "project": {
+            "description": "project id, identifier (such as ALUR) or name; leave empty for the pages of the workspace wiki",
+            "type": "string"
+          },
+          "workspace": {
+            "description": "slug of the workspace; leave empty for the workspace this token is bound to",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "access": "read",
+      "assistant": true
+    },
+    {
+      "name": "list_projects",
+      "title": "List projects",
+      "description": "Lists the projects the user can see: id, name, identifier (the prefix of work item identifiers such as ALUR-12), visibility, the user's role and work_item_counts (total, open, and by state group). Needs the read scope.",
+      "input_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "workspace": {
+            "description": "slug of the workspace; leave empty for the workspace this token is bound to",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "access": "read",
+      "assistant": true
+    },
+    {
+      "name": "list_pull_requests",
+      "title": "List pull requests",
+      "description": "Lists GitHub pull requests of the repositories linked to projects the user can see: repository, number, title, author, state (open, draft, merged or closed), requested reviewers, CI checks, review state, size and the linked work items. Scope mine (default) lists those the user authored or is asked to review, matched by the GitHub account the user linked. Needs the read scope.",
+      "input_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "repository": {
+            "description": "only this repository, as owner/name",
+            "type": "string"
+          },
+          "scope": {
+            "description": "mine (authored by or awaiting the user, the default), authored, review_requested or all",
+            "type": "string"
+          },
+          "state": {
+            "description": "open (the default, drafts included), draft, merged, closed or all",
+            "type": "string"
+          },
+          "workspace": {
+            "description": "slug of the workspace; leave empty for the workspace this token is bound to",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "access": "read",
+      "assistant": true
+    },
+    {
+      "name": "list_templates",
+      "title": "List the templates of a project",
+      "description": "Lists the work item templates of a project (id, name, title, description, priority), by name. Use a name or id as template in create_work_item. Needs the read scope.",
+      "input_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "project": {
+            "description": "project id, identifier or name",
+            "type": "string"
+          },
+          "workspace": {
+            "description": "slug of the workspace; leave empty for the workspace this token is bound to",
+            "type": "string"
+          }
+        },
+        "required": [
+          "project"
+        ],
+        "type": "object"
+      },
+      "access": "read",
+      "assistant": true
+    },
+    {
+      "name": "list_updates",
+      "title": "List updates",
+      "description": "Lists status updates, newest first: of one module (project and module), of one initiative, or without either the updates feed (tab for_me, popular or recent). Each has the health, text, progress, comment count and reactions. Needs the read scope.",
+      "input_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "initiative": {
+            "description": "Not available yet: a call that sets it is refused. initiative id or name, for the updates of one initiative",
+            "type": "string"
+          },
+          "module": {
+            "description": "module id or name, for the updates of one module",
+            "type": "string"
+          },
+          "project": {
+            "description": "with module: project id, identifier or name",
+            "type": "string"
+          },
+          "tab": {
+            "description": "recent (default); for_me and popular are not available yet and are refused. Without module or initiative, the feed",
+            "type": "string",
+            "enum": [
+              "for_me",
+              "popular",
+              "recent"
+            ]
+          },
+          "workspace": {
+            "description": "slug of the workspace; leave empty for the workspace this token is bound to",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "access": "read",
+      "assistant": true
+    },
+    {
+      "name": "list_work_item_pages",
+      "title": "List the pages of a work item",
+      "description": "Lists the pages linked to a work item that you can see: id, title, project (empty for a wiki page), archived, when and by whom it was linked. Archived pages are listed and flagged. Needs the read scope.",
+      "input_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "work_item": {
+            "description": "identifier such as ALUR-12, or the work item id",
+            "type": "string"
+          },
+          "workspace": {
+            "description": "slug of the workspace; leave empty for the workspace this token is bound to",
+            "type": "string"
+          }
+        },
+        "required": [
+          "work_item"
+        ],
+        "type": "object"
+      },
+      "access": "read",
+      "assistant": true
+    },
+    {
+      "name": "list_work_items",
+      "title": "List work items",
+      "description": "Lists work items, filtered, newest first within each project. Without a project it searches every project the user can see and pages across all of them in one stable order (project name, then newest first): raise offset by the number of items returned to get the next page, and read total and has_more from the answer. Filters combine with AND; priorities and state_groups match any of their values; items lists exactly the named work items. Each item carries sub_items_total and sub_items_done, the progress of its direct children. Descriptions are left out, use get_work_item for one item. The nested filter and intake are not available yet and are refused. Needs the read scope.",
+      "input_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "assigned_to": {
+            "description": "me, or the email of a workspace member",
+            "type": "string"
+          },
+          "cycle": {
+            "description": "cycle name or id; needs project",
+            "type": "string"
+          },
+          "filter": {
+            "description": "Not available yet: a call that sets it is refused. a nested filter as JSON text, combined with the other filters by AND. A group is {\"and\":[...]} or {\"or\":[...]}, nested at most 3 deep; a condition is {\"field\":...,\"op\":...,\"value\":...}. Fields: project, state, state_group, priority, sla (on_track, at_risk, breached, met, none), cycle, type, release, parent, created_by (ops is, is_not, is_any_of; is_empty where a value may be missing), assignee, label, module (ops includes_any, includes_all, includes_none, is_empty; ids, me for assignee), due_date, start_date, created_at, updated_at, completed_at (ops before, after, is_empty; value YYYY-MM-DD, today, -7d or +2w). Example: {\"or\":[{\"field\":\"priority\",\"op\":\"is\",\"value\":\"urgent\"},{\"field\":\"due_date\",\"op\":\"before\",\"value\":\"+2d\"}]}",
+            "type": "string"
+          },
+          "intake": {
+            "description": "Not available yet: a call that sets it is refused. true lists pending intake requests instead of accepted work",
+            "type": "boolean"
+          },
+          "items": {
+            "description": "list exactly these work items, by identifier such as ALUR-12 or id, in this order; the other filters are ignored",
+            "items": {
+              "type": "string"
+            },
+            "type": [
+              "null",
+              "array"
+            ],
+            "maxItems": 200
+          },
+          "limit": {
+            "description": "1 to 200; default 50",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 200
+          },
+          "module": {
+            "description": "module name or id; needs project",
+            "type": "string"
+          },
+          "offset": {
+            "description": "number of items to skip",
+            "type": "integer",
+            "minimum": 0
+          },
+          "parent": {
+            "description": "identifier or id of a parent work item, to list its sub-items",
+            "type": "string"
+          },
+          "priorities": {
+            "description": "any of urgent, high, medium, low, none",
+            "items": {
+              "type": "string",
+              "enum": [
+                "urgent",
+                "high",
+                "medium",
+                "low",
+                "none"
+              ]
+            },
+            "type": [
+              "null",
+              "array"
+            ]
+          },
+          "project": {
+            "description": "project id, identifier or name; leave empty to search all projects",
+            "type": "string"
+          },
+          "query": {
+            "description": "text to find in the title or description, ignoring case",
+            "type": "string"
+          },
+          "state_groups": {
+            "description": "any of backlog, unstarted, started, completed, cancelled",
+            "items": {
+              "type": "string",
+              "enum": [
+                "backlog",
+                "unstarted",
+                "started",
+                "completed",
+                "cancelled"
+              ]
+            },
+            "type": [
+              "null",
+              "array"
+            ]
+          },
+          "workspace": {
+            "description": "slug of the workspace; leave empty for the workspace this token is bound to",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "access": "read",
+      "assistant": true
+    },
+    {
+      "name": "list_workspaces",
+      "title": "List workspaces",
+      "description": "Lists the workspaces this token can reach with the user's role in each. A token is bound to one workspace, so the list has at most one entry. Needs the read scope.",
+      "input_schema": {
+        "additionalProperties": false,
+        "type": "object"
+      },
+      "access": "read",
+      "assistant": false
+    },
+    {
+      "name": "move_work_item",
+      "title": "Move a work item to another project",
+      "description": "Moves a work item, and with include_sub_items its sub-items, to another project. It gets the next number there; the old identifier keeps working. The state maps to the closest state of the same group, labels map by name (others are dropped), cycle, modules, milestone of the project and release are cleared. The user needs edit rights on both projects. Needs a token with read and write access.",
+      "input_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "include_sub_items": {
+            "description": "also move the sub-items; otherwise they stay and lose their parent",
+            "type": "boolean"
+          },
+          "project": {
+            "description": "target project id, identifier or name",
+            "type": "string"
+          },
+          "work_item": {
+            "description": "identifier such as ALUR-12, or the work item id",
+            "type": "string"
+          },
+          "workspace": {
+            "description": "slug of the workspace; leave empty for the workspace this token is bound to",
+            "type": "string"
+          }
+        },
+        "required": [
+          "work_item",
+          "project"
+        ],
+        "type": "object"
+      },
+      "access": "write",
+      "assistant": false
+    },
+    {
+      "name": "post_update",
+      "title": "Post an update",
+      "description": "Posts a status update with a health (on_track, at_risk or off_track) and a text on a module (project and module) or an initiative. The progress is recorded and shown when it moved more than 2 points since the update before. Followers are notified and connected chat channels receive it. Needs a token with read and write access.",
+      "input_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "body": {
+            "description": "the update as plain text or Markdown",
+            "type": "string"
+          },
+          "health": {
+            "description": "on_track, at_risk or off_track",
+            "type": "string",
+            "enum": [
+              "on_track",
+              "at_risk",
+              "off_track"
+            ]
+          },
+          "initiative": {
+            "description": "Not available yet: a call that sets it is refused. for an initiative update instead: initiative id or name",
+            "type": "string"
+          },
+          "module": {
+            "description": "for a module update: module id or name",
+            "type": "string"
+          },
+          "project": {
+            "description": "for a module update: project id, identifier or name",
+            "type": "string"
+          },
+          "workspace": {
+            "description": "slug of the workspace; leave empty for the workspace this token is bound to",
+            "type": "string"
+          }
+        },
+        "required": [
+          "health"
+        ],
+        "type": "object"
+      },
+      "access": "write",
+      "assistant": true
+    },
+    {
+      "name": "propose_plan",
+      "title": "Propose a plan for a project",
+      "description": "Proposes a set of changes to ONE project for a person to review; nothing is changed by this call. The person opens the returned url in the app, sees what each operation would do, picks the ones they want and applies them, all in one transaction under their own name. Use it to turn an idea into work items, relations, pages and criteria without writing them yourself. operations is a list of objects with a unique ref and a kind: create_work_item {title, description?, priority?, labels?, parent?, acceptance_criteria?, type?}, update_work_item {target, title?, description?, priority?, state?, add_labels?, remove_labels?}, add_relation {from, to, relation: blocks|blocked_by|relates_to|duplicates}, link_page {work_item, page_id}, create_page {title, content, work_item?}, add_criteria {work_item, items}. A work item is named by identifier (ALUR-12) or, for one created earlier in the same proposal, {\"ref\": \"<ref>\"}; the ref must come before the operation that uses it. Labels must exist in the project or be listed in new_labels. At most 100 operations and 256 KiB. Deleting, archiving, visibility, members, billing and publishing are refused. Everything you write is shown to the person as text, never run; assumptions are shown as not approved facts. Returns proposal_id, url and a preview of each operation. Needs a token with read and write access.",
+      "input_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "assumptions": {
+            "description": "things you assumed that the person has not confirmed, one per entry",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "new_labels": {
+            "description": "labels to create in the project when an applied operation uses them",
+            "items": {
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "operations": {
+            "description": "the proposed operations, see the tool description",
+            "items": {
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "project": {
+            "description": "project id, identifier or name",
+            "type": "string"
+          },
+          "source_idea": {
+            "description": "the idea or request this plan comes from, as given",
+            "type": "string"
+          },
+          "summary": {
+            "description": "a short summary of the plan",
+            "type": "string"
+          },
+          "title": {
+            "description": "title of the proposal, at most 200 characters",
+            "type": "string"
+          },
+          "workspace": {
+            "description": "slug of the workspace; leave empty for the workspace this token is bound to",
+            "type": "string"
+          }
+        },
+        "required": [
+          "project",
+          "title",
+          "operations"
+        ],
+        "type": "object"
+      },
+      "access": "write",
+      "assistant": true
+    },
+    {
+      "name": "query_insight",
+      "title": "Query an insight",
+      "description": "Measures work items the user can see and slices them by time or a property, optionally segmented by a second property. Measures: count, effort (sum of estimates), cycle_time (started to completed), lead_time (created to completed), triage_time (time in intake), issue_age (open items), time_in_state (per state, from the history), cumulative_flow and burn_up (over time). Time measures answer the median in days per row with mean and p25, p50, p75, p95. Rows are in display order; segments are listed in series. Scope with projects, a saved view and a filter tree. Read only. Needs the read scope.",
+      "input_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "date": {
+            "description": "for count and effort: bucket and range by created (default) or completed date",
+            "type": "string"
+          },
+          "filter": {
+            "description": "Not available yet: a call that sets it is refused. nested AND/OR filter tree as JSON, the format of list_work_items",
+            "type": "string"
+          },
+          "from": {
+            "description": "start of the range: YYYY-MM-DD, today, or an offset like -30d or -12w",
+            "type": "string"
+          },
+          "measure": {
+            "description": "count (default), effort, cycle_time, lead_time, triage_time, issue_age, time_in_state, cumulative_flow or burn_up",
+            "type": "string"
+          },
+          "projects": {
+            "description": "project ids, identifiers (such as ALUR) or names; leave empty for every project the user can see",
+            "items": {
+              "type": "string"
+            },
+            "type": [
+              "null",
+              "array"
+            ]
+          },
+          "q": {
+            "description": "text search on title and identifier",
+            "type": "string"
+          },
+          "segment": {
+            "description": "optional second property that splits every slice",
+            "type": "string"
+          },
+          "slice": {
+            "description": "x axis: day, week, month, or a property: state, state_group, assignee, priority, label, label_group, type, module, cycle, milestone, sla_status, customer, created_by, project, release, delegate",
+            "type": "string"
+          },
+          "to": {
+            "description": "end of the range, inclusive, in the same format",
+            "type": "string"
+          },
+          "unit": {
+            "description": "for burn_up: items (default) or points; points is not available yet and is refused",
+            "type": "string",
+            "enum": [
+              "items",
+              "points"
+            ]
+          },
+          "view": {
+            "description": "Not available yet: a call that sets it is refused. id of a saved view whose filters scope the insight",
+            "type": "string"
+          },
+          "workspace": {
+            "description": "slug of the workspace; leave empty for the workspace this token is bound to",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "access": "read",
+      "assistant": true
+    },
+    {
+      "name": "remove_criterion",
+      "title": "Remove an acceptance criterion",
+      "description": "Removes one acceptance criterion from a work item. The other criteria keep their order. Needs a token with read and write access.",
+      "input_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "criterion_id": {
+            "description": "id of the criterion, from get_work_item (acceptance_criteria)",
+            "type": "string"
+          },
+          "work_item": {
+            "description": "identifier such as ALUR-12, or the work item id",
+            "type": "string"
+          },
+          "workspace": {
+            "description": "slug of the workspace; leave empty for the workspace this token is bound to",
+            "type": "string"
+          }
+        },
+        "required": [
+          "work_item",
+          "criterion_id"
+        ],
+        "type": "object"
+      },
+      "access": "write",
+      "assistant": true
+    },
+    {
+      "name": "remove_relation",
+      "title": "Remove a relation",
+      "description": "Removes the relation of the given type between work_item and other, in whichever direction it is stored. Fails with not_found when there is none. Only the relation is removed, never a work item. Returns the work item with its remaining relations. Needs a token with read and write access.",
+      "input_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "other": {
+            "description": "identifier of the other work item, such as ALUR-13",
+            "type": "string"
+          },
+          "type": {
+            "description": "blocks, blocked_by, relates or duplicates",
+            "type": "string",
+            "enum": [
+              "blocks",
+              "blocked_by",
+              "relates",
+              "duplicates"
+            ]
+          },
+          "work_item": {
+            "description": "identifier such as ALUR-12, or the work item id",
+            "type": "string"
+          },
+          "workspace": {
+            "description": "slug of the workspace; leave empty for the workspace this token is bound to",
+            "type": "string"
+          }
+        },
+        "required": [
+          "work_item",
+          "other",
+          "type"
+        ],
+        "type": "object"
+      },
+      "access": "write",
+      "assistant": false
+    },
+    {
+      "name": "rename_workspace",
+      "title": "Rename a workspace",
+      "description": "Changes the display name of a workspace (2 to 80 characters). The slug and every link stay the same. Only owners and admins may rename. Needs a token with read and write access.",
+      "input_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "description": "the new name, 2 to 80 characters",
+            "type": "string"
+          },
+          "workspace": {
+            "description": "slug of the workspace; leave empty for the workspace this token is bound to",
+            "type": "string"
+          }
+        },
+        "required": [
+          "name"
+        ],
+        "type": "object"
+      },
+      "access": "write",
+      "assistant": false
+    },
+    {
+      "name": "restore_project",
+      "title": "Restore a project",
+      "description": "Restores an archived project. Fails with validation_failed on project when it is not archived. Only project admins and workspace owners and admins may use it. Recorded in the audit log. Needs a token with read and write access.",
+      "input_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "project": {
+            "description": "project id, identifier (such as ALUR) or name",
+            "type": "string"
+          },
+          "workspace": {
+            "description": "slug of the workspace; leave empty for the workspace this token is bound to",
+            "type": "string"
+          }
+        },
+        "required": [
+          "project"
+        ],
+        "type": "object"
+      },
+      "access": "write",
+      "assistant": false
+    },
+    {
+      "name": "save_page",
+      "title": "Create or update a page",
+      "description": "Creates a page in a project, or without a project in the workspace wiki that every member can read and edit, or with page_id replaces the title and/or the content of an existing page. Content is plain text, one paragraph per line. Replacing the content overwrites what people wrote in the editor, so read the page first and send the full new text. With work_item the page is also linked to that work item. Needs a token with read and write access.",
+      "input_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "content": {
+            "description": "the full page text, one paragraph per line",
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "page_id": {
+            "description": "id of the page to change; leave empty to create a page",
+            "type": "string"
+          },
+          "project": {
+            "description": "project id, identifier or name of the project a new page belongs to; leave empty to create the page in the workspace wiki",
+            "type": "string"
+          },
+          "title": {
+            "description": "page title",
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "work_item": {
+            "description": "identifier such as ALUR-12, or the work item id; also links the new or changed page to this work item (the page has to be in the item's project or in the wiki)",
+            "type": "string"
+          },
+          "workspace": {
+            "description": "slug of the workspace; leave empty for the workspace this token is bound to",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "access": "write",
+      "assistant": true
+    },
+    {
+      "name": "search",
+      "title": "Search the workspace",
+      "description": "Searches work items, pages and projects the user can see. Returns the kind, id, identifier and title of each hit, with match (keyword, semantic or both) and score. A page of the workspace wiki has an empty project_id and the identifier WIKI. Keyword search matches the words of the query. Semantic search, in workspaces that turned it on, finds work items and pages by meaning: use it to find related or duplicate work, or when the wording is unknown (a query for \"sign in problems\" finds \"login fails\"). Leave mode empty for the workspace default: both together where semantic search is on, keyword otherwise. Asking for semantic or hybrid where it is off fails with semantic_search_unavailable; search again with mode keyword. Needs the read scope.",
+      "input_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "mode": {
+            "description": "keyword; semantic and hybrid are not available yet and are refused. Leave empty for the workspace default",
+            "type": "string",
+            "enum": [
+              "keyword",
+              "semantic",
+              "hybrid"
+            ]
+          },
+          "query": {
+            "description": "the text to search for; for semantic search a phrase or sentence describing what you look for",
+            "type": "string"
+          },
+          "workspace": {
+            "description": "slug of the workspace; leave empty for the workspace this token is bound to",
+            "type": "string"
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "type": "object"
+      },
+      "access": "read",
+      "assistant": true
+    },
+    {
+      "name": "submit_pull_request_review",
+      "title": "Submit a pull request review",
+      "description": "Submits a review on GitHub: APPROVE, REQUEST_CHANGES (with a body) or COMMENT (with a body), together with line comments the user left pending in the app. The user needs edit access to the repository's project. Needs a token with read and write access.",
+      "input_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "body": {
+            "description": "the review text; required for REQUEST_CHANGES and COMMENT",
+            "type": "string"
+          },
+          "event": {
+            "description": "APPROVE, REQUEST_CHANGES or COMMENT",
+            "type": "string"
+          },
+          "number": {
+            "description": "the pull request number",
+            "type": "integer"
+          },
+          "repository": {
+            "description": "the repository as owner/name",
+            "type": "string"
+          },
+          "workspace": {
+            "description": "slug of the workspace; leave empty for the workspace this token is bound to",
+            "type": "string"
+          }
+        },
+        "required": [
+          "repository",
+          "number",
+          "event"
+        ],
+        "type": "object"
+      },
+      "access": "write",
+      "assistant": false
+    },
+    {
+      "name": "unlink_page",
+      "title": "Unlink a page from a work item",
+      "description": "Removes the link between a page and a work item. Only the link goes: the page and the work item stay as they are. A page that is not linked is not found. Needs a token with read and write access.",
+      "input_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "page_id": {
+            "description": "id of the linked page",
+            "type": "string"
+          },
+          "work_item": {
+            "description": "identifier such as ALUR-12, or the work item id",
+            "type": "string"
+          },
+          "workspace": {
+            "description": "slug of the workspace; leave empty for the workspace this token is bound to",
+            "type": "string"
+          }
+        },
+        "required": [
+          "work_item",
+          "page_id"
+        ],
+        "type": "object"
+      },
+      "access": "write",
+      "assistant": true
+    },
+    {
+      "name": "update_criterion",
+      "title": "Change an acceptance criterion",
+      "description": "Changes the text of one acceptance criterion or checks (done true) and unchecks (done false) it. Checking records who and when. Give text, done or both. Needs a token with read and write access.",
+      "input_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "criterion_id": {
+            "description": "id of the criterion, from get_work_item (acceptance_criteria)",
+            "type": "string"
+          },
+          "done": {
+            "description": "true checks the criterion, false unchecks it",
+            "type": "boolean"
+          },
+          "text": {
+            "description": "new text, at most 500 characters",
+            "type": "string"
+          },
+          "work_item": {
+            "description": "identifier such as ALUR-12, or the work item id",
+            "type": "string"
+          },
+          "workspace": {
+            "description": "slug of the workspace; leave empty for the workspace this token is bound to",
+            "type": "string"
+          }
+        },
+        "required": [
+          "work_item",
+          "criterion_id"
+        ],
+        "type": "object"
+      },
+      "access": "write",
+      "assistant": true
+    },
+    {
+      "name": "update_cycle",
+      "title": "Update a cycle",
+      "description": "Changes fields of a cycle, given by name or id. Fields left out stay as they are. To clear start_date or end_date pass the word none. A new name must be unique in the project, ignoring case. Needs a token with read and write access.",
+      "input_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "cycle": {
+            "description": "cycle name or id",
+            "type": "string"
+          },
+          "description": {
+            "description": "new description; an empty string clears it",
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "end_date": {
+            "description": "YYYY-MM-DD; none clears it",
+            "type": "string"
+          },
+          "name": {
+            "description": "new name, unique in the project",
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "project": {
+            "description": "project id, identifier (such as ALUR) or name",
+            "type": "string"
+          },
+          "start_date": {
+            "description": "YYYY-MM-DD; none clears it",
+            "type": "string"
+          },
+          "workspace": {
+            "description": "slug of the workspace; leave empty for the workspace this token is bound to",
+            "type": "string"
+          }
+        },
+        "required": [
+          "project",
+          "cycle"
+        ],
+        "type": "object"
+      },
+      "access": "write",
+      "assistant": false
+    },
+    {
+      "name": "update_label",
+      "title": "Update a label",
+      "description": "Changes fields of a label, given by name or id. Fields left out stay as they are. parent none takes the label out of its group; group none turns a group back into a plain label once nothing is filed under it. A new name must be unique in the project, ignoring case. Needs a token with read and write access.",
+      "input_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "color": {
+            "description": "hex color such as #3b82f6",
+            "type": "string"
+          },
+          "group": {
+            "description": "Not available yet: a call that sets it is refused. single or multi; none makes a group a plain label again",
+            "type": "string"
+          },
+          "label": {
+            "description": "label name or id",
+            "type": "string"
+          },
+          "name": {
+            "description": "new name, unique in the project",
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "parent": {
+            "description": "Not available yet: a call that sets it is refused. name of a label group; none takes the label out of its group",
+            "type": "string"
+          },
+          "project": {
+            "description": "project id, identifier (such as ALUR) or name",
+            "type": "string"
+          },
+          "workspace": {
+            "description": "slug of the workspace; leave empty for the workspace this token is bound to",
+            "type": "string"
+          }
+        },
+        "required": [
+          "project",
+          "label"
+        ],
+        "type": "object"
+      },
+      "access": "write",
+      "assistant": false
+    },
+    {
+      "name": "update_module",
+      "title": "Update a module",
+      "description": "Changes fields of a module, given by name or id. Fields left out stay as they are. status is backlog, planned, in_progress, paused, completed or cancelled. To clear lead, start_date or target_date pass the word none. A new name must be unique in the project, ignoring case. Needs a token with read and write access.",
+      "input_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "description": {
+            "description": "new description; an empty string clears it",
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "lead": {
+            "description": "Not available yet: a call that sets it is refused. email of a workspace member; none clears the lead",
+            "type": "string"
+          },
+          "module": {
+            "description": "module name or id",
+            "type": "string"
+          },
+          "name": {
+            "description": "new name, unique in the project",
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "project": {
+            "description": "project id, identifier (such as ALUR) or name",
+            "type": "string"
+          },
+          "start_date": {
+            "description": "Not available yet: a call that sets it is refused. YYYY-MM-DD; none clears it",
+            "type": "string"
+          },
+          "status": {
+            "description": "backlog, planned, in_progress, paused, completed or cancelled",
+            "type": "string",
+            "enum": [
+              "backlog",
+              "planned",
+              "in_progress",
+              "paused",
+              "completed",
+              "cancelled"
+            ]
+          },
+          "target_date": {
+            "description": "Not available yet: a call that sets it is refused. YYYY-MM-DD; none clears it",
+            "type": "string"
+          },
+          "workspace": {
+            "description": "slug of the workspace; leave empty for the workspace this token is bound to",
+            "type": "string"
+          }
+        },
+        "required": [
+          "project",
+          "module"
+        ],
+        "type": "object"
+      },
+      "access": "write",
+      "assistant": false
+    },
+    {
+      "name": "update_project",
+      "title": "Update a project",
+      "description": "Changes the settings of a project: name, description, icon, lead (email of a workspace member; none clears it) and visibility (public or private). Fields left out stay as they are. Changing visibility changes who can see the project and its work items, so it fails with validation_failed on confirm unless you pass confirm true; the error says what would change. Only project admins and workspace owners and admins may use it. A visibility change is recorded in the audit log. Needs a token with read and write access.",
+      "input_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "confirm": {
+            "description": "must be true to change the visibility; never assume it",
+            "type": "boolean"
+          },
+          "description": {
+            "description": "new description; an empty string clears it",
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "icon": {
+            "description": "new icon; an empty string clears it",
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "lead": {
+            "description": "Not available yet: a call that sets it is refused. email of a workspace member; none clears the lead",
+            "type": "string"
+          },
+          "name": {
+            "description": "new name, at most 80 characters",
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "project": {
+            "description": "project id, identifier (such as ALUR) or name",
+            "type": "string"
+          },
+          "visibility": {
+            "description": "public or private; needs confirm true",
+            "type": "string",
+            "enum": [
+              "public",
+              "private"
+            ]
+          },
+          "workspace": {
+            "description": "slug of the workspace; leave empty for the workspace this token is bound to",
+            "type": "string"
+          }
+        },
+        "required": [
+          "project"
+        ],
+        "type": "object"
+      },
+      "access": "write",
+      "assistant": false
+    },
+    {
+      "name": "update_state",
+      "title": "Update a state",
+      "description": "Changes the name, group or color of a state, given by name or id, or with default true makes it the state new work items start in. Fields left out stay as they are. Moving a state to another group changes the progress of every work item in it. A new name must be unique in the project, ignoring case. Only project admins and workspace owners and admins may use it. Needs a token with read and write access.",
+      "input_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "color": {
+            "description": "hex color such as #3b82f6",
+            "type": "string"
+          },
+          "default": {
+            "description": "true makes this the state new work items start in; the previous default stops being the default. false changes nothing: to move the default, make another state the default",
+            "type": "boolean"
+          },
+          "group": {
+            "description": "backlog, unstarted, started, completed or cancelled",
+            "type": "string",
+            "enum": [
+              "backlog",
+              "unstarted",
+              "started",
+              "completed",
+              "cancelled"
+            ]
+          },
+          "name": {
+            "description": "new name, unique in the project",
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "project": {
+            "description": "project id, identifier (such as ALUR) or name",
+            "type": "string"
+          },
+          "state": {
+            "description": "state name or id",
+            "type": "string"
+          },
+          "workspace": {
+            "description": "slug of the workspace; leave empty for the workspace this token is bound to",
+            "type": "string"
+          }
+        },
+        "required": [
+          "project",
+          "state"
+        ],
+        "type": "object"
+      },
+      "access": "write",
+      "assistant": false
+    },
+    {
+      "name": "update_work_item",
+      "title": "Update a work item",
+      "description": "Changes fields of one work item. Fields left out stay as they are. To clear cycle, parent, start_date or due_date pass the word none. assignees, labels and modules replace the whole list when given; add_labels and remove_labels change the labels without touching the others (not together with labels). labels, cycle and modules are given by name or id, assignees by email or id, estimate by label, value or id. archived true archives the work item and false restores it. Every value is checked before anything is written. Needs a token with read and write access.",
+      "input_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "add_labels": {
+            "description": "label names or ids to add; the item keeps its other labels. Not together with labels",
+            "items": {
+              "type": "string"
+            },
+            "type": [
+              "null",
+              "array"
+            ]
+          },
+          "archived": {
+            "description": "true archives the work item, false restores it",
+            "type": [
+              "null",
+              "boolean"
+            ]
+          },
+          "assignees": {
+            "description": "ids or emails of workspace members who can be given work in the project, or me; replaces the list. Someone who cannot be assigned is refused and nothing is written",
+            "items": {
+              "type": "string"
+            },
+            "type": [
+              "null",
+              "array"
+            ]
+          },
+          "cycle": {
+            "description": "cycle name or id of the project; none, an empty text or null takes the item out of its cycle. Needs cycles turned on",
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "description": {
+            "description": "details as plain text, one paragraph per line",
+            "type": "string"
+          },
+          "due_date": {
+            "description": "YYYY-MM-DD; none clears it",
+            "type": "string"
+          },
+          "estimate": {
+            "description": "a size from the project's estimate scale: its id, its label (such as M) or its value (such as 3); none clears it. Needs estimates turned on",
+            "type": [
+              "null",
+              "string",
+              "integer"
+            ]
+          },
+          "labels": {
+            "description": "label names (any case) or ids of the project; replaces the list, [] removes all. An unknown label is refused and nothing is written. Not together with add_labels or remove_labels",
+            "items": {
+              "type": "string"
+            },
+            "type": [
+              "null",
+              "array"
+            ]
+          },
+          "modules": {
+            "description": "module names or ids of the project; replaces the list, [] removes the item from all. Needs modules turned on",
+            "items": {
+              "type": "string"
+            },
+            "type": [
+              "null",
+              "array"
+            ]
+          },
+          "parent": {
+            "description": "identifier of the parent work item; none makes it a top level item",
+            "type": "string"
+          },
+          "priority": {
+            "description": "urgent, high, medium, low or none",
+            "type": "string",
+            "enum": [
+              "urgent",
+              "high",
+              "medium",
+              "low",
+              "none"
+            ]
+          },
+          "remove_labels": {
+            "description": "label names or ids to take off; the item keeps its other labels. Not together with labels",
+            "items": {
+              "type": "string"
+            },
+            "type": [
+              "null",
+              "array"
+            ]
+          },
+          "start_date": {
+            "description": "YYYY-MM-DD; none clears it",
+            "type": "string"
+          },
+          "state": {
+            "description": "state name or id of the project",
+            "type": "string"
+          },
+          "title": {
+            "description": "short summary, at most 300 characters",
+            "type": "string"
+          },
+          "work_item": {
+            "description": "identifier such as ALUR-12, or the work item id",
+            "type": "string"
+          },
+          "workspace": {
+            "description": "slug of the workspace; leave empty for the workspace this token is bound to",
+            "type": "string"
+          }
+        },
+        "required": [
+          "work_item"
+        ],
+        "type": "object"
+      },
+      "access": "write",
+      "assistant": true
+    },
+    {
+      "name": "update_work_items",
+      "title": "Update work items in a batch",
+      "description": "Changes up to 100 work items of one project, in order, with the fields of update_work_item. Not atomic: every update gets its own result in items, {\"ok\":true,\"identifier\":...} or {\"ok\":false,\"identifier\":...,\"error\":{...}}. Work items of other projects fail. Fields left out stay as they are; none clears cycle, parent, start_date and due_date. Needs a token with read and write access.",
+      "input_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "project": {
+            "description": "project id, identifier (such as ALUR) or name",
+            "type": "string"
+          },
+          "updates": {
+            "description": "1 to 100 updates",
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "add_labels": {
+                  "description": "label names or ids to add; the item keeps its other labels. Not together with labels",
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": [
+                    "null",
+                    "array"
+                  ]
+                },
+                "archived": {
+                  "description": "true archives the work item, false restores it",
+                  "type": [
+                    "null",
+                    "boolean"
+                  ]
+                },
+                "assignees": {
+                  "description": "ids or emails of workspace members who can be given work in the project, or me; replaces the list. Someone who cannot be assigned is refused and nothing is written",
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": [
+                    "null",
+                    "array"
+                  ]
+                },
+                "cycle": {
+                  "description": "cycle name or id of the project; none, an empty text or null takes the item out of its cycle. Needs cycles turned on",
+                  "type": [
+                    "null",
+                    "string"
+                  ]
+                },
+                "description": {
+                  "description": "details as plain text, one paragraph per line",
+                  "type": "string"
+                },
+                "due_date": {
+                  "description": "YYYY-MM-DD; none clears it",
+                  "type": "string"
+                },
+                "estimate": {
+                  "description": "a size from the project's estimate scale: its id, its label (such as M) or its value (such as 3); none clears it. Needs estimates turned on",
+                  "type": [
+                    "null",
+                    "string",
+                    "integer"
+                  ]
+                },
+                "labels": {
+                  "description": "label names (any case) or ids of the project; replaces the list, [] removes all. An unknown label is refused and nothing is written. Not together with add_labels or remove_labels",
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": [
+                    "null",
+                    "array"
+                  ]
+                },
+                "modules": {
+                  "description": "module names or ids of the project; replaces the list, [] removes the item from all. Needs modules turned on",
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": [
+                    "null",
+                    "array"
+                  ]
+                },
+                "parent": {
+                  "description": "identifier of the parent work item; none makes it a top level item",
+                  "type": "string"
+                },
+                "priority": {
+                  "description": "urgent, high, medium, low or none",
+                  "type": "string",
+                  "enum": [
+                    "urgent",
+                    "high",
+                    "medium",
+                    "low",
+                    "none"
+                  ]
+                },
+                "remove_labels": {
+                  "description": "label names or ids to take off; the item keeps its other labels. Not together with labels",
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": [
+                    "null",
+                    "array"
+                  ]
+                },
+                "start_date": {
+                  "description": "YYYY-MM-DD; none clears it",
+                  "type": "string"
+                },
+                "state": {
+                  "description": "state name or id of the project",
+                  "type": "string"
+                },
+                "title": {
+                  "description": "short summary, at most 300 characters",
+                  "type": "string"
+                },
+                "work_item": {
+                  "description": "identifier such as ALUR-12, or the work item id",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "work_item"
+              ],
+              "type": "object"
+            },
+            "type": [
+              "null",
+              "array"
+            ]
+          },
+          "workspace": {
+            "description": "slug of the workspace; leave empty for the workspace this token is bound to",
+            "type": "string"
+          }
+        },
+        "required": [
+          "project",
+          "updates"
+        ],
+        "type": "object"
+      },
+      "access": "write",
+      "assistant": false
+    },
+    {
+      "name": "whoami",
+      "title": "Who am I",
+      "description": "Returns the account this API token acts for: user id, name and email, the token's name, scopes and expiry, and the one workspace the token is bound to with the user's role there. Call it first to learn what the other tools can reach. Needs the read scope.",
+      "input_schema": {
+        "additionalProperties": false,
+        "type": "object"
+      },
+      "access": "read",
+      "assistant": false
+    }
+  ],
+  "version": "1.15.0"
+}

@@ -1,0 +1,15 @@
+meta {
+  name: One initiative
+  type: http
+  seq: 100
+}
+
+get {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}/initiatives/{{id}}
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}

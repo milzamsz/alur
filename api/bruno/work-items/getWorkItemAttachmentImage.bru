@@ -1,0 +1,19 @@
+meta {
+  name: Show a work item file inline, or hand it over as a download
+  type: http
+  seq: 241
+}
+
+get {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}/projects/{{ref}}/work-items/{{seq}}/attachments/{{id}}/content
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+docs {
+  A picture (png, jpeg, gif or webp) and an allow-listed video or audio file (video/mp4, video/webm, audio/mpeg, audio/mp4, audio/ogg, audio/wav, audio/webm) are sent from this address with Range support; every other file answers 302 to a short-lived address that downloads it as an attachment. A file that is not confirmed yet answers 404.
+}

@@ -1,0 +1,15 @@
+meta {
+  name: One cycle with its progress
+  type: http
+  seq: 156
+}
+
+get {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}/projects/{{ref}}/cycles/{{id}}
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}

@@ -1,0 +1,15 @@
+meta {
+  name: The time zone and company size of a workspace
+  type: http
+  seq: 140
+}
+
+get {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}/profile
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}

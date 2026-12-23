@@ -1,0 +1,19 @@
+meta {
+  name: The numbers of a project at a glance
+  type: http
+  seq: 190
+}
+
+get {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}/projects/{{ref}}/overview
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+docs {
+  Open work (not completed, not cancelled), finished work, overdue, due within a week, unassigned, items per state, open items per priority and the people with the most open items. Archived items count nowhere. Anyone who can see the project may read it.
+}

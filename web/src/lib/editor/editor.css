@@ -1,0 +1,86 @@
+/* The page as nodes: how each one is drawn. The editor's own element is .ProseMirror. */
+.ProseMirror { position: relative; overflow-wrap: break-word; white-space: break-spaces; font-variant-ligatures: none; }
+.ProseMirror > * + * { margin-top: 0.75rem; }
+.ProseMirror p { margin: 0; }
+.ProseMirror h1 { font-size: 1.875rem; font-weight: 700; line-height: 1.25; margin-top: 1.5rem; }
+.ProseMirror h2 { font-size: 1.5rem; font-weight: 650; line-height: 1.3; margin-top: 1.25rem; }
+.ProseMirror h3 { font-size: 1.25rem; font-weight: 600; line-height: 1.35; margin-top: 1rem; }
+.ProseMirror h4, .ProseMirror h5, .ProseMirror h6 { font-size: 1rem; font-weight: 600; margin-top: 0.75rem; }
+.ProseMirror ul, .ProseMirror ol { padding-left: 1.5rem; }
+.ProseMirror ul { list-style: disc; }
+.ProseMirror ol { list-style: decimal; }
+.ProseMirror li > p { margin: 0; }
+.ProseMirror ul[data-type='taskList'] { list-style: none; padding-left: 0.25rem; }
+.ProseMirror ul[data-type='taskList'] li { display: flex; align-items: flex-start; gap: 0.5rem; }
+.ProseMirror ul[data-type='taskList'] li > label { margin-top: 0.3rem; user-select: none; }
+.ProseMirror ul[data-type='taskList'] li > div { flex: 1; }
+.ProseMirror ul[data-type='taskList'] li[data-checked='true'] > div { color: var(--muted-foreground); text-decoration: line-through; }
+.ProseMirror blockquote { border-left: 3px solid var(--border); padding-left: 1rem; color: var(--muted-foreground); }
+.ProseMirror [data-callout] { background: var(--muted); border-inline-start: 3px solid var(--primary); border-radius: 0.375rem; padding: 0.75rem 1rem; }
+.ProseMirror [data-callout] > * + * { margin-top: 0.75rem; }
+.ProseMirror hr { border: 0; border-top: 1px solid var(--border); margin: 1.25rem 0; }
+.ProseMirror code { background: var(--muted); border-radius: 0.25rem; padding: 0.1rem 0.3rem; font-size: 0.85em; }
+.ProseMirror pre { background: var(--muted); border-radius: 0.5rem; padding: 0.75rem 1rem; overflow-x: auto; white-space: pre-wrap; }
+.ProseMirror pre code { background: none; padding: 0; }
+.wiki-diagram { margin-top: 0.5rem; overflow-x: auto; }
+.wiki-diagram img { max-height: none; background: white; }
+
+.wiki-block-math { overflow-x: auto; padding: 0.5rem; text-align: center; }
+.wiki-inline-math button, .wiki-block-math button { border-radius: 0.25rem; padding-inline: 0.2rem; }
+.wiki-inline-math button:hover, .wiki-block-math button:hover { background: var(--muted); }
+
+.wiki-block-handle { display: flex; align-items: center; gap: 0.125rem; cursor: grab; padding: 0 0.125rem; border-radius: 0.25rem; color: var(--muted-foreground); background: var(--background); }
+.wiki-block-handle .wiki-block-add { display: grid; place-items: center; width: 1.5rem; height: 1.5rem; border-radius: 0.25rem; cursor: pointer; }
+.wiki-block-handle .wiki-block-add:hover, .wiki-block-handle .wiki-block-grip:hover { background: var(--muted); color: var(--foreground); }
+.wiki-block-handle .wiki-block-grip { display: grid; place-items: center; width: 1.25rem; height: 1.5rem; border-radius: 0.25rem; }
+.wiki-block-handle:active { cursor: grabbing; }
+.ProseMirror pre .hljs-keyword, .ProseMirror pre .hljs-selector-tag { color: light-dark(#7e22ce, #d8b4fe); }
+.ProseMirror pre .hljs-string, .ProseMirror pre .hljs-regexp { color: light-dark(#0f766e, #5eead4); }
+.ProseMirror pre .hljs-number, .ProseMirror pre .hljs-literal { color: light-dark(#92400e, #fbbf24); }
+.ProseMirror pre .hljs-title, .ProseMirror pre .hljs-built_in { color: light-dark(#1d4ed8, #93c5fd); }
+.ProseMirror pre .hljs-comment, .ProseMirror pre .hljs-meta { color: var(--muted-foreground); }
+
+.ProseMirror a { color: var(--foreground); text-decoration: underline; text-decoration-color: var(--primary); text-decoration-thickness: 2px; text-underline-offset: 3px; cursor: pointer; }
+.ProseMirror img { max-width: 100%; max-height: 24rem; height: auto; border-radius: 0.375rem; }
+.ProseMirror img.ProseMirror-selectednode { outline: 2px solid var(--ring); }
+.ProseMirror table { border-collapse: collapse; table-layout: fixed; width: 100%; overflow: hidden; }
+.ProseMirror th, .ProseMirror td { border: 1px solid var(--border); padding: 0.375rem 0.625rem; vertical-align: top; text-align: left; min-width: 4rem; position: relative; }
+.ProseMirror th { background: var(--muted); font-weight: 600; }
+.ProseMirror .selectedCell::after { content: ''; position: absolute; inset: 0; background: var(--accent); opacity: 0.5; pointer-events: none; }
+.ProseMirror .tableWrapper { overflow-x: auto; }
+.ProseMirror p.is-empty:first-child::before { content: attr(data-placeholder); color: var(--muted-foreground); float: left; height: 0; pointer-events: none; }
+
+.ProseMirror-hideselection *::selection { background: transparent; }
+/* The others' cursors: a thin line in their colour with their name above it. */
+.collaboration-carets__caret {
+	position: relative;
+	margin-left: -1px;
+	margin-right: -1px;
+	border-left: 2px solid;
+	word-break: normal;
+	pointer-events: none;
+}
+.collaboration-carets__label {
+	position: absolute;
+	top: -1.5em;
+	left: -2px;
+	padding: 0 4px;
+	border-radius: 3px 3px 3px 0;
+	color: #fff;
+	font-size: 11px;
+	line-height: 1.5;
+	white-space: nowrap;
+	user-select: none;
+}
+
+/* Uploaded files, in the editor only: a card for a file, a player under a media file, a note for a file that is gone. */
+.ProseMirror .file-card { display: inline-flex; align-items: center; gap: 0.375rem; max-width: 100%; border: 1px solid var(--border); border-radius: 0.375rem; background: var(--muted); padding: 0.1rem 0.5rem; text-decoration: none; }
+.ProseMirror .file-card::before { content: '\1F4CE'; font-size: 0.85em; }
+.ProseMirror .file-card[data-size]::after { content: attr(data-size); color: var(--muted-foreground); font-size: 0.75rem; }
+.ProseMirror .file-card.file-gone-link { color: var(--muted-foreground); text-decoration: line-through; }
+.ProseMirror .file-card.file-gone-link::after { content: '(' attr(data-note) ')'; text-decoration: none; display: inline-block; font-size: 0.75rem; }
+.ProseMirror .file-card a { text-decoration: none; }
+.ProseMirror img.file-gone { display: none; }
+.ProseMirror .file-gone-note { display: inline-block; border: 1px dashed var(--border); border-radius: 0.375rem; padding: 0.1rem 0.5rem; color: var(--muted-foreground); font-size: 0.8rem; }
+.ProseMirror .file-player { display: block; width: 100%; max-width: 32rem; max-height: 20rem; margin-top: 0.375rem; border-radius: 0.375rem; }
+.ProseMirror .file-player.hidden { display: none; }

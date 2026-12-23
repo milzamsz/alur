@@ -1,0 +1,68 @@
+# Prometheus alert rules for Alur. Every metric named here is produced by the app; the test
+# TestAlertRulesOnlyUseMetricsTheAppProduces keeps it that way. The thresholds are starting points for
+# a Growth-tier install, to be tuned against real traffic; none of them is an agreed SLA.
+groups:
+  - name: alur-availability
+    rules:
+      - alert: AlurDown
+        expr: up{job="alur"} == 0
+        for: 2m
+        labels: { severity: page }
+        annotations:
+          summary: "An Alur process stopped answering its metrics"
+          runbook: "docs/self-hosting.md#service-down"
+      - alert: AlurHighErrorRate
+        expr: sum(rate(alur_http_requests_total{status=~"5.."}[5m])) / sum(rate(alur_http_requests_total[5m])) > 0.05
+        for: 10m
+        labels: { severity: page }
+        annotations: { summary: "More than 5% of requests fail with a server error" }
+      - alert: AlurSlowRequests
+        expr: histogram_quantile(0.95, sum by (le) (rate(alur_http_request_duration_seconds_bucket[5m]))) > 2
+        for: 10m
+        labels: { severity: ticket }
+        annotations: { summary: "The slowest 5% of requests take longer than two seconds" }
+      - alert: AlurDatabasePoolSaturated
+        expr: alur_db_pool_connections{state="acquired"} / alur_db_pool_connections{state="max"} > 0.9
+        for: 5m
+        labels: { severity: ticket }
+        annotations: { summary: "Nearly every database connection is in use" }
+      - alert: AlurSignalMissing
+        expr: alur_collector_up == 0
+        for: 10m
+        labels: { severity: ticket }
+        annotations:
+          summary: "A metric source cannot be read, so its numbers are missing, not healthy"
+          description: "Collector {{ $labels.collector }} is down."
+  - name: alur-jobs
+    rules:
+      - alert: AlurWorkerStalled
+        expr: alur_jobs_oldest_runnable_age_seconds > 300
+        for: 5m
+        labels: { severity: page }
+        annotations:
+          summary: "A job has been waiting more than five minutes: the worker is stopped or stuck"
+          runbook: "docs/self-hosting.md#worker-stalled"
+      - alert: AlurJobsDiscarded
+        expr: alur_jobs{state="discarded"} > 0
+        for: 1m
+        labels: { severity: ticket }
+        annotations: { summary: "Jobs failed all their retries and were dropped; some people did not get a notification" }
+  - name: alur-backup
+    rules:
+      - alert: AlurBackupTooOld
+        expr: time() - alur_backup_last_success_timestamp_seconds > 129600
+        for: 15m
+        labels: { severity: page }
+        annotations:
+          summary: "No successful backup to {{ $labels.destination }} for more than 36 hours"
+          runbook: "docs/self-hosting.md#backup-failing"
+      - alert: AlurBackupDestinationFailing
+        expr: alur_backup_last_attempt_timestamp_seconds > alur_backup_last_success_timestamp_seconds
+        for: 2h
+        labels: { severity: ticket }
+        annotations: { summary: "The last backup to {{ $labels.destination }} failed; the other destination may still be fine" }
+      - alert: AlurBackupStatusMissing
+        expr: absent(alur_backup_last_success_timestamp_seconds{destination="r2"}) or absent(alur_backup_last_success_timestamp_seconds{destination="drive"})
+        for: 30m
+        labels: { severity: page }
+        annotations: { summary: "Nothing says when a destination was last backed up: it may never have been" }

@@ -1,0 +1,25 @@
+meta {
+  name: Create a work item
+  type: http
+  seq: 228
+}
+
+post {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}/projects/{{ref}}/work-items
+  body: json
+  auth: bearer
+}
+
+headers {
+  Content-Type: application/json
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {
+    "title": "example"
+  }
+}

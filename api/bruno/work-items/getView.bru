@@ -1,0 +1,19 @@
+meta {
+  name: One saved view
+  type: http
+  seq: 225
+}
+
+get {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}/projects/{{ref}}/views/{{id}}
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+docs {
+  Someone else's private view answers 404.
+}

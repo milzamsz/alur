@@ -1,0 +1,19 @@
+meta {
+  name: Take a work item out of the lists without deleting it
+  type: http
+  seq: 235
+}
+
+post {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}/projects/{{ref}}/work-items/{{seq}}/archive
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+docs {
+  Needs edit permission. Anything archived is left out of lists, search, cycles and counts until restored.
+}

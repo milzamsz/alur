@@ -1,0 +1,19 @@
+meta {
+  name: Say an action of a plan was taken back, so it is offered again
+  type: http
+  seq: 64
+}
+
+delete {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}/ai/threads/{{id}}/messages/{{mid}}/applied/{{index}}
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+docs {
+  Only for the caller's own conversation. It changes the plan's record only; taking back what was made is done through the calls that made it.
+}

@@ -1,0 +1,21 @@
+meta {
+  name: How far workspaces get, counted over the whole installation
+  type: http
+  seq: 18
+}
+
+get {
+  url: {{baseUrl}}/api/v2/operator/adoption
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+docs {
+  Operators only, with a cookie session only. To everyone else the route does not exist. No workspace and no person is named; the numbers are derived from what exists, not from what a browser reported.
+
+  This call needs a browser session, not a token: sign in to the web app instead of using the token variable.
+}

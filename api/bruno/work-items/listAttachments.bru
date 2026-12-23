@@ -1,0 +1,19 @@
+meta {
+  name: Files attached to a work item
+  type: http
+  seq: 236
+}
+
+get {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}/projects/{{ref}}/work-items/{{seq}}/attachments
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+docs {
+  Files that finished uploading, oldest first. A file whose upload was never completed is not listed.
+}

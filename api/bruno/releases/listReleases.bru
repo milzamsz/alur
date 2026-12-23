@@ -1,0 +1,19 @@
+meta {
+  name: Releases of a project
+  type: http
+  seq: 196
+}
+
+get {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}/projects/{{ref}}/releases
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+docs {
+  The coming ones first by day, then those that are out. Anyone who can see the project may read them.
+}

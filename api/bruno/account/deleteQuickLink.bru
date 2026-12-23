@@ -1,0 +1,15 @@
+meta {
+  name: Remove one of the caller's links
+  type: http
+  seq: 285
+}
+
+delete {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}/quick-links/{{id}}
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}

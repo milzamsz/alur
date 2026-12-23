@@ -1,0 +1,19 @@
+meta {
+  name: Undo an import
+  type: http
+  seq: 165
+}
+
+post {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}/projects/{{ref}}/imports/{{id}}/undo
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+docs {
+  Moves the work items it made to the trash, where they stay for 30 days.
+}

@@ -1,0 +1,19 @@
+meta {
+  name: Choose the model that answers
+  type: http
+  seq: 53
+}
+
+put {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}/ai/providers/{{id}}/default
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+docs {
+  Owners and admins only.
+}

@@ -1,0 +1,27 @@
+meta {
+  name: Add and remove labels on a work item
+  type: http
+  seq: 255
+}
+
+patch {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}/projects/{{ref}}/work-items/{{seq}}/labels
+  body: json
+  auth: bearer
+}
+
+headers {
+  Content-Type: application/json
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {}
+}
+
+docs {
+  At most 50 ids per list; duplicates collapse. Adding a label already present and removing one that is not are no-ops. Every id must be a label of the project, and the two lists cannot share an id.
+}

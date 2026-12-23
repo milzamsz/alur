@@ -1,0 +1,19 @@
+meta {
+  name: Leave a project
+  type: http
+  seq: 177
+}
+
+post {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}/projects/{{ref}}/leave
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+docs {
+  Drops the caller's own place in it. The last admin cannot leave (409); someone who is not in the project finds nothing (404).
+}

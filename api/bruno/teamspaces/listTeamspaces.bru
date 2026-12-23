@@ -1,0 +1,19 @@
+meta {
+  name: Teamspaces of the workspace
+  type: http
+  seq: 294
+}
+
+get {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}/teamspaces
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+docs {
+  By name. Projects the caller may not see are left out. A guest does not get the people.
+}

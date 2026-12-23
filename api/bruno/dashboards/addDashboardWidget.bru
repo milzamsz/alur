@@ -1,0 +1,27 @@
+meta {
+  name: Put a chart on a dashboard
+  type: http
+  seq: 82
+}
+
+post {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}/dashboards/{{id}}/widgets
+  body: json
+  auth: bearer
+}
+
+headers {
+  Content-Type: application/json
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {}
+}
+
+docs {
+  A dashboard holds at most 20 widgets. The query is checked when it is saved.
+}

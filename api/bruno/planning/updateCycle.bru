@@ -1,0 +1,27 @@
+meta {
+  name: Change a cycle
+  type: http
+  seq: 157
+}
+
+patch {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}/projects/{{ref}}/cycles/{{id}}
+  body: json
+  auth: bearer
+}
+
+headers {
+  Content-Type: application/json
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {}
+}
+
+docs {
+  start_date and end_date can be set to null to clear both.
+}

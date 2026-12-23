@@ -1,0 +1,19 @@
+meta {
+  name: The caller's own unfinished work items, most recently changed first
+  type: http
+  seq: 85
+}
+
+get {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}/drafts
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+docs {
+  Private to the author. project is null when none was chosen or the caller can no longer see it.
+}

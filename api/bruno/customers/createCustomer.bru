@@ -1,0 +1,29 @@
+meta {
+  name: Add a customer
+  type: http
+  seq: 75
+}
+
+post {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}/customers
+  body: json
+  auth: bearer
+}
+
+headers {
+  Content-Type: application/json
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {
+    "name": "example"
+  }
+}
+
+docs {
+  A name is unique ignoring case. Members, admins and owners may add customers.
+}

@@ -1,0 +1,19 @@
+meta {
+  name: Remove a person from the workspace
+  type: http
+  seq: 112
+}
+
+delete {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}/members/{{user}}
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+docs {
+  Ends their access, their API tokens for this workspace and their OAuth grants.
+}

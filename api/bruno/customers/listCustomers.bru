@@ -1,0 +1,19 @@
+meta {
+  name: Customers of the workspace
+  type: http
+  seq: 74
+}
+
+get {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}/customers
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+docs {
+  By name. Guests do not see them.
+}

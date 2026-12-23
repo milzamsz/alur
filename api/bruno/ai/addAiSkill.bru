@@ -1,0 +1,31 @@
+meta {
+  name: Keep a question under a short name
+  type: http
+  seq: 57
+}
+
+post {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}/ai/skills
+  body: json
+  auth: bearer
+}
+
+headers {
+  Content-Type: application/json
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {
+    "name": "example",
+    "prompt": "example",
+    "scope": "workspace"
+  }
+}
+
+docs {
+  A workspace skill is for owners and admins; a personal one for anyone. Up to 30 of each. Names are unique within their scope.
+}

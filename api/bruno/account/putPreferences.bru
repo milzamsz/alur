@@ -1,0 +1,44 @@
+meta {
+  name: Replace the caller's sidebar and Home arrangement in this workspace
+  type: http
+  seq: 139
+}
+
+put {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}/preferences
+  body: json
+  auth: bearer
+}
+
+headers {
+  Content-Type: application/json
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {
+    "home": {
+      "hidden": [
+        "example"
+      ],
+      "order": [
+        "example"
+      ]
+    },
+    "nav": {
+      "hidden": [
+        "example"
+      ],
+      "order": [
+        "example"
+      ]
+    }
+  }
+}
+
+docs {
+  Keys belong to the web app (home, inbox, my-work...): lower-case words, each once, at most 50 per list. Allowed in a read-only workspace.
+}

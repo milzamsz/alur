@@ -1,0 +1,19 @@
+meta {
+  name: Take a label off every wiki page
+  type: http
+  seq: 319
+}
+
+delete {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}/wiki/labels/{{name}}
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+docs {
+  Owners and admins only.
+}

@@ -1,0 +1,15 @@
+meta {
+  name: Workflow states of a project
+  type: http
+  seq: 204
+}
+
+get {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}/projects/{{ref}}/states
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}

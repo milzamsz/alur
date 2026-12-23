@@ -1,0 +1,29 @@
+meta {
+  name: Move a work item to another project
+  type: http
+  seq: 260
+}
+
+post {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}/projects/{{ref}}/work-items/{{seq}}/move
+  body: json
+  auth: bearer
+}
+
+headers {
+  Content-Type: application/json
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {
+    "project": "example"
+  }
+}
+
+docs {
+  The item gets the next number in the target project and its old identifier keeps working. Its state becomes the closest one of the same group, labels follow by name (the rest are dropped), the cycle and the modules are cleared, and people who cannot see the target project are unassigned. Without include_sub_items the sub-items stay behind and lose their parent. Edit access is needed in both projects.
+}

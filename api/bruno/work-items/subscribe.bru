@@ -1,0 +1,19 @@
+meta {
+  name: Follow this work item
+  type: http
+  seq: 273
+}
+
+put {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}/projects/{{ref}}/work-items/{{seq}}/subscription
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+docs {
+  Followers hear about new comments. Creators, assignees and commenters follow on their own.
+}

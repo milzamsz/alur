@@ -1,0 +1,25 @@
+meta {
+  name: Rename a workspace (owner or admin)
+  type: http
+  seq: 34
+}
+
+patch {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}
+  body: json
+  auth: bearer
+}
+
+headers {
+  Content-Type: application/json
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {
+    "name": "example"
+  }
+}

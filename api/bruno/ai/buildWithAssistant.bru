@@ -1,0 +1,29 @@
+meta {
+  name: Ask the assistant what to make for a request
+  type: http
+  seq: 45
+}
+
+post {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}/ai/build
+  body: json
+  auth: bearer
+}
+
+headers {
+  Content-Type: application/json
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {
+    "question": "example"
+  }
+}
+
+docs {
+  Returns a plan of at most 5 actions (work items, wiki pages, sticky notes) for the caller to apply or not. Nothing is made here: applying an action is the caller making it, with the calls they could make by hand and the rights they have. Actions the model got wrong (an unknown kind, a field out of bounds) are dropped.
+}

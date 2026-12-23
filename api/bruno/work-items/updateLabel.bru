@@ -1,0 +1,23 @@
+meta {
+  name: Rename or recolour a label
+  type: http
+  seq: 176
+}
+
+patch {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}/projects/{{ref}}/labels/{{id}}
+  body: json
+  auth: bearer
+}
+
+headers {
+  Content-Type: application/json
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {}
+}

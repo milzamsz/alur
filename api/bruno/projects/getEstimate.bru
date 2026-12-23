@@ -1,0 +1,19 @@
+meta {
+  name: The estimate scale of a project
+  type: http
+  seq: 159
+}
+
+get {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}/projects/{{ref}}/estimate
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+docs {
+  Empty kind while estimates are off. Anyone who can see the project may read it.
+}

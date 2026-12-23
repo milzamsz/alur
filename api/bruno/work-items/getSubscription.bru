@@ -1,0 +1,15 @@
+meta {
+  name: Whether the caller follows this work item, and how many people do
+  type: http
+  seq: 272
+}
+
+get {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}/projects/{{ref}}/work-items/{{seq}}/subscription
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}

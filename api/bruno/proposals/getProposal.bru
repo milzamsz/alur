@@ -1,0 +1,19 @@
+meta {
+  name: One plan proposal, previewed against the current state
+  type: http
+  seq: 280
+}
+
+get {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}/proposals/{{id}}
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+docs {
+  For each operation, the before and after of an update and whether its target changed since the proposal was made (stale). Only someone who can edit the project may read it; for anyone else it is 404.
+}

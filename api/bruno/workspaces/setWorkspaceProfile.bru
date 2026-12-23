@@ -1,0 +1,28 @@
+meta {
+  name: Change the time zone and company size (owner or admin)
+  type: http
+  seq: 141
+}
+
+put {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}/profile
+  body: json
+  auth: bearer
+}
+
+headers {
+  Content-Type: application/json
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {
+    "company_size": "",
+    "logo_color": "",
+    "logo_emoji": "example",
+    "timezone": "example"
+  }
+}

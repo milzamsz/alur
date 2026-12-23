@@ -1,0 +1,29 @@
+meta {
+  name: Record that a customer asked for a work item or a module
+  type: http
+  seq: 73
+}
+
+post {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}/customer-requests
+  body: json
+  auth: bearer
+}
+
+headers {
+  Content-Type: application/json
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {
+    "customer_id": "00000000-0000-0000-0000-000000000000"
+  }
+}
+
+docs {
+  In the customer's words. Give exactly one of work_item and module_id; the person needs comment access to its project.
+}

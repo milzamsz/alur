@@ -1,0 +1,29 @@
+meta {
+  name: Ask a question about the work and pages you can see
+  type: http
+  seq: 41
+}
+
+post {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}/ai/ask
+  body: json
+  auth: bearer
+}
+
+headers {
+  Content-Type: application/json
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {
+    "question": "example"
+  }
+}
+
+docs {
+  The answer is drawn from work items and pages the caller may read, found by keyword; sources say which. Nothing is changed. With nothing found, text is empty and the model is not asked.
+}

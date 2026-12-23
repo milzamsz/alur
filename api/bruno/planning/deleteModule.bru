@@ -1,0 +1,19 @@
+meta {
+  name: Delete a module
+  type: http
+  seq: 183
+}
+
+delete {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}/projects/{{ref}}/modules/{{id}}
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+docs {
+  Its work items stay; they just leave the module.
+}

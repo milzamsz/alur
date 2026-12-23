@@ -1,0 +1,11 @@
+meta {
+  name: Begin sign-in with an external provider
+  type: http
+  seq: 13
+}
+
+get {
+  url: {{baseUrl}}/api/v2/auth/{{provider}}/start
+  body: none
+  auth: none
+}

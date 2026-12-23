@@ -1,0 +1,25 @@
+meta {
+  name: Create a page in a project
+  type: http
+  seq: 192
+}
+
+post {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}/projects/{{ref}}/pages
+  body: json
+  auth: bearer
+}
+
+headers {
+  Content-Type: application/json
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {
+    "title": "example"
+  }
+}

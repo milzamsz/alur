@@ -1,0 +1,23 @@
+meta {
+  name: What the caller opened lately and may still open, newest first
+  type: http
+  seq: 287
+}
+
+get {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}/recents
+  body: none
+  auth: bearer
+}
+
+params:query {
+  ~kind: work_item
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+docs {
+  At most 20. Items of projects the caller can no longer see, archived items, and wiki pages for a guest are left out.
+}

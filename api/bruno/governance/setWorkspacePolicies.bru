@@ -1,0 +1,32 @@
+meta {
+  name: Change the rules of the workspace
+  type: http
+  seq: 137
+}
+
+put {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}/policies
+  body: json
+  auth: bearer
+}
+
+headers {
+  Content-Type: application/json
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {
+    "member_invites": "members",
+    "project_creation": "members",
+    "public_intake": false,
+    "public_projects": false
+  }
+}
+
+docs {
+  Owners and admins only. project_creation members lets every member but not a guest start projects; admins keeps it to owners and admins. member_invites members lets a member invite a member or a guest (never an admin). public_intake false stops public intake forms from taking requests and turning on.
+}

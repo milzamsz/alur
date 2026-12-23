@@ -1,0 +1,31 @@
+meta {
+  name: Bring a model
+  type: http
+  seq: 51
+}
+
+post {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}/ai/providers
+  body: json
+  auth: bearer
+}
+
+headers {
+  Content-Type: application/json
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {
+    "kind": "openai_compatible",
+    "model": "example",
+    "name": "example"
+  }
+}
+
+docs {
+  An OpenAI compatible API (OpenAI, OpenRouter, Together, Groq, vLLM, Ollama, LiteLLM and others) or Anthropic, with the workspace's own key. The first one becomes the default. Up to 5. The address must be https and public. Owners and admins only.
+}

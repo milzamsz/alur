@@ -1,0 +1,31 @@
+meta {
+  name: Change the caller's display name
+  type: http
+  seq: 1
+}
+
+patch {
+  url: {{baseUrl}}/api/v2/account
+  body: json
+  auth: bearer
+}
+
+headers {
+  Content-Type: application/json
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {
+    "name": "example"
+  }
+}
+
+docs {
+  Cookie session only; an API token cannot change the account.
+
+  This call needs a browser session, not a token: sign in to the web app instead of using the token variable.
+}

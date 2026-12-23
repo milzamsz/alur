@@ -1,0 +1,29 @@
+meta {
+  name: Turn on, change or turn off the estimate scale of a project
+  type: http
+  seq: 160
+}
+
+put {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}/projects/{{ref}}/estimate
+  body: json
+  auth: bearer
+}
+
+headers {
+  Content-Type: application/json
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {
+    "kind": ""
+  }
+}
+
+docs {
+  Only a project admin. Replacing the scale clears the sizes of the items that used the old one. "points" is 1 2 3 5 8 13, "sizes" is XS S M L XL, "custom" takes 2 to 20 labels in order (each counts as its place in the list).
+}

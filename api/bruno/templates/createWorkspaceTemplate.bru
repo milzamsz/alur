@@ -1,0 +1,30 @@
+meta {
+  name: Keep a template
+  type: http
+  seq: 304
+}
+
+post {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}/templates
+  body: json
+  auth: bearer
+}
+
+headers {
+  Content-Type: application/json
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {
+    "kind": "project",
+    "name": "example"
+  }
+}
+
+docs {
+  Owners and admins only. Up to 50 of a kind; names are unique within a kind. Whatever data a kind does not use is dropped, and a value out of bounds is refused.
+}

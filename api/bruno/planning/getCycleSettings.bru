@@ -1,0 +1,19 @@
+meta {
+  name: How the cycles of a project behave
+  type: http
+  seq: 151
+}
+
+get {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}/projects/{{ref}}/cycle-settings
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+docs {
+  Needs the cycles feature on. A project that never set them has everything off.
+}

@@ -1,0 +1,19 @@
+meta {
+  name: Saved views of a project
+  type: http
+  seq: 222
+}
+
+get {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}/projects/{{ref}}/views
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+docs {
+  The shared views and the caller's own private ones.
+}

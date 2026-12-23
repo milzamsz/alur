@@ -1,0 +1,30 @@
+meta {
+  name: Create a workspace; the caller becomes its owner
+  type: http
+  seq: 32
+}
+
+post {
+  url: {{baseUrl}}/api/v2/workspaces
+  body: json
+  auth: bearer
+}
+
+headers {
+  Content-Type: application/json
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {
+    "name": "example",
+    "slug": "example"
+  }
+}
+
+docs {
+  Not available to API tokens.
+}

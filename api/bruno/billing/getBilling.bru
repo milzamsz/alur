@@ -1,0 +1,19 @@
+meta {
+  name: Where the workspace stands on its contribution
+  type: http
+  seq: 70
+}
+
+get {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}/billing
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+docs {
+  The state (trial, active, grace or read_only), the dates that follow from it, and a suggested monthly amount. Owners and admins also see the history of contributions.
+}

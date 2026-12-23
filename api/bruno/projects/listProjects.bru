@@ -1,0 +1,23 @@
+meta {
+  name: Projects the caller can see
+  type: http
+  seq: 144
+}
+
+get {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}/projects
+  body: none
+  auth: bearer
+}
+
+params:query {
+  ~archived: false
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+docs {
+  Private projects appear only to their members and to workspace owners and admins.
+}

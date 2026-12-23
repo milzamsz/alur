@@ -1,0 +1,19 @@
+meta {
+  name: The rules of the workspace
+  type: http
+  seq: 136
+}
+
+get {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}/policies
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+docs {
+  Every member may read them. A workspace that never set them has the defaults (members start projects, admins invite, public forms allowed).
+}

@@ -1,0 +1,15 @@
+meta {
+  name: Delete a saved view
+  type: http
+  seq: 224
+}
+
+delete {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}/projects/{{ref}}/views/{{id}}
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}

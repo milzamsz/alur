@@ -1,0 +1,19 @@
+meta {
+  name: Whether a project takes requests from a public form
+  type: http
+  seq: 168
+}
+
+get {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}/projects/{{ref}}/intake-settings
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+docs {
+  Project admins only. The form lives at /intake/ and the token.
+}

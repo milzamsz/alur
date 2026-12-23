@@ -1,0 +1,36 @@
+meta {
+  name: Replace the workflow of a project
+  type: http
+  seq: 278
+}
+
+put {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}/projects/{{ref}}/workflow
+  body: json
+  auth: bearer
+}
+
+headers {
+  Content-Type: application/json
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {
+    "enabled": false,
+    "rules": [
+      {
+        "admins_only": false,
+        "from_state_id": "00000000-0000-0000-0000-000000000000",
+        "to_state_id": "00000000-0000-0000-0000-000000000000"
+      }
+    ]
+  }
+}
+
+docs {
+  Only a project admin. Enabled, a person who is not a project admin can only make the changes of state listed as rules, and a rule can be for admins only; admins can always move an item. Turning it off clears the rules.
+}

@@ -1,0 +1,15 @@
+meta {
+  name: The caller's own links for Home, newest first
+  type: http
+  seq: 283
+}
+
+get {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}/quick-links
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}

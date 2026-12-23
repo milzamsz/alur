@@ -1,0 +1,25 @@
+meta {
+  name: Send a request through a public form
+  type: http
+  seq: 26
+}
+
+post {
+  url: {{baseUrl}}/api/v2/public/intake/{{linkToken}}
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "title": "example"
+  }
+}
+
+docs {
+  No sign-in; limited per address. A filled-in website field is a trap for programs and the request is thanked and dropped.
+}

@@ -1,0 +1,21 @@
+meta {
+  name: A token to edit a page together with others
+  type: http
+  seq: 124
+}
+
+post {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}/pages/{{id}}/collab-token
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+docs {
+  Short-lived (two minutes) and good only to start a connection to the collaboration server for this one page.
+  The server checks access again when the connection is made. `can_edit` says whether the person may change the
+  page or only watch. 404 when collaboration is not configured, in which case the editor works on its own.
+}

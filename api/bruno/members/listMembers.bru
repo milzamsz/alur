@@ -1,0 +1,19 @@
+meta {
+  name: People in the workspace
+  type: http
+  seq: 111
+}
+
+get {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}/members
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+docs {
+  Guests do not see the list.
+}

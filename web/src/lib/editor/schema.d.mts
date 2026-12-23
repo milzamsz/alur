@@ -1,0 +1,17 @@
+import type { AnyExtension, JSONContent, Extensions } from '@tiptap/core';
+import type { Schema } from '@tiptap/pm/model';
+import type * as Y from 'yjs';
+export const FIELD: string;
+export const FORMAT_KEY: string;
+export const FORMAT: number;
+export const EDITOR_VERSION: number;
+export const extensions: Extensions;
+export const schema: Schema;
+export function markdownToJSON(markdown: string): JSONContent;
+export function jsonToMarkdown(json: JSONContent): string;
+export function writeMarkdown(doc: Y.Doc, markdown: string, field?: string): void;
+export function readMarkdown(doc: Y.Doc, field?: string): string;
+export function isLegacy(doc: Y.Doc): boolean;
+export function legacyText(doc: Y.Doc, field?: string): string;
+export function legacyToMarkdown(text: string): string;
+export type { AnyExtension };

@@ -1,0 +1,19 @@
+meta {
+  name: Files attached to a page
+  type: http
+  seq: 125
+}
+
+get {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}/pages/{{id}}/files
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+docs {
+  Files that finished uploading, oldest first. A file whose upload was never completed is not listed. Needs view access to the page.
+}

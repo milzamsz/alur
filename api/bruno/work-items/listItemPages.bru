@@ -1,0 +1,19 @@
+meta {
+  name: Pages linked to a work item (the ones the caller may see), oldest link first
+  type: http
+  seq: 261
+}
+
+get {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}/projects/{{ref}}/work-items/{{seq}}/pages
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+docs {
+  Archived pages are listed and flagged with archived true.
+}

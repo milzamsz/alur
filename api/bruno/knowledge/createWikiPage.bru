@@ -1,0 +1,25 @@
+meta {
+  name: Create a wiki page
+  type: http
+  seq: 322
+}
+
+post {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}/wiki/pages
+  body: json
+  auth: bearer
+}
+
+headers {
+  Content-Type: application/json
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {
+    "title": "example"
+  }
+}

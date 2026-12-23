@@ -1,0 +1,11 @@
+meta {
+  name: Ready to serve (database reachable and PostgreSQL 19 or newer)
+  type: http
+  seq: 327
+}
+
+get {
+  url: {{baseUrl}}/readyz
+  body: none
+  auth: none
+}

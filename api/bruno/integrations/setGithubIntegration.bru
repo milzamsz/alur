@@ -1,0 +1,29 @@
+meta {
+  name: Turn GitHub on or off
+  type: http
+  seq: 107
+}
+
+put {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}/integrations/github
+  body: json
+  auth: bearer
+}
+
+headers {
+  Content-Type: application/json
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {
+    "enabled": false
+  }
+}
+
+docs {
+  The first time, or with rotate, a new address and secret are made, and the secret is in this answer only. In GitHub, add a repository webhook with that address, content type application/json, this secret, and the Pull requests event. A pull request whose title, branch or text names a work item (such as ALUR-12) is kept against it.
+}

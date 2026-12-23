@@ -1,0 +1,27 @@
+meta {
+  name: Change the title or address of one of the caller's links
+  type: http
+  seq: 286
+}
+
+patch {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}/quick-links/{{id}}
+  body: json
+  auth: bearer
+}
+
+headers {
+  Content-Type: application/json
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {}
+}
+
+docs {
+  A link that is not the caller's answers 404.
+}

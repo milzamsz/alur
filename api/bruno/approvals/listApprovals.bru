@@ -1,0 +1,21 @@
+meta {
+  name: Actions that an AI agent is waiting for the caller to approve
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{baseUrl}}/api/v2/approvals
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+docs {
+  Sensitive MCP tools (archiving a project, changing who can see it, inviting a person, deleting labels, modules and states) do not run until a person approves that exact action. This lists what is waiting, with the server's own description of each action. A cookie session only: an API token can neither list nor approve, so an agent cannot approve itself.
+
+  This call needs a browser session, not a token: sign in to the web app instead of using the token variable.
+}

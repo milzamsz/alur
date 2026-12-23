@@ -1,0 +1,19 @@
+meta {
+  name: Remove the relation to another work item
+  type: http
+  seq: 268
+}
+
+delete {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}/projects/{{ref}}/work-items/{{seq}}/relations
+  body: none
+  auth: bearer
+}
+
+params:query {
+  target: example
+}
+
+auth:bearer {
+  token: {{token}}
+}

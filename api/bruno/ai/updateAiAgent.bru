@@ -1,0 +1,30 @@
+meta {
+  name: Change an agent
+  type: http
+  seq: 38
+}
+
+put {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}/ai/agents/{{id}}
+  body: json
+  auth: bearer
+}
+
+headers {
+  Content-Type: application/json
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {
+    "instructions": "example",
+    "name": "example"
+  }
+}
+
+docs {
+  Name, description, instructions and triggers are replaced. Owners and admins only.
+}

@@ -1,0 +1,15 @@
+meta {
+  name: Put an archived work item back
+  type: http
+  seq: 234
+}
+
+delete {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}/projects/{{ref}}/work-items/{{seq}}/archive
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}

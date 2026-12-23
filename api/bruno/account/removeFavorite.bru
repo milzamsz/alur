@@ -1,0 +1,19 @@
+meta {
+  name: Remove a star
+  type: http
+  seq: 95
+}
+
+delete {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}/favorites/{{kind}}/{{id}}
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+docs {
+  Removing a star that is not there is the same as removing it.
+}

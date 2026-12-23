@@ -1,0 +1,24 @@
+meta {
+  name: Keyword search over projects, work items and pages
+  type: http
+  seq: 289
+}
+
+get {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}/search
+  body: none
+  auth: bearer
+}
+
+params:query {
+  q: example
+  ~mode: keyword
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+docs {
+  Every word in q must match, in any order, and any word may be unfinished (depl finds deployment). Matches the text of work items and pages, and parts of titles. A work item key such as ALUR-12 finds that item exactly and ranks first. Returns only what the caller may see.
+}

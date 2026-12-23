@@ -1,0 +1,25 @@
+meta {
+  name: Confirm linking a sign-in identity to an account
+  type: http
+  seq: 7
+}
+
+post {
+  url: {{baseUrl}}/api/v2/auth/link/consume
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "token": "example"
+  }
+}
+
+docs {
+  When an identity from a sign-in provider is new to Alur but its address already has an account, the address is mailed a one-time link instead of being signed in. This trades that token for a session and links the identity to the account, once. A POST so that mail scanners cannot use the link up. Sets the session cookie.
+}

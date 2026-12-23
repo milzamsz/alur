@@ -1,0 +1,29 @@
+meta {
+  name: Save a view of the whole workspace
+  type: http
+  seq: 309
+}
+
+post {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}/views
+  body: json
+  auth: bearer
+}
+
+headers {
+  Content-Type: application/json
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {
+    "name": "example"
+  }
+}
+
+docs {
+  A guest keeps private views only. Names are unique among shared views, and among one person's private views, ignoring case.
+}

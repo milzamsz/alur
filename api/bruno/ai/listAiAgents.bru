@@ -1,0 +1,19 @@
+meta {
+  name: Agents a person can ask
+  type: http
+  seq: 35
+}
+
+get {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}/ai/agents
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+docs {
+  Every member may list them; only owners and admins see the instructions.
+}

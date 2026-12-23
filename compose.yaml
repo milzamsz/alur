@@ -1,0 +1,31 @@
+# Local development only. Never reuse these credentials outside a developer machine.
+name: alur-v2
+services:
+  db:
+    image: postgres:19.0-trixie
+    environment:
+      POSTGRES_USER: alur
+      POSTGRES_PASSWORD: alur
+      POSTGRES_DB: postgres
+    ports: ["127.0.0.1:5433:5432"]
+    volumes: [pgdata:/var/lib/postgresql]
+    healthcheck:
+      test: [CMD-SHELL, 'pg_isready -U alur -d postgres']
+      interval: 5s
+      timeout: 3s
+      retries: 15
+  mailpit:
+    image: axllent/mailpit:latest
+    ports: ["127.0.0.1:8025:8025", "127.0.0.1:1025:1025"]
+  # Live editing, behind `docker compose --profile collab up`. Run the Go server with COLLAB_URL=http://127.0.0.1:8091 and the
+  # two secrets below (any 32+ characters, different from each other); the browser reaches this through Go's /collab.
+  collab:
+    profiles: [collab]
+    build: { context: collab, dockerfile: Dockerfile }
+    environment:
+      GO_URL: http://host.docker.internal:8090
+      COLLAB_INTERNAL_SECRET: ${COLLAB_INTERNAL_SECRET:-}  # the same value as the Go server's; the container stops without it
+    extra_hosts: ["host.docker.internal:host-gateway"]
+    ports: ["127.0.0.1:8091:8091"]
+volumes:
+  pgdata:

@@ -1,0 +1,15 @@
+meta {
+  name: Take a chart off a dashboard
+  type: http
+  seq: 83
+}
+
+delete {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}/dashboards/{{id}}/widgets/{{widget}}
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}

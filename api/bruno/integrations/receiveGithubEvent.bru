@@ -1,0 +1,23 @@
+meta {
+  name: Where GitHub sends events
+  type: http
+  seq: 24
+}
+
+post {
+  url: {{baseUrl}}/api/v2/public/github/{{linkToken}}
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {}
+}
+
+docs {
+  No sign-in: the body is checked against the secret (X-Hub-Signature-256). Only pull request events are used; anything else is accepted and ignored. A wrong token answers 404, a wrong signature 401.
+}

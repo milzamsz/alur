@@ -1,0 +1,15 @@
+meta {
+  name: Archive a project
+  type: http
+  seq: 148
+}
+
+post {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}/projects/{{ref}}/archive
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}

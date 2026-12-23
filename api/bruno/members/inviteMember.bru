@@ -1,0 +1,30 @@
+meta {
+  name: Invite a person by e-mail
+  type: http
+  seq: 109
+}
+
+post {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}/invitations
+  body: json
+  auth: bearer
+}
+
+headers {
+  Content-Type: application/json
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {
+    "email": "person@example.com",
+    "role": "admin"
+  }
+}
+
+docs {
+  Only owners and admins; only an owner can invite an admin. A guest comes with per-project roles.
+}

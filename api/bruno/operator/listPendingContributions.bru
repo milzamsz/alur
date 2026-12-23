@@ -1,0 +1,21 @@
+meta {
+  name: Contributions that wait for payment
+  type: http
+  seq: 19
+}
+
+get {
+  url: {{baseUrl}}/api/v2/operator/contributions/pending
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+docs {
+  Operators only, with a cookie session only.
+
+  This call needs a browser session, not a token: sign in to the web app instead of using the token variable.
+}

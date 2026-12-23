@@ -1,0 +1,19 @@
+meta {
+  name: Pages of a project
+  type: http
+  seq: 191
+}
+
+get {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}/projects/{{ref}}/pages
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+docs {
+  Access follows the project.
+}

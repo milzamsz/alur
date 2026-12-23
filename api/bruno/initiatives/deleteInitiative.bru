@@ -1,0 +1,19 @@
+meta {
+  name: Delete an initiative
+  type: http
+  seq: 99
+}
+
+delete {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}/initiatives/{{id}}
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+docs {
+  Its creator, or a workspace owner or admin. The projects stay.
+}

@@ -1,0 +1,33 @@
+meta {
+  name: Set the operating costs of the running month
+  type: http
+  seq: 22
+}
+
+put {
+  url: {{baseUrl}}/api/v2/operator/funding/costs
+  body: json
+  auth: bearer
+}
+
+headers {
+  Content-Type: application/json
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {
+    "infra_cents": 0,
+    "people_cents": 0,
+    "support_cents": 0
+  }
+}
+
+docs {
+  Operators only, with a cookie session only. In whole US cents.
+
+  This call needs a browser session, not a token: sign in to the web app instead of using the token variable.
+}

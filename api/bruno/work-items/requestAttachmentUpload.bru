@@ -1,0 +1,31 @@
+meta {
+  name: Allow one file to be uploaded
+  type: http
+  seq: 237
+}
+
+post {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}/projects/{{ref}}/work-items/{{seq}}/attachments
+  body: json
+  auth: bearer
+}
+
+headers {
+  Content-Type: application/json
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {
+    "content_type": "example",
+    "filename": "example",
+    "size": 1
+  }
+}
+
+docs {
+  Records the attachment as pending and returns a presigned request for exactly that size, valid for 15 minutes. Send the bytes with the method, URL and headers given, then call complete. At most 50 attachments per work item. 503 storage_unavailable when the server has no bucket.
+}

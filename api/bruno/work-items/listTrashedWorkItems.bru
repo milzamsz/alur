@@ -1,0 +1,19 @@
+meta {
+  name: Deleted work items that can still be restored, most recently deleted first (at most 200)
+  type: http
+  seq: 215
+}
+
+get {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}/projects/{{ref}}/trash/work-items
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+docs {
+  A deleted item stays 30 days, then it is removed for good.
+}

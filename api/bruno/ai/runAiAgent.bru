@@ -1,0 +1,19 @@
+meta {
+  name: Run an agent now over the open work
+  type: http
+  seq: 39
+}
+
+post {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}/ai/agents/{{id}}/run
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+docs {
+  Owners and admins only. The run is kept with the others.
+}

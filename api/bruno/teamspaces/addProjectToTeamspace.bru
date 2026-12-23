@@ -1,0 +1,19 @@
+meta {
+  name: Put a project in a teamspace
+  type: http
+  seq: 302
+}
+
+put {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}/teamspaces/{{id}}/projects/{{project}}
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+docs {
+  Doing it twice is fine.
+}

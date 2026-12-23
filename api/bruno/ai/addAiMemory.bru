@@ -1,0 +1,29 @@
+meta {
+  name: Teach the assistant a short fact
+  type: http
+  seq: 47
+}
+
+post {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}/ai/memories
+  body: json
+  auth: bearer
+}
+
+headers {
+  Content-Type: application/json
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {
+    "body": "example"
+  }
+}
+
+docs {
+  Up to 50, each up to 500 characters. Sent to the model as data, not as instructions.
+}

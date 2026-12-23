@@ -1,0 +1,15 @@
+meta {
+  name: Take a project out of a teamspace
+  type: http
+  seq: 301
+}
+
+delete {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}/teamspaces/{{id}}/projects/{{project}}
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}

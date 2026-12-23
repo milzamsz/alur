@@ -1,0 +1,15 @@
+meta {
+  name: The acceptance criteria of a work item, in order
+  type: http
+  seq: 248
+}
+
+get {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}/projects/{{ref}}/work-items/{{seq}}/criteria
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}

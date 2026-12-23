@@ -1,0 +1,31 @@
+meta {
+  name: Replace the labels of a page
+  type: http
+  seq: 130
+}
+
+put {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}/pages/{{id}}/labels
+  body: json
+  auth: bearer
+}
+
+headers {
+  Content-Type: application/json
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {
+    "labels": [
+      "example"
+    ]
+  }
+}
+
+docs {
+  Up to 10 labels of 1 to 30 characters; the same label in another case counts once. Needs edit access to the page.
+}

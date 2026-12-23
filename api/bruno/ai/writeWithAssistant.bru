@@ -1,0 +1,29 @@
+meta {
+  name: Write text for a page
+  type: http
+  seq: 67
+}
+
+post {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}/ai/write
+  body: json
+  auth: bearer
+}
+
+headers {
+  Content-Type: application/json
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {
+    "prompt": "example"
+  }
+}
+
+docs {
+  Returns Markdown for the caller to put where they want it; nothing is changed. The page the caller is on is read as context, if they may see it.
+}

@@ -1,0 +1,19 @@
+meta {
+  name: Confirm that an attachment was uploaded
+  type: http
+  seq: 43
+}
+
+post {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}/ai/attachments/{{id}}/complete
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+docs {
+  Only whoever asked for the upload may complete it, once, after the bytes reached the storage at the announced size.
+}

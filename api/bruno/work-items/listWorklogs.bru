@@ -1,0 +1,19 @@
+meta {
+  name: Time logged on a work item, newest day first (at most 200), with its sum
+  type: http
+  seq: 274
+}
+
+get {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}/projects/{{ref}}/work-items/{{seq}}/worklogs
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+docs {
+  Needs the time feature turned on for the project.
+}

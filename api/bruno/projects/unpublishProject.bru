@@ -1,0 +1,19 @@
+meta {
+  name: Take a published project down
+  type: http
+  seq: 193
+}
+
+delete {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}/projects/{{ref}}/publication
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+docs {
+  Project admins only.
+}

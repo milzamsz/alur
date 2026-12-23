@@ -1,0 +1,19 @@
+meta {
+  name: Status updates of an initiative
+  type: http
+  seq: 104
+}
+
+get {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}/initiatives/{{id}}/updates
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+docs {
+  Newest first, at most 100.
+}

@@ -1,0 +1,27 @@
+meta {
+  name: Add a sticky note
+  type: http
+  seq: 291
+}
+
+post {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}/stickies
+  body: json
+  auth: bearer
+}
+
+headers {
+  Content-Type: application/json
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {}
+}
+
+docs {
+  At most 200 per person per workspace. The colour is yellow when left out.
+}

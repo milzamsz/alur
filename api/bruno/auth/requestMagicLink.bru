@@ -1,0 +1,25 @@
+meta {
+  name: E-mail a one-time sign-in link
+  type: http
+  seq: 9
+}
+
+post {
+  url: {{baseUrl}}/api/v2/auth/magic-link
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "email": "person@example.com"
+  }
+}
+
+docs {
+  Always answers 202, whether or not the address has an account, so it cannot be used to find accounts.
+}

@@ -1,0 +1,31 @@
+meta {
+  name: Apply the selected operations of a proposal
+  type: http
+  seq: 281
+}
+
+post {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}/proposals/{{id}}/apply
+  body: json
+  auth: bearer
+}
+
+headers {
+  Content-Type: application/json
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {
+    "refs": [
+      "example"
+    ]
+  }
+}
+
+docs {
+  Only a person in the signed-in app may apply; a token is refused with 403. All selected operations run in ONE database transaction under the caller's name: all happen or none do. A proposal that is already applied answers 200 with the stored result and does nothing again. A rejected one is 409. A selected operation whose dependency (a {ref} to an earlier operation) is not selected is 422 naming the refs to add. A selected update whose target changed since the proposal was made is 409 with code stale, naming the refs; nothing is applied.
+}

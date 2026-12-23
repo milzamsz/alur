@@ -1,0 +1,19 @@
+meta {
+  name: Archive a cycle
+  type: http
+  seq: 155
+}
+
+delete {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}/projects/{{ref}}/cycles/{{id}}
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+docs {
+  Only a cycle that has ended can be archived.
+}

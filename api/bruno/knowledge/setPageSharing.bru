@@ -1,0 +1,36 @@
+meta {
+  name: Lock a page or share it with chosen people
+  type: http
+  seq: 132
+}
+
+put {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}/pages/{{id}}/sharing
+  body: json
+  auth: bearer
+}
+
+headers {
+  Content-Type: application/json
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {
+    "locked": false,
+    "members": [
+      {
+        "role": "view",
+        "user_id": "00000000-0000-0000-0000-000000000000"
+      }
+    ],
+    "restricted": false
+  }
+}
+
+docs {
+  Locked: read-only for everyone but the page's managers. Restricted: seen only by the managers and the people listed, each as a viewer or an editor. The list replaces the old one. Only the page's managers may.
+}

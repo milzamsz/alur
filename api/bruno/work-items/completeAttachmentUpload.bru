@@ -1,0 +1,19 @@
+meta {
+  name: Confirm that a file reached the storage
+  type: http
+  seq: 240
+}
+
+post {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}/projects/{{ref}}/work-items/{{seq}}/attachments/{{id}}/complete
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+docs {
+  Only the person who asked for the upload. The storage is asked for the object's size, and it must be the announced one; otherwise the object and the record are removed (422).
+}

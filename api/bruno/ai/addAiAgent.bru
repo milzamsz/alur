@@ -1,0 +1,30 @@
+meta {
+  name: Make an agent
+  type: http
+  seq: 36
+}
+
+post {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}/ai/agents
+  body: json
+  auth: bearer
+}
+
+headers {
+  Content-Type: application/json
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {
+    "instructions": "example",
+    "name": "example"
+  }
+}
+
+docs {
+  A name and standing instructions that apply when it is chosen in a question. Up to 20; names are unique ignoring case. Owners and admins only.
+}

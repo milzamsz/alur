@@ -1,0 +1,15 @@
+meta {
+  name: Remove a webhook
+  type: http
+  seq: 314
+}
+
+delete {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}/webhooks/{{id}}
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}

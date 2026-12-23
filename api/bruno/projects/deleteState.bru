@@ -1,0 +1,19 @@
+meta {
+  name: Delete a state
+  type: http
+  seq: 207
+}
+
+delete {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}/projects/{{ref}}/states/{{id}}
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+docs {
+  Refused while work items use it, and for the last default state.
+}

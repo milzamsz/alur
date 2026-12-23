@@ -1,0 +1,15 @@
+meta {
+  name: Remove an agent
+  type: http
+  seq: 37
+}
+
+delete {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}/ai/agents/{{id}}
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}

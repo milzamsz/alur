@@ -1,0 +1,15 @@
+meta {
+  name: One project, by identifier, an old identifier, or id
+  type: http
+  seq: 146
+}
+
+get {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}/projects/{{ref}}
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}

@@ -1,0 +1,15 @@
+meta {
+  name: Take a work item out of a module
+  type: http
+  seq: 188
+}
+
+delete {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}/projects/{{ref}}/modules/{{id}}/work-items/{{seq}}
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}

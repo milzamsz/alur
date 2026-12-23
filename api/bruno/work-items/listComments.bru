@@ -1,0 +1,15 @@
+meta {
+  name: Comments on a work item, oldest first
+  type: http
+  seq: 242
+}
+
+get {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}/projects/{{ref}}/work-items/{{seq}}/comments
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}

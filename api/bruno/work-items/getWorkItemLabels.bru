@@ -1,0 +1,15 @@
+meta {
+  name: Ids of the labels on a work item
+  type: http
+  seq: 254
+}
+
+get {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}/projects/{{ref}}/work-items/{{seq}}/labels
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}

@@ -1,0 +1,24 @@
+meta {
+  name: Time logged on a project's work items in a period, per person
+  type: http
+  seq: 214
+}
+
+get {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}/projects/{{ref}}/time
+  body: none
+  auth: bearer
+}
+
+params:query {
+  ~from: 2026-01-01
+  ~to: 2026-01-01
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+docs {
+  The last 30 days when from and to are left out; at most a year. Work items in the trash do not count. Needs the time feature.
+}

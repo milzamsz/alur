@@ -1,0 +1,15 @@
+meta {
+  name: Delete a dashboard
+  type: http
+  seq: 79
+}
+
+delete {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}/dashboards/{{id}}
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}

@@ -1,0 +1,27 @@
+meta {
+  name: Change a view of the whole workspace
+  type: http
+  seq: 311
+}
+
+patch {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}/views/{{id}}
+  body: json
+  auth: bearer
+}
+
+headers {
+  Content-Type: application/json
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {}
+}
+
+docs {
+  The owner, or a workspace owner or admin for a shared view.
+}

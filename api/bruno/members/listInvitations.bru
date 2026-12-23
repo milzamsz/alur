@@ -1,0 +1,15 @@
+meta {
+  name: Pending invitations
+  type: http
+  seq: 108
+}
+
+get {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}/invitations
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}

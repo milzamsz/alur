@@ -1,0 +1,29 @@
+meta {
+  name: Create a cycle
+  type: http
+  seq: 154
+}
+
+post {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}/projects/{{ref}}/cycles
+  body: json
+  auth: bearer
+}
+
+headers {
+  Content-Type: application/json
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {
+    "name": "example"
+  }
+}
+
+docs {
+  Dates come as a pair or not at all.
+}

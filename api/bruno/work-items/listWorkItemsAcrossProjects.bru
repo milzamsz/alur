@@ -1,0 +1,27 @@
+meta {
+  name: Work items of every project the caller can see
+  type: http
+  seq: 323
+}
+
+get {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}/work-items
+  body: none
+  auth: bearer
+}
+
+params:query {
+  ~state_group: backlog
+  ~priority: urgent
+  ~assignee: example
+  ~project: example
+  ~q: example
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+docs {
+  Newest change first, at most 200. Archived items and projects the caller cannot see are left out. The filters are those of a workspace view.
+}

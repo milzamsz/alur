@@ -1,0 +1,19 @@
+meta {
+  name: Put a project in an initiative
+  type: http
+  seq: 103
+}
+
+put {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}/initiatives/{{id}}/projects/{{project}}
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+docs {
+  Only a project the caller may see. Doing it twice is fine.
+}

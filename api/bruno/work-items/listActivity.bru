@@ -1,0 +1,15 @@
+meta {
+  name: What changed on a work item, newest first (latest 100)
+  type: http
+  seq: 232
+}
+
+get {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}/projects/{{ref}}/work-items/{{seq}}/activity
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}

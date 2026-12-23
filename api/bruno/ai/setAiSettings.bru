@@ -1,0 +1,31 @@
+meta {
+  name: Turn the assistant, agents and memory on or off
+  type: http
+  seq: 55
+}
+
+put {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}/ai/settings
+  body: json
+  auth: bearer
+}
+
+headers {
+  Content-Type: application/json
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {
+    "agents_enabled": false,
+    "enabled": false,
+    "memory_enabled": false
+  }
+}
+
+docs {
+  Owners and admins only. With the assistant off every other call under ai answers 404 except this one and the models.
+}

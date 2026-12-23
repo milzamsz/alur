@@ -1,0 +1,29 @@
+meta {
+  name: Put a request in a project's intake
+  type: http
+  seq: 167
+}
+
+post {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}/projects/{{ref}}/intake
+  body: json
+  auth: bearer
+}
+
+headers {
+  Content-Type: application/json
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {
+    "title": "example"
+  }
+}
+
+docs {
+  Needs comment access to the project.
+}

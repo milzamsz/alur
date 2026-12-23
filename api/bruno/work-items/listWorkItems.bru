@@ -1,0 +1,30 @@
+meta {
+  name: Work items of a project
+  type: http
+  seq: 227
+}
+
+get {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}/projects/{{ref}}/work-items
+  body: none
+  auth: bearer
+}
+
+params:query {
+  ~state: 00000000-0000-0000-0000-000000000000
+  ~assignee: 00000000-0000-0000-0000-000000000000
+  ~cycle: 00000000-0000-0000-0000-000000000000
+  ~module: 00000000-0000-0000-0000-000000000000
+  ~priority: urgent
+  ~q: example
+  ~limit: 1
+  ~cursor: example
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+docs {
+  Newest first, one page at a time. Filters combine with AND. The limit is 1 to 200 (default 50), and next_cursor continues where the page ended.
+}

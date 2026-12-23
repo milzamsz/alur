@@ -1,0 +1,27 @@
+meta {
+  name: Change a template
+  type: http
+  seq: 213
+}
+
+patch {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}/projects/{{ref}}/templates/{{id}}
+  body: json
+  auth: bearer
+}
+
+headers {
+  Content-Type: application/json
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {}
+}
+
+docs {
+  Only a project admin. A field left out keeps its value.
+}

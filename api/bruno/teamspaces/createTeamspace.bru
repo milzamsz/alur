@@ -1,0 +1,27 @@
+meta {
+  name: Make a teamspace
+  type: http
+  seq: 295
+}
+
+post {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}/teamspaces
+  body: json
+  auth: bearer
+}
+
+headers {
+  Content-Type: application/json
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {}
+}
+
+docs {
+  A guest cannot. The maker is its first member. A teamspace changes nobody's access to a project.
+}

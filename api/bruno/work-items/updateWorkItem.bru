@@ -1,0 +1,27 @@
+meta {
+  name: Change a work item
+  type: http
+  seq: 231
+}
+
+patch {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}/projects/{{ref}}/work-items/{{seq}}
+  body: json
+  auth: bearer
+}
+
+headers {
+  Content-Type: application/json
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {}
+}
+
+docs {
+  Send only what changes. start_date, due_date and parent can be set to null to clear them.
+}

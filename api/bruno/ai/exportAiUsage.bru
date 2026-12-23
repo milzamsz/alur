@@ -1,0 +1,24 @@
+meta {
+  name: The use of the assistant as a CSV
+  type: http
+  seq: 66
+}
+
+get {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}/ai/usage/export.csv
+  body: none
+  auth: bearer
+}
+
+params:query {
+  ~scope: me
+  ~days: 30
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+docs {
+  One row per day and kind. With scope=workspace it needs an owner or an admin.
+}

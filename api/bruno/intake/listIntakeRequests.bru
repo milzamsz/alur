@@ -1,0 +1,23 @@
+meta {
+  name: Requests waiting in a project's intake
+  type: http
+  seq: 166
+}
+
+get {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}/projects/{{ref}}/intake
+  body: none
+  auth: bearer
+}
+
+params:query {
+  ~view: pending
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+docs {
+  view is pending (waiting, newest first; the default), snoozed (put aside until a time) or closed (accepted, declined or duplicate). Needs the intake feature on.
+}

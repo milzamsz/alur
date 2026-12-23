@@ -1,0 +1,29 @@
+meta {
+  name: Turn the public form on or off
+  type: http
+  seq: 169
+}
+
+put {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}/projects/{{ref}}/intake-settings
+  body: json
+  auth: bearer
+}
+
+headers {
+  Content-Type: application/json
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {
+    "public_enabled": false
+  }
+}
+
+docs {
+  rotate makes a new address; the old one stops working.
+}

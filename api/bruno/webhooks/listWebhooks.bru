@@ -1,0 +1,19 @@
+meta {
+  name: Webhooks of the workspace
+  type: http
+  seq: 312
+}
+
+get {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}/webhooks
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+docs {
+  Workspace owners and admins only. The secret is not shown. events lists what a webhook can ask for.
+}

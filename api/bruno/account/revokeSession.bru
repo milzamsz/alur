@@ -1,0 +1,21 @@
+meta {
+  name: Sign a device out
+  type: http
+  seq: 3
+}
+
+delete {
+  url: {{baseUrl}}/api/v2/account/sessions/{{id}}
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+docs {
+  Cookie session only. A session that is not the caller's answers 404, the same as one that is already gone.
+
+  This call needs a browser session, not a token: sign in to the web app instead of using the token variable.
+}

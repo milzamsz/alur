@@ -1,0 +1,15 @@
+meta {
+  name: The newest status updates of the workspace, in projects the caller can see
+  type: http
+  seq: 307
+}
+
+get {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}/updates
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}

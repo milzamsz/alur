@@ -1,0 +1,19 @@
+meta {
+  name: The work item templates of a project, by name
+  type: http
+  seq: 209
+}
+
+get {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}/projects/{{ref}}/templates
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+docs {
+  Anyone who can see the project may read them; they fill the form that creates a work item.
+}

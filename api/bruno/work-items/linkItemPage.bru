@@ -1,0 +1,29 @@
+meta {
+  name: Link a page to a work item
+  type: http
+  seq: 262
+}
+
+post {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}/projects/{{ref}}/work-items/{{seq}}/pages
+  body: json
+  auth: bearer
+}
+
+headers {
+  Content-Type: application/json
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {
+    "page_id": "00000000-0000-0000-0000-000000000000"
+  }
+}
+
+docs {
+  Needs edit permission on the work item and view access to the page, which must be in the item's project or in the workspace wiki. A page the caller cannot see is 404; a page of another project is 422 on page_id. Linking twice is not an error and returns the same link.
+}

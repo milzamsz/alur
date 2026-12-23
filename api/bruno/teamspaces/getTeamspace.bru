@@ -1,0 +1,15 @@
+meta {
+  name: One teamspace
+  type: http
+  seq: 297
+}
+
+get {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}/teamspaces/{{id}}
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}

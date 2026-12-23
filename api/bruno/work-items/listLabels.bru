@@ -1,0 +1,15 @@
+meta {
+  name: Labels of a project
+  type: http
+  seq: 173
+}
+
+get {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}/projects/{{ref}}/labels
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}

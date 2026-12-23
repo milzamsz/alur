@@ -1,0 +1,31 @@
+meta {
+  name: Allow a file to be uploaded to a page
+  type: http
+  seq: 126
+}
+
+post {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}/pages/{{id}}/files
+  body: json
+  auth: bearer
+}
+
+headers {
+  Content-Type: application/json
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {
+    "content_type": "example",
+    "filename": "example",
+    "size": 1
+  }
+}
+
+docs {
+  Needs edit access to the page. The answer says where to send the bytes (a presigned address for exactly this type and size); then confirm with the complete call. Up to 25 MB and 100 files a page. 503 when the server has no storage.
+}

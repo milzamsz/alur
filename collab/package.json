@@ -1,0 +1,32 @@
+{
+	"name": "alur-collab",
+	"private": true,
+	"license": "MIT",
+	"type": "module",
+	"description": "The collaboration server of Alur: Hocuspocus, holding no rules. It asks the Go server who may connect and where to load and store a page.",
+	"scripts": {
+		"start": "node src/main.mjs",
+		"test": "node --test \"test/*.test.mjs\"",
+		"load": "node test/load.mjs"
+	},
+	"engines": {
+		"node": ">=22"
+	},
+	"dependencies": {
+		"@hocuspocus/server": "4.9.0",
+		"@tiptap/core": "3.34.0",
+		"@tiptap/extension-image": "3.34.0",
+		"@tiptap/extension-list": "3.34.0",
+		"@tiptap/extension-table": "3.34.0",
+		"@tiptap/markdown": "3.34.0",
+		"@tiptap/pm": "3.34.0",
+		"@tiptap/starter-kit": "3.34.0",
+		"@tiptap/y-tiptap": "3.3.1",
+		"y-protocols": "1.0.6",
+		"yjs": "13.6.33"
+	},
+	"devDependencies": {
+		"@hocuspocus/provider": "4.9.0",
+		"ws": "8.23.0"
+	}
+}

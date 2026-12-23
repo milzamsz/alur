@@ -1,0 +1,19 @@
+meta {
+  name: Move a work item to the trash
+  type: http
+  seq: 229
+}
+
+delete {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}/projects/{{ref}}/work-items/{{seq}}
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+docs {
+  Its creator or a project admin. It stays in the trash for 30 days, where it can be restored, and is then removed for good.
+}

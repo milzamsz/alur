@@ -1,0 +1,19 @@
+meta {
+  name: Turn a proposal down
+  type: http
+  seq: 282
+}
+
+post {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}/proposals/{{id}}/reject
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+docs {
+  Only a person in the signed-in app may. A rejected proposal can never be applied. Rejecting twice changes nothing; an applied one is 409.
+}

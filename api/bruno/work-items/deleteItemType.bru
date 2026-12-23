@@ -1,0 +1,19 @@
+meta {
+  name: Remove a work item type
+  type: http
+  seq: 220
+}
+
+delete {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}/projects/{{ref}}/types/{{id}}
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+docs {
+  Only a project admin. Its items stay and have no type.
+}

@@ -1,0 +1,19 @@
+meta {
+  name: Put a user in a teamspace
+  type: http
+  seq: 300
+}
+
+put {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}/teamspaces/{{id}}/members/{{user}}
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+docs {
+  Doing it twice is fine.
+}

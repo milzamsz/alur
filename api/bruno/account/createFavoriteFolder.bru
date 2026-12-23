@@ -1,0 +1,29 @@
+meta {
+  name: Make a folder for favorites
+  type: http
+  seq: 91
+}
+
+post {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}/favorites/folders
+  body: json
+  auth: bearer
+}
+
+headers {
+  Content-Type: application/json
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {
+    "name": "example"
+  }
+}
+
+docs {
+  Private to the caller. The new folder goes first. At most 20.
+}

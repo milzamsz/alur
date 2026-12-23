@@ -1,0 +1,19 @@
+meta {
+  name: A short-lived link to download a file
+  type: http
+  seq: 239
+}
+
+get {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}/projects/{{ref}}/work-items/{{seq}}/attachments/{{id}}
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+docs {
+  Valid for 5 minutes. The file is sent as an attachment under its name, never shown inline.
+}

@@ -1,0 +1,19 @@
+meta {
+  name: Unlink a page from a work item
+  type: http
+  seq: 263
+}
+
+delete {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}/projects/{{ref}}/work-items/{{seq}}/pages/{{page_id}}
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+docs {
+  Removes only the link; the page is untouched. A page that is not linked is 404.
+}

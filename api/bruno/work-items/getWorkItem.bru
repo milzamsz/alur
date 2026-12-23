@@ -1,0 +1,19 @@
+meta {
+  name: One work item by its number within the project
+  type: http
+  seq: 230
+}
+
+get {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}/projects/{{ref}}/work-items/{{seq}}
+  body: none
+  auth: bearer
+}
+
+params:query {
+  ~active_only: false
+}
+
+auth:bearer {
+  token: {{token}}
+}

@@ -1,0 +1,55 @@
+# Builds the two images of Alur v2 for a tag, scans them, publishes them to GitHub's registry and signs them without a
+# key: the signature comes from this workflow's own identity (GitHub's OIDC), so there is no key to guard or rotate.
+# It publishes to the registry of the repository it runs in, so a fork that pushes a tag publishes to its own.
+name: Release
+
+on:
+  push:
+    tags: ["v2.*"]
+
+permissions:
+  contents: read
+
+jobs:
+  images:
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      packages: write
+      id-token: write   # the keyless signature
+    env:
+      REGISTRY: ghcr.io/${{ github.repository }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7
+        with:
+          go-version-file: go.mod
+          cache: false
+      - name: Install cosign
+        # built from source at a release that exists (v2.6.5, August 2026) rather than through a third-party action
+        run: go install github.com/sigstore/cosign/v2/cmd/cosign@v2.6.5
+      - name: Log in to the registry
+        run: echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
+      - name: Build
+        run: |
+          VERSION="${GITHUB_REF_NAME}"
+          docker build -t "$REGISTRY/alur-v2:$VERSION" --build-arg VERSION="$VERSION" --build-arg COMMIT="$GITHUB_SHA" .
+          docker build -t "$REGISTRY/alur-collab:$VERSION" -f collab/Dockerfile collab
+      - name: Scan (fails on HIGH or CRITICAL)
+        run: |
+          for image in alur-v2 alur-collab; do
+            docker run --rm -v /var/run/docker.sock:/var/run/docker.sock aquasec/trivy:0.58.1 image --severity HIGH,CRITICAL --exit-code 1 "$REGISTRY/$image:${GITHUB_REF_NAME}"
+          done
+      - name: Software bill of materials
+        run: |
+          for image in alur-v2 alur-collab; do
+            docker run --rm -e SYFT_CHECK_FOR_APP_UPDATE=false -v /var/run/docker.sock:/var/run/docker.sock anchore/syft:v1.57.2 "docker:$REGISTRY/$image:${GITHUB_REF_NAME}" -o cyclonedx-json -q > "$image.cdx.json"
+          done
+      - name: Push and sign by digest
+        run: |
+          for image in alur-v2 alur-collab; do
+            docker push "$REGISTRY/$image:${GITHUB_REF_NAME}"
+            digest="$(docker inspect --format '{{index .RepoDigests 0}}' "$REGISTRY/$image:${GITHUB_REF_NAME}")"
+            cosign sign --yes "$digest"
+            cosign attest --yes --type cyclonedx --predicate "$image.cdx.json" "$digest"
+          done

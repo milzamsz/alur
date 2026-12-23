@@ -1,0 +1,15 @@
+meta {
+  name: What a public intake form is for
+  type: http
+  seq: 25
+}
+
+get {
+  url: {{baseUrl}}/api/v2/public/intake/{{linkToken}}
+  body: none
+  auth: none
+}
+
+docs {
+  No sign-in. A token that is wrong, or a form that is off, answers 404.
+}

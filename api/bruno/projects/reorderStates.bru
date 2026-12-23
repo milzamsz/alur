@@ -1,0 +1,31 @@
+meta {
+  name: Reorder a project's workflow states
+  type: http
+  seq: 206
+}
+
+put {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}/projects/{{ref}}/states/order
+  body: json
+  auth: bearer
+}
+
+headers {
+  Content-Type: application/json
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {
+    "ids": [
+      "00000000-0000-0000-0000-000000000000"
+    ]
+  }
+}
+
+docs {
+  Requires project admin access. Supply every current state ID exactly once, in the desired order.
+}

@@ -1,0 +1,21 @@
+meta {
+  name: Where the caller is signed in
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}/api/v2/account/sessions
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+docs {
+  Cookie session only. current marks the session this request came from.
+
+  This call needs a browser session, not a token: sign in to the web app instead of using the token variable.
+}

@@ -1,0 +1,15 @@
+meta {
+  name: A published project, read-only
+  type: http
+  seq: 27
+}
+
+get {
+  url: {{baseUrl}}/api/v2/public/projects/{{linkToken}}
+  body: none
+  auth: none
+}
+
+docs {
+  No sign-in. Shows the project's name, description, columns and, for each open work item, its key, title, state and priority; never people, comments, item text or files. At most 300 items. A token that is wrong or was replaced, a project that was archived and a workspace that no longer allows publishing all answer 404.
+}

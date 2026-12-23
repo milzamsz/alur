@@ -1,0 +1,15 @@
+meta {
+  name: Archive a page
+  type: http
+  seq: 120
+}
+
+delete {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}/pages/{{id}}
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}

@@ -1,0 +1,29 @@
+meta {
+  name: Triage a request
+  type: http
+  seq: 171
+}
+
+post {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}/projects/{{ref}}/intake/{{id}}/decide
+  body: json
+  auth: bearer
+}
+
+headers {
+  Content-Type: application/json
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {
+    "action": "accept"
+  }
+}
+
+docs {
+  accept makes a work item in the project's default state (with a priority if given); decline closes it; duplicate adds the request as a comment on duplicate_of and closes it; snooze hides it until snooze_until; unsnooze shows it again. Needs edit access. A request that was decided already answers 409.
+}

@@ -1,0 +1,19 @@
+meta {
+  name: The skills the caller can use
+  type: http
+  seq: 56
+}
+
+get {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}/ai/skills
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+docs {
+  The workspace's skills and the caller's own personal ones.
+}

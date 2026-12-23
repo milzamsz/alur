@@ -1,0 +1,15 @@
+meta {
+  name: Remove an acceptance criterion
+  type: http
+  seq: 251
+}
+
+delete {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}/projects/{{ref}}/work-items/{{seq}}/criteria/{{id}}
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}

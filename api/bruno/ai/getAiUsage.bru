@@ -1,0 +1,24 @@
+meta {
+  name: How much the assistant was used
+  type: http
+  seq: 65
+}
+
+get {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}/ai/usage
+  body: none
+  auth: bearer
+}
+
+params:query {
+  ~scope: me
+  ~days: 30
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+docs {
+  Answers counted per day over the last days (default 30, up to 365), for the caller or, with scope=workspace, for the whole workspace (owners and admins only). Only counts are kept, never what was asked.
+}

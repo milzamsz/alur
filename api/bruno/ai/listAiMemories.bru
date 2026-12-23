@@ -1,0 +1,19 @@
+meta {
+  name: What the workspace asked the assistant to keep in mind
+  type: http
+  seq: 46
+}
+
+get {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}/ai/memories
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+docs {
+  Owners and admins only. 404 when the assistant is off.
+}

@@ -1,0 +1,29 @@
+meta {
+  name: Publish a project as a read-only page, or replace its address
+  type: http
+  seq: 195
+}
+
+put {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}/projects/{{ref}}/publication
+  body: json
+  auth: bearer
+}
+
+headers {
+  Content-Type: application/json
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {
+    "rotate": false
+  }
+}
+
+docs {
+  Project admins only, and only when the workspace allows it (policy public_projects). With rotate the old address stops working.
+}

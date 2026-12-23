@@ -1,0 +1,19 @@
+meta {
+  name: Summarize a wiki or project page
+  type: http
+  seq: 123
+}
+
+post {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}/pages/{{id}}/ai/summary
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+docs {
+  Needs view access to the page. The text is only shown to the person who asked.
+}

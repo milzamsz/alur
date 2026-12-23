@@ -1,0 +1,23 @@
+meta {
+  name: The caller's own sticky notes in this workspace, newest first
+  type: http
+  seq: 290
+}
+
+get {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}/stickies
+  body: none
+  auth: bearer
+}
+
+params:query {
+  ~q: example
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+docs {
+  Private to the author. q keeps the notes whose text contains it (case-insensitive).
+}

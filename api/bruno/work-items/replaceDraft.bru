@@ -1,0 +1,27 @@
+meta {
+  name: Change one of the caller's drafts
+  type: http
+  seq: 88
+}
+
+put {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}/drafts/{{id}}
+  body: json
+  auth: bearer
+}
+
+headers {
+  Content-Type: application/json
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {}
+}
+
+docs {
+  A draft that is not the caller's answers 404.
+}

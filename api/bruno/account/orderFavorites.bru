@@ -1,0 +1,38 @@
+meta {
+  name: Set the order of the folders and of the favorites in them
+  type: http
+  seq: 94
+}
+
+put {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}/favorites/order
+  body: json
+  auth: bearer
+}
+
+headers {
+  Content-Type: application/json
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {
+    "folders": [
+      "00000000-0000-0000-0000-000000000000"
+    ],
+    "items": [
+      {
+        "folder_id": "00000000-0000-0000-0000-000000000000",
+        "id": "00000000-0000-0000-0000-000000000000",
+        "kind": "work_item"
+      }
+    ]
+  }
+}
+
+docs {
+  The folders in order, and the favorites with the folder each sits in (null for the top level), in order. All or nothing. Favorites not named keep their place.
+}

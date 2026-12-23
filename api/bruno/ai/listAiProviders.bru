@@ -1,0 +1,19 @@
+meta {
+  name: The models the workspace brought
+  type: http
+  seq: 50
+}
+
+get {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}/ai/providers
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+docs {
+  Owners and admins only. A key is never returned, only whether there is one and its last characters. server_model says whether the server has a model of its own to fall back on.
+}

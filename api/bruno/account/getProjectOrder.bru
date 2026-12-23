@@ -1,0 +1,19 @@
+meta {
+  name: The caller's own order of the project list
+  type: http
+  seq: 142
+}
+
+get {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}/project-order
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+docs {
+  Empty when the caller never ordered it. Projects not listed follow in the default order.
+}

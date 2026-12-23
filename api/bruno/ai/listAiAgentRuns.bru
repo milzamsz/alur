@@ -1,0 +1,19 @@
+meta {
+  name: What an agent wrote when it ran
+  type: http
+  seq: 40
+}
+
+get {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}/ai/agents/{{id}}/runs
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+docs {
+  The last 50 runs, newest first. Owners and admins only, since an agent reads the work of the whole workspace. A run only writes text; it changes nothing.
+}

@@ -1,0 +1,15 @@
+meta {
+  name: End the current session
+  type: http
+  seq: 8
+}
+
+post {
+  url: {{baseUrl}}/api/v2/auth/logout
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}

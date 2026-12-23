@@ -1,0 +1,25 @@
+meta {
+  name: Security-relevant changes in the workspace
+  type: http
+  seq: 69
+}
+
+get {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}/audit-log
+  body: none
+  auth: bearer
+}
+
+params:query {
+  ~action: example
+  ~limit: 1
+  ~cursor: example
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+docs {
+  Owners and admins only. Newest first.
+}

@@ -1,0 +1,29 @@
+meta {
+  name: Change how the cycles of a project behave
+  type: http
+  seq: 152
+}
+
+put {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}/projects/{{ref}}/cycle-settings
+  body: json
+  auth: bearer
+}
+
+headers {
+  Content-Type: application/json
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {
+    "auto_rollover": false
+  }
+}
+
+docs {
+  With auto_rollover on, the work that is not completed or cancelled when a cycle ends moves to the next cycle that is running or coming, once an hour. Needs a project admin.
+}

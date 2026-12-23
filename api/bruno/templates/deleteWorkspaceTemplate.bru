@@ -1,0 +1,19 @@
+meta {
+  name: Remove a template
+  type: http
+  seq: 305
+}
+
+delete {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}/templates/{{id}}
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+docs {
+  Owners and admins only. What was made from it stays.
+}

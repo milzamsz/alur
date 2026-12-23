@@ -1,0 +1,19 @@
+meta {
+  name: Add the starter templates the project does not have yet
+  type: http
+  seq: 211
+}
+
+post {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}/projects/{{ref}}/templates/starter
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+docs {
+  Adds Task, Bug, Feature, Idea, Content, Campaign, Research and Decision (with a short Markdown outline each) when no template of that name exists, ignoring case; an existing template is never changed. Only a project admin. If the missing ones would not fit under the limit of 50 templates, nothing is added (422).
+}

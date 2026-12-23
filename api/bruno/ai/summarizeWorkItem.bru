@@ -1,0 +1,15 @@
+meta {
+  name: Summarize a work item and what was said on it
+  type: http
+  seq: 233
+}
+
+post {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}/projects/{{ref}}/work-items/{{seq}}/ai/summary
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}

@@ -1,0 +1,27 @@
+meta {
+  name: Change a webhook
+  type: http
+  seq: 315
+}
+
+patch {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}/webhooks/{{id}}
+  body: json
+  auth: bearer
+}
+
+headers {
+  Content-Type: application/json
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {}
+}
+
+docs {
+  An empty events list means every event.
+}

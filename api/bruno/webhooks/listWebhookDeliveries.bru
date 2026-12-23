@@ -1,0 +1,19 @@
+meta {
+  name: The last tries to reach a webhook
+  type: http
+  seq: 316
+}
+
+get {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}/webhooks/{{id}}/deliveries
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+docs {
+  Newest first, at most 50.
+}

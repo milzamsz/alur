@@ -1,0 +1,31 @@
+meta {
+  name: Set the order of the acceptance criteria
+  type: http
+  seq: 250
+}
+
+put {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}/projects/{{ref}}/work-items/{{seq}}/criteria/order
+  body: json
+  auth: bearer
+}
+
+headers {
+  Content-Type: application/json
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {
+    "ids": [
+      "00000000-0000-0000-0000-000000000000"
+    ]
+  }
+}
+
+docs {
+  ids must be exactly the current criteria of the item, each once, in the new order; anything else is 422 on ids.
+}

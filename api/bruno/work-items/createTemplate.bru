@@ -1,0 +1,27 @@
+meta {
+  name: Add a template
+  type: http
+  seq: 210
+}
+
+post {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}/projects/{{ref}}/templates
+  body: json
+  auth: bearer
+}
+
+headers {
+  Content-Type: application/json
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {}
+}
+
+docs {
+  Only a project admin. At most 50 per project; names are unique in a project, ignoring case.
+}

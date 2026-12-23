@@ -1,0 +1,29 @@
+meta {
+  name: Keep a web link on a work item
+  type: http
+  seq: 258
+}
+
+post {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}/projects/{{ref}}/work-items/{{seq}}/links
+  body: json
+  auth: bearer
+}
+
+headers {
+  Content-Type: application/json
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {
+    "url": "example"
+  }
+}
+
+docs {
+  Needs edit permission. The address must start with http:// or https://; at most 20 links per item.
+}

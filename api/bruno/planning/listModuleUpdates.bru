@@ -1,0 +1,19 @@
+meta {
+  name: Status updates of a module, newest first
+  type: http
+  seq: 186
+}
+
+get {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}/projects/{{ref}}/modules/{{id}}/updates
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+docs {
+  id is the module's id or its name. Needs the modules feature.
+}

@@ -1,0 +1,29 @@
+meta {
+  name: Log time on a work item
+  type: http
+  seq: 275
+}
+
+post {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}/projects/{{ref}}/work-items/{{seq}}/worklogs
+  body: json
+  auth: bearer
+}
+
+headers {
+  Content-Type: application/json
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {
+    "minutes": 1
+  }
+}
+
+docs {
+  Needs edit access and the time feature. 1 to 1440 minutes; the day defaults to today and may not be in the future.
+}

@@ -1,0 +1,19 @@
+meta {
+  name: Leave a reaction on a comment
+  type: http
+  seq: 247
+}
+
+put {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}/projects/{{ref}}/work-items/{{seq}}/comments/{{id}}/reactions/{{emoji}}
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+docs {
+  Needs comment permission. Doing it twice changes nothing. The counts come with the comments.
+}

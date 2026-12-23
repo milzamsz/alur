@@ -1,0 +1,29 @@
+meta {
+  name: Live updates of the workspace, as Server-Sent Events
+  type: http
+  seq: 89
+}
+
+get {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}/events
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+docs {
+  A stream that tells a browser which thing changed so that it can fetch it again. It carries identifiers and
+  the type of change, never content, and only about what the caller may see: an event about a private
+  project reaches only the people who can open it, and an inbox event only its person.
+
+  The first event is `hello` with a `cursor`. A client that reconnects sends the last event id it saw in
+  `Last-Event-ID` and receives what it missed; when that is too much, or not a position this server gave
+  out, it receives `resync` and must fetch everything again. A client should open the stream first, then
+  fetch the state, so that nothing in between is lost. Other events: the change types such as
+  `work_item.updated`, `notification.created`, `revoked` (the caller left the workspace) and `reconnect`
+  (the server ends the stream after ten minutes so that the caller signs in again). The stream sends a
+  comment line every 20 seconds. A person may hold ten streams at most.
+}

@@ -1,0 +1,9 @@
+# Extends the default rules. Every allowlist entry needs a written reason and an owner review each release.
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "A made-up model key that the assistant tests send to a fake model server: not a credential, and the tests check it is never read back."
+paths = ['''internal/server/ai_providers_test\.go''']
+regexTarget = "line"
+regexes = ['''"api_key": "sk-test-1234567890"''']

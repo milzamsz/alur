@@ -1,0 +1,19 @@
+meta {
+  name: Saved views of the whole workspace
+  type: http
+  seq: 308
+}
+
+get {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}/views
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+docs {
+  The shared ones and the caller's own private ones, by name.
+}

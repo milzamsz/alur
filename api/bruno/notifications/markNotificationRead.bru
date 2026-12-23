@@ -1,0 +1,15 @@
+meta {
+  name: Mark one notification read
+  type: http
+  seq: 117
+}
+
+post {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}/notifications/{{id}}/read
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}

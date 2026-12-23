@@ -1,0 +1,15 @@
+meta {
+  name: Take back the caller's reaction on a work item
+  type: http
+  seq: 266
+}
+
+delete {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}/projects/{{ref}}/work-items/{{seq}}/reactions/{{emoji}}
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}

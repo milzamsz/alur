@@ -1,0 +1,19 @@
+meta {
+  name: Delete a folder of favorites
+  type: http
+  seq: 92
+}
+
+delete {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}/favorites/folders/{{id}}
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+docs {
+  What was in it stays in the favorites, at the top level.
+}

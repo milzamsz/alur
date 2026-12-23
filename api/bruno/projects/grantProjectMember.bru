@@ -1,0 +1,29 @@
+meta {
+  name: Give a person a role on a project
+  type: http
+  seq: 178
+}
+
+put {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}/projects/{{ref}}/members/{{user}}
+  body: json
+  auth: bearer
+}
+
+headers {
+  Content-Type: application/json
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {
+    "role": "admin"
+  }
+}
+
+docs {
+  Guests use viewer, commenter or editor.
+}

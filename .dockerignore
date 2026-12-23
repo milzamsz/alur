@@ -1,0 +1,8 @@
+web/node_modules
+web/build
+web/.svelte-kit
+e2e
+scripts
+*.md
+!THIRD_PARTY_NOTICES.md
+collab

@@ -1,0 +1,15 @@
+meta {
+  name: A release with its work items
+  type: http
+  seq: 199
+}
+
+get {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}/projects/{{ref}}/releases/{{id}}
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}

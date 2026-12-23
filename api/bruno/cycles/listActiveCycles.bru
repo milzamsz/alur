@@ -1,0 +1,19 @@
+meta {
+  name: The cycles running today, across the projects the caller can see
+  type: http
+  seq: 76
+}
+
+get {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}/cycles/active
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+docs {
+  Only projects with cycles on. The one ending soonest first. Progress counts the work items by state group.
+}

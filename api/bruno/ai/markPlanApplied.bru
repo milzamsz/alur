@@ -1,0 +1,31 @@
+meta {
+  name: Say an action of a plan was made, and where
+  type: http
+  seq: 63
+}
+
+put {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}/ai/threads/{{id}}/messages/{{mid}}/applied
+  body: json
+  auth: bearer
+}
+
+headers {
+  Content-Type: application/json
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {
+    "href": "example",
+    "index": 0,
+    "label": "example"
+  }
+}
+
+docs {
+  Only for the caller's own conversation, and only for an action the plan has. A place in the app, so the plan can point to it.
+}

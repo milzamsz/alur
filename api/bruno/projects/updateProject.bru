@@ -1,0 +1,23 @@
+meta {
+  name: Change name, description, icon, visibility, features or feature names
+  type: http
+  seq: 147
+}
+
+patch {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}/projects/{{ref}}
+  body: json
+  auth: bearer
+}
+
+headers {
+  Content-Type: application/json
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {}
+}

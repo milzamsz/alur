@@ -1,0 +1,29 @@
+meta {
+  name: Save a view
+  type: http
+  seq: 223
+}
+
+post {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}/projects/{{ref}}/views
+  body: json
+  auth: bearer
+}
+
+headers {
+  Content-Type: application/json
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {
+    "name": "example"
+  }
+}
+
+docs {
+  A private view needs view access to the project; a shared one needs edit access.
+}

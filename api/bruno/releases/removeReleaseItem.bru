@@ -1,0 +1,15 @@
+meta {
+  name: Take a work item out of a release
+  type: http
+  seq: 201
+}
+
+delete {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}/projects/{{ref}}/releases/{{id}}/items/{{seq}}
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}

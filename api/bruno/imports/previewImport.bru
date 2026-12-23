@@ -1,0 +1,30 @@
+meta {
+  name: See what an import would do
+  type: http
+  seq: 164
+}
+
+post {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}/projects/{{ref}}/imports/preview
+  body: json
+  auth: bearer
+}
+
+headers {
+  Content-Type: application/json
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {
+    "content": "example",
+    "format": "csv"
+  }
+}
+
+docs {
+  Nothing is created. csv takes the columns title (or name, summary), description, state, priority, labels, assignees (emails), start_date, due_date. jira reads a Jira CSV export (Summary, Status, Priority, Assignee, Labels, Due date). plane reads a Plane export (Name, State, Priority, Labels, Assignee, Start Date, Target Date).
+}

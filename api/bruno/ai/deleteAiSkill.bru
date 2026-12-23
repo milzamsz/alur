@@ -1,0 +1,19 @@
+meta {
+  name: Remove a skill
+  type: http
+  seq: 58
+}
+
+delete {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}/ai/skills/{{id}}
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+docs {
+  A personal skill by its owner; a workspace skill by owners and admins. Anyone else finds nothing.
+}

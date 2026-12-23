@@ -1,0 +1,31 @@
+meta {
+  name: Confirm or fail a contribution by hand
+  type: http
+  seq: 20
+}
+
+post {
+  url: {{baseUrl}}/api/v2/operator/contributions/{{id}}/settle
+  body: json
+  auth: bearer
+}
+
+headers {
+  Content-Type: application/json
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {
+    "paid": false
+  }
+}
+
+docs {
+  Operators only, with a cookie session only. For a payment confirmed outside a provider, such as a bank transfer. Settling twice changes nothing.
+
+  This call needs a browser session, not a token: sign in to the web app instead of using the token variable.
+}

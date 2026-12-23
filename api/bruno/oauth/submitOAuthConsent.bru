@@ -1,0 +1,33 @@
+meta {
+  name: Approve or deny an MCP client
+  type: http
+  seq: 16
+}
+
+post {
+  url: {{baseUrl}}/api/v2/oauth/consent
+  body: json
+  auth: bearer
+}
+
+headers {
+  Content-Type: application/json
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {
+    "approve": false,
+    "client_id": "example",
+    "redirect_uri": "example"
+  }
+}
+
+docs {
+  A cookie session only, never an API token. Answers with the address to send the browser to: the client's redirect_uri with a code, or with error=access_denied.
+
+  This call needs a browser session, not a token: sign in to the web app instead of using the token variable.
+}

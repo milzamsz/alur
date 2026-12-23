@@ -1,0 +1,19 @@
+meta {
+  name: Cycles of a project
+  type: http
+  seq: 153
+}
+
+get {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}/projects/{{ref}}/cycles
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+docs {
+  Status follows the dates: draft (no dates), upcoming, active or completed. Each cycle carries progress by state group.
+}

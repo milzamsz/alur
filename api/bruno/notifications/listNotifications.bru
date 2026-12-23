@@ -1,0 +1,21 @@
+meta {
+  name: The caller's own inbox
+  type: http
+  seq: 115
+}
+
+get {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}/notifications
+  body: none
+  auth: bearer
+}
+
+params:query {
+  ~unread: false
+  ~limit: 1
+  ~cursor: example
+}
+
+auth:bearer {
+  token: {{token}}
+}

@@ -1,0 +1,25 @@
+meta {
+  name: Trade a link token for a session
+  type: http
+  seq: 10
+}
+
+post {
+  url: {{baseUrl}}/api/v2/auth/magic-link/consume
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "token": "example"
+  }
+}
+
+docs {
+  A POST so that mail scanners that open links cannot use the link up. Sets the session cookie.
+}

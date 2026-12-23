@@ -1,0 +1,19 @@
+meta {
+  name: Whether the assistant is on
+  type: http
+  seq: 59
+}
+
+get {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}/ai/status
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+docs {
+  It is on when the workspace brought a model of its own or the server has a model key. source says which answers. Everything else under ai answers 404 when it is off, except the models themselves.
+}

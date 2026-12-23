@@ -1,0 +1,27 @@
+meta {
+  name: Add a link to Home
+  type: http
+  seq: 284
+}
+
+post {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}/quick-links
+  body: json
+  auth: bearer
+}
+
+headers {
+  Content-Type: application/json
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {}
+}
+
+docs {
+  An http or https address. The title is the address's host when left out. At most 50 per person per workspace.
+}

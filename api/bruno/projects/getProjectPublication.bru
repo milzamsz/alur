@@ -1,0 +1,19 @@
+meta {
+  name: Whether a project is published
+  type: http
+  seq: 194
+}
+
+get {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}/projects/{{ref}}/publication
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+docs {
+  Project admins only. allowed says whether the workspace lets projects be published at all.
+}

@@ -1,0 +1,27 @@
+meta {
+  name: Replace the labels on a work item
+  type: http
+  seq: 256
+}
+
+put {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}/projects/{{ref}}/work-items/{{seq}}/labels
+  body: json
+  auth: bearer
+}
+
+headers {
+  Content-Type: application/json
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {
+    "label_ids": [
+      "00000000-0000-0000-0000-000000000000"
+    ]
+  }
+}

@@ -1,0 +1,19 @@
+meta {
+  name: Initiatives of the workspace
+  type: http
+  seq: 97
+}
+
+get {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}/initiatives
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+docs {
+  Newest first. Projects the caller may not see are left out of an initiative and of its progress.
+}

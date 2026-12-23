@@ -1,0 +1,19 @@
+meta {
+  name: Imports of a project
+  type: http
+  seq: 162
+}
+
+get {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}/projects/{{ref}}/imports
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+docs {
+  Newest first. Project admins only.
+}

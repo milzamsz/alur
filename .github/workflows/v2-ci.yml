@@ -1,0 +1,112 @@
+# Every check of the repository, on GitHub-hosted runners. scripts/ci/local.sh runs the same on your machine.
+#
+# Pull requests from forks run here too, so this workflow uses no secrets, has a read-only token, and must never use
+# pull_request_target or a self-hosted runner.
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-v2-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    # Hosted runners are free for public repositories; in a private copy, start this by hand.
+    if: ${{ !github.event.repository.private || github.event_name == 'workflow_dispatch' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    services:
+      postgres:
+        image: postgres:19.0-trixie
+        env:
+          POSTGRES_USER: alur
+          POSTGRES_PASSWORD: alur
+          POSTGRES_DB: postgres
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U alur -d postgres" --health-interval 5s --health-timeout 3s --health-retries 15
+    env:
+      ALUR_V2_TEST_POSTGRES_URL: postgres://alur:alur@localhost:5432/postgres?sslmode=disable
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7
+        with:
+          node-version: 26
+          package-manager-cache: false
+      - uses: pnpm/action-setup@ea17c68df8912ef543352723c149a84f56e3d413 # v6.1.0
+        with:
+          version: 12.23.0
+      - uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7
+        with:
+          go-version-file: go.mod
+          cache-dependency-path: go.sum
+
+      - name: Pins and lock files
+        run: bash scripts/ci/verify-locks.sh
+      - name: Vet
+        run: go vet ./...
+      - name: Test with race detector
+        run: go test -race -count=1 ./...
+      - name: Web dependencies, check and unit tests
+        working-directory: web
+        run: |
+          pnpm install --frozen-lockfile
+          pnpm check
+          pnpm test
+      - name: Collaboration server tests
+        working-directory: collab
+        run: |
+          pnpm install --frozen-lockfile
+          pnpm test
+      - name: Security (govulncheck, gosec, gitleaks)
+        run: make security
+
+  # The real browser: the whole app against a throw-away database, with the accessibility, keyboard, policy and visual checks.
+  e2e:
+    # Hosted runners are free for public repositories; in a private copy, start this by hand.
+    if: ${{ !github.event.repository.private || github.event_name == 'workflow_dispatch' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    services:
+      postgres:
+        image: postgres:19.0-trixie
+        env:
+          POSTGRES_USER: alur
+          POSTGRES_PASSWORD: alur
+          POSTGRES_DB: postgres
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U alur -d postgres" --health-interval 5s --health-timeout 3s --health-retries 15
+    env:
+      ALUR_V2_TEST_POSTGRES_URL: postgres://alur:alur@localhost:5432/postgres?sslmode=disable
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7
+        with:
+          node-version: 26
+          package-manager-cache: false
+      - uses: pnpm/action-setup@ea17c68df8912ef543352723c149a84f56e3d413 # v6.1.0
+        with:
+          version: 12.23.0
+      - uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7
+        with:
+          go-version-file: go.mod
+          cache-dependency-path: go.sum
+      - name: Browser
+        run: |
+          npm install -g playwright@1.63.0
+          playwright install --with-deps chromium
+      - name: End to end
+        run: bash e2e/run.sh

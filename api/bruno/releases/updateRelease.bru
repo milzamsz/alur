@@ -1,0 +1,27 @@
+meta {
+  name: Change a release
+  type: http
+  seq: 200
+}
+
+patch {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}/projects/{{ref}}/releases/{{id}}
+  body: json
+  auth: bearer
+}
+
+headers {
+  Content-Type: application/json
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {}
+}
+
+docs {
+  Setting it to released stamps the moment; setting it back to planned clears that. An empty release_date clears the day.
+}

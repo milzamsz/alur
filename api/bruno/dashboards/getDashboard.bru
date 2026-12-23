@@ -1,0 +1,19 @@
+meta {
+  name: A dashboard with its widgets measured
+  type: http
+  seq: 80
+}
+
+get {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}/dashboards/{{id}}
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+docs {
+  Every widget is measured for the caller, so it never counts work in a project the caller cannot see. A widget that cannot be measured says why in error.
+}

@@ -1,0 +1,23 @@
+meta {
+  name: Change a teamspace
+  type: http
+  seq: 298
+}
+
+patch {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}/teamspaces/{{id}}
+  body: json
+  auth: bearer
+}
+
+headers {
+  Content-Type: application/json
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {}
+}

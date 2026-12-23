@@ -1,0 +1,27 @@
+meta {
+  name: Add a work item type
+  type: http
+  seq: 219
+}
+
+post {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}/projects/{{ref}}/types
+  body: json
+  auth: bearer
+}
+
+headers {
+  Content-Type: application/json
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {}
+}
+
+docs {
+  Only a project admin. At most 20 per project; names are unique in a project, ignoring case.
+}

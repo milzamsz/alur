@@ -1,0 +1,256 @@
+@font-face {
+  font-family: "Geist";
+  src: url("/fonts/geist/geist-sans-variable.woff2") format("woff2-variations");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Sora";
+  src: url("/fonts/sora/sora-latin-variable.woff2") format("woff2-variations");
+  font-weight: 100 800;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Geist Mono";
+  src: url("/fonts/geist/geist-mono-variable.woff2") format("woff2-variations");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn-svelte/tailwind.css";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* A toast is a notice laid over the page, not a surface in it: a click on one reaches the control underneath, so a
+   message that happens to sit over a button never swallows the press. The toast's own buttons (Undo, close) still work. */
+[data-sonner-toaster],
+[data-sonner-toaster] [data-sonner-toast] {
+	pointer-events: none;
+}
+[data-sonner-toaster] [data-sonner-toast] :is(button, a, [data-button], [data-close-button]) {
+	pointer-events: auto;
+}
+
+@theme inline {
+  --breakpoint-3xl: 1600px;
+  --breakpoint-4xl: 2000px;
+  --font-sans: var(--font-sans);
+  --font-heading: var(--font-heading);
+  --font-mono: var(--font-mono);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-shell: var(--shell);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-surface: var(--surface);
+  --color-surface-foreground: var(--surface-foreground);
+  --color-code: var(--code);
+  --color-code-foreground: var(--code-foreground);
+  --color-code-highlight: var(--code-highlight);
+  --color-code-number: var(--code-number);
+  --color-brand: var(--brand);
+  --color-brand-ink: var(--brand-ink);
+  --color-navy: var(--navy);
+  --color-selection: var(--selection);
+  --color-selection-foreground: var(--selection-foreground);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+:root {
+  --font-sans:
+    "Geist", ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji",
+    "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  --font-heading: "Geist", ui-sans-serif, system-ui, sans-serif;
+  --font-mono:
+    "Geist Mono", ui-monospace, SFMono-Regular, "SF Mono", Consolas,
+    "Liberation Mono", Menlo, monospace;
+  --radius: 0.5rem;
+  /* alur.work brand: a green dot on dark navy. Green carries fills and
+     always pairs with navy text; --brand-ink is the green that is readable
+     as text on the current background. */
+  --brand: #1dd3a7;
+  --brand-ink: #0a7a5f;
+  --navy: #1e2a32;
+  --background: #ffffff;
+  --foreground: #1e2a32;
+  --card: #ffffff;
+  /* The frame around the page: a tint, so the white page reads as a card on it. */
+  --shell: #f1f2f4;
+  --card-foreground: #1e2a32;
+  --popover: #ffffff;
+  --popover-foreground: #1e2a32;
+  --primary: #1dd3a7;
+  --primary-foreground: #12222b;
+  --secondary: #eef2f4;
+  --secondary-foreground: #1e2a32;
+  --muted: #f2f5f6;
+  --muted-foreground: #586973;
+  --accent: #eceef1;
+  --accent-foreground: #1e2a32;
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: #dfe6e9;
+  --input: #d5dde1;
+  --ring: #14b890;
+  --chart-1: oklch(0.55 0.145 221);
+  --chart-2: oklch(0.6 0.14 170);
+  --chart-3: oklch(0.58 0.2 35);
+  --chart-4: oklch(0.56 0.19 310);
+  --chart-5: oklch(0.5 0.12 80);
+  --sidebar: #f5f8f9;
+  --sidebar-foreground: #1e2a32;
+  --sidebar-primary: #1e2a32;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #e6ecef;
+  --sidebar-accent-foreground: #1e2a32;
+  --sidebar-border: #dfe6e9;
+  --sidebar-ring: #14b890;
+  --selection: #1dd3a7;
+  --selection-foreground: #12222b;
+}
+
+.dark {
+  --brand-ink: #1dd3a7;
+  --background: #151e24;
+  --foreground: #e6edf0;
+  --card: #1e2a32;
+  --shell: #0f171c;
+  --card-foreground: #e6edf0;
+  --popover: #212f38;
+  --popover-foreground: #e6edf0;
+  --primary: #1dd3a7;
+  --primary-foreground: #10202a;
+  --secondary: #2a3a45;
+  --secondary-foreground: #e6edf0;
+  --muted: #25333d;
+  --muted-foreground: #9aabb5;
+  --accent: #2a343b;
+  --accent-foreground: #e6edf0;
+  --destructive: oklch(0.704 0.191 22.216);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: #17a987;
+  --chart-1: oklch(0.76 0.13 221);
+  --chart-2: oklch(0.78 0.15 170);
+  --chart-3: oklch(0.72 0.18 35);
+  --chart-4: oklch(0.74 0.17 310);
+  --chart-5: oklch(0.8 0.13 80);
+  --sidebar: #1a252c;
+  --sidebar-foreground: #e6edf0;
+  --sidebar-primary: #1dd3a7;
+  --sidebar-primary-foreground: #10202a;
+  --sidebar-accent: #26353f;
+  --sidebar-accent-foreground: #e6edf0;
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: #17a987;
+  --selection: #1dd3a7;
+  --selection-foreground: #10202a;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  ::selection {
+    @apply bg-selection text-selection-foreground;
+  }
+  :root {
+    accent-color: var(--primary);
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings:
+      "rlig" 1,
+      "calt" 1;
+  }
+}
+
+@layer components {
+  :is(button[aria-busy="true"], form[aria-busy="true"] button[type="submit"]) {
+    position: relative;
+    color: transparent !important;
+    -webkit-text-fill-color: transparent;
+  }
+
+  :is(button[aria-busy="true"], form[aria-busy="true"] button[type="submit"]) > * {
+    visibility: hidden;
+  }
+
+  :is(button[aria-busy="true"], form[aria-busy="true"] button[type="submit"])::after {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    translate: -50% -50%;
+    width: 1rem;
+    height: 1rem;
+    content: "";
+    border: 2px solid var(--muted-foreground);
+    border-top-color: var(--foreground);
+    border-radius: 9999px;
+    animation: goilerplate-spin 0.7s linear infinite;
+  }
+}
+
+@keyframes goilerplate-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Chart colours: eight categorical hues in a fixed order, stepped for each surface. */
+:root {
+  --series-1: #257de0;
+  --series-2: #f47230;
+  --series-3: #00b894;
+  --series-4: #f2a600;
+  --series-5: #ee7fac;
+  --series-6: #008a17;
+  --series-7: #6a4ce2;
+  --series-8: #ec4647;
+}
+.dark {
+  --series-1: #338ced;
+  --series-2: #e76624;
+  --series-3: #00a888;
+  --series-4: #d28e05;
+  --series-5: #e24d8b;
+  --series-6: #0aac23;
+  --series-7: #9887ef;
+  --series-8: #eb6263;
+}

@@ -1,0 +1,23 @@
+meta {
+  name: Plan proposals an agent has made, newest first
+  type: http
+  seq: 279
+}
+
+get {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}/proposals
+  body: none
+  auth: bearer
+}
+
+params:query {
+  ~status: proposed
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+docs {
+  Only proposals of projects the caller can edit; others are not listed. A person or a token may read.
+}

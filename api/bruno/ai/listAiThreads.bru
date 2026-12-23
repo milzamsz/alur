@@ -1,0 +1,19 @@
+meta {
+  name: The caller's recent conversations with the assistant
+  type: http
+  seq: 60
+}
+
+get {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}/ai/threads
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+docs {
+  Only the caller's own, newest first, up to 30.
+}

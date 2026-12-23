@@ -1,0 +1,19 @@
+meta {
+  name: Put a work item in a release
+  type: http
+  seq: 202
+}
+
+put {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}/projects/{{ref}}/releases/{{id}}/items/{{seq}}
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+docs {
+  A work item of the same project, by its number. Doing it twice is fine.
+}

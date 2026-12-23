@@ -1,0 +1,29 @@
+meta {
+  name: Create a milestone
+  type: http
+  seq: 180
+}
+
+post {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}/projects/{{ref}}/milestones
+  body: json
+  auth: bearer
+}
+
+headers {
+  Content-Type: application/json
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {
+    "name": "example"
+  }
+}
+
+docs {
+  Added at the end of the project's own milestones, or of a module's. work_items (identifiers of this project, 1 to 200) go into it; for a module milestone they join the module. A work item has one project milestone and one per module. A bad item creates nothing.
+}

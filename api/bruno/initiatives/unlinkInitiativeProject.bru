@@ -1,0 +1,15 @@
+meta {
+  name: Take a project out of an initiative
+  type: http
+  seq: 102
+}
+
+delete {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}/initiatives/{{id}}/projects/{{project}}
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}

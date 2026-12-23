@@ -1,0 +1,23 @@
+meta {
+  name: Download work items as CSV
+  type: http
+  seq: 324
+}
+
+get {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}/work-items/export.csv
+  body: none
+  auth: bearer
+}
+
+params:query {
+  ~projects: example
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+docs {
+  Up to 50000 work items of the projects the caller can see, or of the projects asked for. Text that starts like a formula is quoted with a leading apostrophe.
+}

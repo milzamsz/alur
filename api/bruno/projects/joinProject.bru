@@ -1,0 +1,19 @@
+meta {
+  name: Join a public project
+  type: http
+  seq: 172
+}
+
+post {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}/projects/{{ref}}/join
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+docs {
+  For members of the workspace. A private project is joined by invitation only (it answers 404); a guest is added by an admin.
+}

@@ -1,0 +1,19 @@
+meta {
+  name: Relations of a work item
+  type: http
+  seq: 269
+}
+
+get {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}/projects/{{ref}}/work-items/{{seq}}/relations
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+docs {
+  Only targets in projects the caller can see are listed.
+}

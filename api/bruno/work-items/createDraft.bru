@@ -1,0 +1,27 @@
+meta {
+  name: Keep an unfinished work item
+  type: http
+  seq: 86
+}
+
+post {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}/drafts
+  body: json
+  auth: bearer
+}
+
+headers {
+  Content-Type: application/json
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {}
+}
+
+docs {
+  At most 100 per person. The fields of the form that are not the title or text go in data as they were chosen; they are checked when the work item is created, not here.
+}

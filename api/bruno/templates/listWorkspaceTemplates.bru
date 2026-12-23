@@ -1,0 +1,23 @@
+meta {
+  name: The workspace's templates
+  type: http
+  seq: 303
+}
+
+get {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}/templates
+  body: none
+  auth: bearer
+}
+
+params:query {
+  ~kind: project
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+docs {
+  Every member may read them. kind narrows the list. A template is what to start from: a project (description, icon, cover, visibility, features, labels), a work item (title, description, priority) or a wiki page (title, text).
+}

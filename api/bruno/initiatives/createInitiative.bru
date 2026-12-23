@@ -1,0 +1,27 @@
+meta {
+  name: Start an initiative
+  type: http
+  seq: 98
+}
+
+post {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}/initiatives
+  body: json
+  auth: bearer
+}
+
+headers {
+  Content-Type: application/json
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {}
+}
+
+docs {
+  A guest cannot. Names are unique in the workspace, ignoring case.
+}

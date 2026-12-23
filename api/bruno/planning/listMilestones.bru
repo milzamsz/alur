@@ -1,0 +1,23 @@
+meta {
+  name: Milestones of a project, grouped by module
+  type: http
+  seq: 179
+}
+
+get {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}/projects/{{ref}}/milestones
+  body: none
+  auth: bearer
+}
+
+params:query {
+  ~module: example
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+docs {
+  The project's own milestones come first (module null), then each module's, each in order. With module only that module's. next marks the first milestone of a group that is not finished; one without work items is not finished. Needs the milestones feature.
+}

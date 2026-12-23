@@ -1,0 +1,19 @@
+meta {
+  name: Go to a file of a page
+  type: http
+  seq: 129
+}
+
+get {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}/pages/{{id}}/files/{{file}}/content
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+docs {
+  Anyone who may see the page gets the file; a picture (png, jpeg, gif or webp) and an allow-listed video or audio file (video/mp4, video/webm, audio/mpeg, audio/mp4, audio/ogg, audio/wav, audio/webm) are sent from this address with Range support, so that the page can show or play it. Every other file answers 302 to a short-lived address that downloads it as an attachment. A file that is not confirmed yet answers 404.
+}

@@ -1,0 +1,30 @@
+meta {
+  name: Start a contribution
+  type: http
+  seq: 71
+}
+
+post {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}/billing/contributions
+  body: json
+  auth: bearer
+}
+
+headers {
+  Content-Type: application/json
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {
+    "amount_cents": 100,
+    "months": 1
+  }
+}
+
+docs {
+  Owners and admins only. Every amount is a whole number of US cents. With a payment provider connected the answer carries the page to pay on; without one, an operator settles the contribution by hand.
+}

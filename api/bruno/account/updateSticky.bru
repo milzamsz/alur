@@ -1,0 +1,27 @@
+meta {
+  name: Change the text or colour of one of the caller's notes
+  type: http
+  seq: 293
+}
+
+patch {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}/stickies/{{id}}
+  body: json
+  auth: bearer
+}
+
+headers {
+  Content-Type: application/json
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {}
+}
+
+docs {
+  Only what is sent changes. A note that is not the caller's answers 404.
+}

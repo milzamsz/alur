@@ -1,0 +1,19 @@
+meta {
+  name: Go to a file attached to a question
+  type: http
+  seq: 44
+}
+
+get {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}/ai/attachments/{{id}}/content
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+docs {
+  Only the person who attached it is redirected to a short-lived address of the file; anyone else, and a file that is not confirmed, answers 404.
+}

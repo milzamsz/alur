@@ -1,0 +1,328 @@
+version: "2"
+sql:
+  - &base
+    engine: postgresql
+    schema: db/migrations
+    queries: internal/tenant/queries
+    gen:
+      go:
+        package: tenantdb
+        out: internal/tenant/tenantdb
+        sql_package: pgx/v5
+        emit_json_tags: true
+        omit_unused_structs: true
+        overrides: &ov
+          - {db_type: uuid, go_type: github.com/google/uuid.UUID}
+          - {db_type: uuid, nullable: true, go_type: {import: github.com/google/uuid, type: NullUUID}}
+          - {db_type: citext, go_type: string}
+          - {db_type: timestamptz, go_type: time.Time}
+          - {db_type: date, go_type: {import: github.com/jackc/pgx/v5/pgtype, type: Date}}
+          - {db_type: citext, nullable: true, go_type: {type: "*string"}}
+  - engine: postgresql
+    schema: db/migrations
+    queries: internal/projects/queries
+    gen:
+      go:
+        package: projectsdb
+        out: internal/projects/projectsdb
+        sql_package: pgx/v5
+        emit_json_tags: true
+        omit_unused_structs: true
+        overrides: *ov
+  - engine: postgresql
+    schema: db/migrations
+    queries: internal/auth/queries
+    gen:
+      go:
+        package: authdb
+        out: internal/auth/authdb
+        sql_package: pgx/v5
+        emit_json_tags: true
+        omit_unused_structs: true
+        overrides: *ov
+  - engine: postgresql
+    schema: db/migrations
+    queries: internal/workitems/queries
+    gen:
+      go:
+        package: workitemsdb
+        out: internal/workitems/workitemsdb
+        sql_package: pgx/v5
+        emit_json_tags: true
+        omit_unused_structs: true
+        overrides: *ov
+  - engine: postgresql
+    schema: db/migrations
+    queries: internal/planning/queries
+    gen:
+      go:
+        package: planningdb
+        out: internal/planning/planningdb
+        sql_package: pgx/v5
+        emit_json_tags: true
+        omit_unused_structs: true
+        overrides: *ov
+  - engine: postgresql
+    schema: db/migrations
+    queries: internal/audit/queries
+    gen:
+      go:
+        package: auditdb
+        out: internal/audit/auditdb
+        sql_package: pgx/v5
+        emit_json_tags: true
+        omit_unused_structs: true
+        overrides: *ov
+  - engine: postgresql
+    schema: db/migrations
+    queries: internal/knowledge/queries
+    gen:
+      go:
+        package: knowledgedb
+        out: internal/knowledge/knowledgedb
+        sql_package: pgx/v5
+        emit_json_tags: true
+        omit_unused_structs: true
+        overrides: *ov
+  - engine: postgresql
+    schema: db/migrations
+    queries: internal/notify/queries
+    gen:
+      go:
+        package: notifydb
+        out: internal/notify/notifydb
+        sql_package: pgx/v5
+        emit_json_tags: true
+        omit_unused_structs: true
+        overrides: *ov
+  - engine: postgresql
+    schema: db/migrations
+    queries: internal/oauthmcp/queries
+    gen:
+      go:
+        package: oauthdb
+        out: internal/oauthmcp/oauthdb
+        sql_package: pgx/v5
+        emit_json_tags: true
+        omit_unused_structs: true
+        overrides: *ov
+  - engine: postgresql
+    schema: db/migrations
+    queries: internal/search/queries
+    gen:
+      go:
+        package: searchdb
+        out: internal/search/searchdb
+        sql_package: pgx/v5
+        emit_json_tags: true
+        omit_unused_structs: true
+        overrides: *ov
+  - engine: postgresql
+    schema: db/migrations
+    queries: internal/views/queries
+    gen:
+      go:
+        package: viewsdb
+        out: internal/views/viewsdb
+        sql_package: pgx/v5
+        emit_json_tags: true
+        omit_unused_structs: true
+        overrides: *ov
+  - engine: postgresql
+    schema: db/migrations
+    queries: internal/initiatives/queries
+    gen:
+      go:
+        package: initiativesdb
+        out: internal/initiatives/initiativesdb
+        sql_package: pgx/v5
+        emit_json_tags: true
+        omit_unused_structs: true
+        overrides: *ov
+  - engine: postgresql
+    schema: db/migrations
+    queries: internal/releases/queries
+    gen:
+      go:
+        package: releasesdb
+        out: internal/releases/releasesdb
+        sql_package: pgx/v5
+        emit_json_tags: true
+        omit_unused_structs: true
+        overrides: *ov
+  - engine: postgresql
+    schema: db/migrations
+    queries: internal/teamspaces/queries
+    gen:
+      go:
+        package: teamspacesdb
+        out: internal/teamspaces/teamspacesdb
+        sql_package: pgx/v5
+        emit_json_tags: true
+        omit_unused_structs: true
+        overrides: *ov
+  - engine: postgresql
+    schema: db/migrations
+    queries: internal/dashboards/queries
+    gen:
+      go:
+        package: dashboardsdb
+        out: internal/dashboards/dashboardsdb
+        sql_package: pgx/v5
+        emit_json_tags: true
+        omit_unused_structs: true
+        overrides: *ov
+  - engine: postgresql
+    schema: db/migrations
+    queries: internal/webhooks/queries
+    gen:
+      go:
+        package: webhooksdb
+        out: internal/webhooks/webhooksdb
+        sql_package: pgx/v5
+        emit_json_tags: true
+        omit_unused_structs: true
+        overrides: *ov
+  - engine: postgresql
+    schema: db/migrations
+    queries: internal/intake/queries
+    gen:
+      go:
+        package: intakedb
+        out: internal/intake/intakedb
+        sql_package: pgx/v5
+        emit_json_tags: true
+        omit_unused_structs: true
+        overrides: *ov
+  - engine: postgresql
+    schema: db/migrations
+    queries: internal/imports/queries
+    gen:
+      go:
+        package: importsdb
+        out: internal/imports/importsdb
+        sql_package: pgx/v5
+        emit_json_tags: true
+        omit_unused_structs: true
+        overrides: *ov
+  - engine: postgresql
+    schema: db/migrations
+    queries: internal/github/queries
+    gen:
+      go:
+        package: githubdb
+        out: internal/github/githubdb
+        sql_package: pgx/v5
+        emit_json_tags: true
+        omit_unused_structs: true
+        overrides: *ov
+  - engine: postgresql
+    schema: db/migrations
+    queries: internal/customers/queries
+    gen:
+      go:
+        package: customersdb
+        out: internal/customers/customersdb
+        sql_package: pgx/v5
+        emit_json_tags: true
+        omit_unused_structs: true
+        overrides: *ov
+  - engine: postgresql
+    schema: db/migrations
+    queries: internal/proposals/queries
+    gen:
+      go:
+        package: proposalsdb
+        out: internal/proposals/proposalsdb
+        sql_package: pgx/v5
+        emit_json_tags: true
+        omit_unused_structs: true
+        overrides: *ov
+  - engine: postgresql
+    schema: db/migrations
+    queries: internal/approvals/queries
+    gen:
+      go:
+        package: approvalsdb
+        out: internal/approvals/approvalsdb
+        sql_package: pgx/v5
+        emit_json_tags: true
+        omit_unused_structs: true
+        overrides: *ov
+  - engine: postgresql
+    schema: db/migrations
+    queries: internal/billing/queries
+    gen:
+      go:
+        package: billingdb
+        out: internal/billing/billingdb
+        sql_package: pgx/v5
+        emit_json_tags: true
+        omit_unused_structs: true
+        overrides: *ov
+  - engine: postgresql
+    schema: db/migrations
+    queries: internal/onboarding/queries
+    gen:
+      go:
+        package: onboardingdb
+        out: internal/onboarding/onboardingdb
+        sql_package: pgx/v5
+        emit_json_tags: true
+        omit_unused_structs: true
+        overrides: *ov
+  - engine: postgresql
+    schema: db/migrations
+    queries: internal/collab/queries
+    gen:
+      go:
+        package: collabdb
+        out: internal/collab/collabdb
+        sql_package: pgx/v5
+        emit_json_tags: true
+        omit_unused_structs: true
+        overrides: *ov
+  - engine: postgresql
+    schema: db/migrations
+    queries: internal/preferences/queries
+    gen:
+      go:
+        package: preferencesdb
+        out: internal/preferences/preferencesdb
+        sql_package: pgx/v5
+        emit_json_tags: true
+        omit_unused_structs: true
+        overrides: *ov
+  - engine: postgresql
+    schema: db/migrations
+    queries: internal/drafts/queries
+    gen:
+      go:
+        package: draftsdb
+        out: internal/drafts/draftsdb
+        sql_package: pgx/v5
+        emit_json_tags: true
+        omit_unused_structs: true
+        overrides: *ov
+  - engine: postgresql
+    schema: db/migrations
+    queries: internal/stickies/queries
+    gen:
+      go:
+        package: stickiesdb
+        out: internal/stickies/stickiesdb
+        sql_package: pgx/v5
+        emit_json_tags: true
+        omit_unused_structs: true
+        overrides: *ov
+  - engine: postgresql
+    schema: db/migrations
+    queries: internal/home/queries
+    gen:
+      go:
+        package: homedb
+        out: internal/home/homedb
+        sql_package: pgx/v5
+        emit_json_tags: true
+        omit_unused_structs: true
+        overrides: *ov

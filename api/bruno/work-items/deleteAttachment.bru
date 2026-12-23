@@ -1,0 +1,19 @@
+meta {
+  name: Remove a file
+  type: http
+  seq: 238
+}
+
+delete {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}/projects/{{ref}}/work-items/{{seq}}/attachments/{{id}}
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+docs {
+  Edit access, and only the person who attached it or an owner or admin.
+}

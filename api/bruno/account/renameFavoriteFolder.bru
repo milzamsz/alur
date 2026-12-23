@@ -1,0 +1,25 @@
+meta {
+  name: Rename a folder of favorites
+  type: http
+  seq: 93
+}
+
+patch {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}/favorites/folders/{{id}}
+  body: json
+  auth: bearer
+}
+
+headers {
+  Content-Type: application/json
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {
+    "name": "example"
+  }
+}

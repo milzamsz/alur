@@ -1,0 +1,19 @@
+meta {
+  name: Bring a deleted work item back
+  type: http
+  seq: 217
+}
+
+post {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}/projects/{{ref}}/trash/work-items/{{id}}/restore
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+docs {
+  Needs edit permission. The item returns to the lists under its old number.
+}

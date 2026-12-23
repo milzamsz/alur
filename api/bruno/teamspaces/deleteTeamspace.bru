@@ -1,0 +1,19 @@
+meta {
+  name: Delete a teamspace
+  type: http
+  seq: 296
+}
+
+delete {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}/teamspaces/{{id}}
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+docs {
+  Its maker, or a workspace owner or admin. People and projects stay.
+}

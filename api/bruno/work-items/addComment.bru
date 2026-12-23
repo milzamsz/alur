@@ -1,0 +1,29 @@
+meta {
+  name: Add a comment
+  type: http
+  seq: 243
+}
+
+post {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}/projects/{{ref}}/work-items/{{seq}}/comments
+  body: json
+  auth: bearer
+}
+
+headers {
+  Content-Type: application/json
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {
+    "body": "example"
+  }
+}
+
+docs {
+  Needs comment permission on the project. Notifies the people involved.
+}

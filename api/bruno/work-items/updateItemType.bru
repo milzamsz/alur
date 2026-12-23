@@ -1,0 +1,27 @@
+meta {
+  name: Change a work item type
+  type: http
+  seq: 221
+}
+
+patch {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}/projects/{{ref}}/types/{{id}}
+  body: json
+  auth: bearer
+}
+
+headers {
+  Content-Type: application/json
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {}
+}
+
+docs {
+  Only a project admin. A field left out keeps its value.
+}

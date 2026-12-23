@@ -1,0 +1,19 @@
+meta {
+  name: Open work items of a project that need a look
+  type: http
+  seq: 150
+}
+
+get {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}/projects/{{ref}}/attention
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+docs {
+  Five groups of at most ten open items (not completed, not cancelled, not archived), each with the number it holds in all. blocked has a blocked_by relation to an item that is still open (the blockers are listed); urgent is priority urgent or high and not blocked; overdue is due before today; stale is in a started state and not updated for 14 days; unassigned_started is in a started state with nobody assigned. An item can be in several groups. A blocker in a project the reader cannot see does not count. Anyone who can see the project may read it.
+}

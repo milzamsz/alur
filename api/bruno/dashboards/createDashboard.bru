@@ -1,0 +1,27 @@
+meta {
+  name: Make a dashboard
+  type: http
+  seq: 78
+}
+
+post {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}/dashboards
+  body: json
+  auth: bearer
+}
+
+headers {
+  Content-Type: application/json
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {}
+}
+
+docs {
+  A guest keeps private dashboards only. Names are unique among shared dashboards, and among one person's private ones, ignoring case.
+}

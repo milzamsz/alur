@@ -1,0 +1,27 @@
+meta {
+  name: Change an initiative
+  type: http
+  seq: 101
+}
+
+patch {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}/initiatives/{{id}}
+  body: json
+  auth: bearer
+}
+
+headers {
+  Content-Type: application/json
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {}
+}
+
+docs {
+  An empty target_date or lead_id clears it.
+}

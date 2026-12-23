@@ -1,0 +1,13 @@
+{
+  "name": "alur-app-env",
+  "private": true,
+  "license": "MIT",
+  "description": "Environment schema tooling only. The app itself is Go (server) and web/ (SvelteKit).",
+  "scripts": {
+    "env:check": "varlock load",
+    "env:scan": "varlock scan"
+  },
+  "devDependencies": {
+    "varlock": "1.25.0"
+  }
+}

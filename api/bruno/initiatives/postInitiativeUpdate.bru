@@ -1,0 +1,26 @@
+meta {
+  name: Post a status update
+  type: http
+  seq: 105
+}
+
+post {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}/initiatives/{{id}}/updates
+  body: json
+  auth: bearer
+}
+
+headers {
+  Content-Type: application/json
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {
+    "body": "example",
+    "health": "on_track"
+  }
+}

@@ -1,0 +1,31 @@
+meta {
+  name: Delete a workspace and all its data for good (owner only)
+  type: http
+  seq: 33
+}
+
+delete {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}
+  body: json
+  auth: bearer
+}
+
+headers {
+  Content-Type: application/json
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {
+    "confirm": "example"
+  }
+}
+
+docs {
+  The caller must send the exact workspace name. Cookie session only; an API token cannot delete a workspace.
+
+  This call needs a browser session, not a token: sign in to the web app instead of using the token variable.
+}

@@ -1,0 +1,19 @@
+meta {
+  name: The models a member can pick for a question
+  type: http
+  seq: 49
+}
+
+get {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}/ai/models
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+docs {
+  Names only. Addresses and keys are for owners and admins, under providers.
+}

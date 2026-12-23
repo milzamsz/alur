@@ -1,0 +1,19 @@
+meta {
+  name: Put the checklist away
+  type: http
+  seq: 119
+}
+
+post {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}/onboarding/dismiss
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+docs {
+  For this person, in this workspace. Owners and admins only.
+}

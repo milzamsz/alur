@@ -1,0 +1,30 @@
+meta {
+  name: Change a template
+  type: http
+  seq: 306
+}
+
+put {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}/templates/{{id}}
+  body: json
+  auth: bearer
+}
+
+headers {
+  Content-Type: application/json
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {
+    "kind": "project",
+    "name": "example"
+  }
+}
+
+docs {
+  Name, description and data are replaced; the kind stays. Owners and admins only.
+}

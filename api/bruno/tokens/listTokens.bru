@@ -1,0 +1,21 @@
+meta {
+  name: The caller's live API tokens (never the secrets)
+  type: http
+  seq: 28
+}
+
+get {
+  url: {{baseUrl}}/api/v2/tokens
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+docs {
+  Cookie session only; an API token cannot manage tokens.
+
+  This call needs a browser session, not a token: sign in to the web app instead of using the token variable.
+}

@@ -1,0 +1,19 @@
+meta {
+  name: Remove a file of a page
+  type: http
+  seq: 127
+}
+
+delete {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}/pages/{{id}}/files/{{file}}
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+docs {
+  Edit access to the page, and only the person who attached the file or an owner or admin. 503 storage_unavailable when the server has no storage.
+}

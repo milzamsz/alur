@@ -1,0 +1,15 @@
+meta {
+  name: Stop following this work item
+  type: http
+  seq: 271
+}
+
+delete {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}/projects/{{ref}}/work-items/{{seq}}/subscription
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}

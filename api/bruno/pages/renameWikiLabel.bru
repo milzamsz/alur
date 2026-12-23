@@ -1,0 +1,29 @@
+meta {
+  name: Rename a label on every wiki page
+  type: http
+  seq: 320
+}
+
+put {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}/wiki/labels/{{name}}
+  body: json
+  auth: bearer
+}
+
+headers {
+  Content-Type: application/json
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {
+    "name": "example"
+  }
+}
+
+docs {
+  A page that already has the new name keeps one. Owners and admins only.
+}

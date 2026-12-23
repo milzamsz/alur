@@ -1,0 +1,19 @@
+meta {
+  name: Workspaces the caller belongs to
+  type: http
+  seq: 31
+}
+
+get {
+  url: {{baseUrl}}/api/v2/workspaces
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+docs {
+  A token sees only the workspace it is bound to.
+}

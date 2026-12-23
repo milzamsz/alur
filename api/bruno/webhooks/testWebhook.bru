@@ -1,0 +1,19 @@
+meta {
+  name: Send a ping to a webhook
+  type: http
+  seq: 317
+}
+
+post {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}/webhooks/{{id}}/test
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+docs {
+  Sends an event of type ping now and says how it went.
+}

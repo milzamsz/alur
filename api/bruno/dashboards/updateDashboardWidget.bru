@@ -1,0 +1,23 @@
+meta {
+  name: Change a chart on a dashboard
+  type: http
+  seq: 84
+}
+
+patch {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}/dashboards/{{id}}/widgets/{{widget}}
+  body: json
+  auth: bearer
+}
+
+headers {
+  Content-Type: application/json
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {}
+}

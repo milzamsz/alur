@@ -1,0 +1,30 @@
+meta {
+  name: Import work items from a CSV file
+  type: http
+  seq: 163
+}
+
+post {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}/projects/{{ref}}/imports
+  body: json
+  auth: bearer
+}
+
+headers {
+  Content-Type: application/json
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {
+    "content": "example",
+    "format": "csv"
+  }
+}
+
+docs {
+  content is the text of the file. Rows with a problem are skipped and reported; the rest are imported. Up to 5 MB and 1000 rows. Project admins only.
+}

@@ -1,0 +1,19 @@
+meta {
+  name: The work item types of a project, in order
+  type: http
+  seq: 218
+}
+
+get {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}/projects/{{ref}}/types
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+docs {
+  Anyone who can see the project may read them. An item with no type is the plain default.
+}

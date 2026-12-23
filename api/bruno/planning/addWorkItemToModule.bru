@@ -1,0 +1,15 @@
+meta {
+  name: Add a work item to a module
+  type: http
+  seq: 189
+}
+
+put {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}/projects/{{ref}}/modules/{{id}}/work-items/{{seq}}
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}

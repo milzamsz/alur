@@ -1,0 +1,19 @@
+meta {
+  name: Allow the agent to run this exact action once
+  type: http
+  seq: 5
+}
+
+post {
+  url: {{baseUrl}}/api/v2/approvals/{{id}}/approve
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+docs {
+  Valid for ten minutes and for one call with exactly the same arguments. Only the person the request is for, while it waits.
+}

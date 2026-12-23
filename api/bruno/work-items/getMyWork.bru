@@ -1,0 +1,19 @@
+meta {
+  name: Open work items assigned to the caller, across the projects they can see
+  type: http
+  seq: 114
+}
+
+get {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}/my-work
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+docs {
+  Finished and cancelled items and archived projects are left out. Soonest due date first, then the most urgent. At most 200.
+}

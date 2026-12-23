@@ -1,0 +1,15 @@
+meta {
+  name: Delete a conversation
+  type: http
+  seq: 61
+}
+
+delete {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}/ai/threads/{{id}}
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}

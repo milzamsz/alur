@@ -1,0 +1,19 @@
+meta {
+  name: One work item by its key, such as ALUR-12
+  type: http
+  seq: 325
+}
+
+get {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}/work-items/{{key}}
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+docs {
+  An earlier project identifier still resolves.
+}

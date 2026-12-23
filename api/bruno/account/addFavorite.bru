@@ -1,0 +1,19 @@
+meta {
+  name: Star a work item, page or project
+  type: http
+  seq: 96
+}
+
+put {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}/favorites/{{kind}}/{{id}}
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+docs {
+  Starring again changes nothing. At most 100.
+}

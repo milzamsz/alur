@@ -1,0 +1,19 @@
+meta {
+  name: A conversation with its messages
+  type: http
+  seq: 62
+}
+
+get {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}/ai/threads/{{id}}
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+docs {
+  Someone else's conversation answers 404.
+}

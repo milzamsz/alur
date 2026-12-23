@@ -1,0 +1,30 @@
+meta {
+  name: Create a project
+  type: http
+  seq: 145
+}
+
+post {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}/projects
+  body: json
+  auth: bearer
+}
+
+headers {
+  Content-Type: application/json
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {
+    "identifier": "example",
+    "name": "example"
+  }
+}
+
+docs {
+  Needs permission to create projects in the workspace. Creates the default states.
+}

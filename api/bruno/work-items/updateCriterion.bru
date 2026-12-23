@@ -1,0 +1,27 @@
+meta {
+  name: Change the text of a criterion, or check and uncheck it
+  type: http
+  seq: 252
+}
+
+patch {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}/projects/{{ref}}/work-items/{{seq}}/criteria/{{id}}
+  body: json
+  auth: bearer
+}
+
+headers {
+  Content-Type: application/json
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {}
+}
+
+docs {
+  Checking sets done_by and done_at to the caller; unchecking clears them. Checking a checked criterion changes nothing. Needs edit permission on the work item.
+}

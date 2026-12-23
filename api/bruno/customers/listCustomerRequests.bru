@@ -1,0 +1,26 @@
+meta {
+  name: What customers asked for
+  type: http
+  seq: 72
+}
+
+get {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}/customer-requests
+  body: none
+  auth: bearer
+}
+
+params:query {
+  ~customer_id: 00000000-0000-0000-0000-000000000000
+  ~work_item: example
+  ~module_id: 00000000-0000-0000-0000-000000000000
+  ~important: false
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+docs {
+  Newest first. Requests on projects the person cannot see are left out.
+}

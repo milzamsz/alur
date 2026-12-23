@@ -1,0 +1,29 @@
+meta {
+  name: Say how a module is going
+  type: http
+  seq: 187
+}
+
+post {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}/projects/{{ref}}/modules/{{id}}/updates
+  body: json
+  auth: bearer
+}
+
+headers {
+  Content-Type: application/json
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {
+    "health": "on_track"
+  }
+}
+
+docs {
+  The module's progress at that moment is stored with the update and shown only when it moved more than 2 points since the update before (always on the first). Needs edit access to the project.
+}

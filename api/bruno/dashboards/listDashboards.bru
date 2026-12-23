@@ -1,0 +1,19 @@
+meta {
+  name: Dashboards of the workspace
+  type: http
+  seq: 77
+}
+
+get {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}/dashboards
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+docs {
+  The shared ones and the caller's own private ones, by name.
+}

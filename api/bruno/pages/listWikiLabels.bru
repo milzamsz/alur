@@ -1,0 +1,19 @@
+meta {
+  name: The labels in use on wiki pages, with how many pages have each
+  type: http
+  seq: 318
+}
+
+get {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}/wiki/labels
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+docs {
+  Owners and admins only. Wiki pages are those of the workspace, not of a project; archived pages are not counted.
+}

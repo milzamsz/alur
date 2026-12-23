@@ -1,0 +1,19 @@
+meta {
+  name: Refuse the action
+  type: http
+  seq: 6
+}
+
+post {
+  url: {{baseUrl}}/api/v2/approvals/{{id}}/deny
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+docs {
+  The agent is told so if it asks again within ten minutes.
+}

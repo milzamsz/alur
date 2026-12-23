@@ -1,0 +1,19 @@
+meta {
+  name: The workflow of a project: which changes of state are allowed
+  type: http
+  seq: 277
+}
+
+get {
+  url: {{baseUrl}}/api/v2/workspaces/{{ws}}/projects/{{ref}}/workflow
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+docs {
+  Not enabled means work items move freely. Anyone who can see the project may read it.
+}
