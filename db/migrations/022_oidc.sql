@@ -1,5 +1,5 @@
 -- +goose Up
--- Sign-in through any OpenID Connect provider (Casdoor is the identity provider of Alur), with a nonce bound to each
+-- Sign-in through any OpenID Connect provider (Casdoor, for example), with a nonce bound to each
 -- attempt, and no account is linked to a new identity by e-mail address alone.
 
 -- The nonce travels to the provider and must come back inside the signed id_token.

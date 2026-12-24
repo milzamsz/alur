@@ -1,6 +1,6 @@
 -- +goose Up
--- The place passkeys will be kept (ALUR-3, P1). Nothing writes to it yet: sign-in with a passkey needs the
--- WebAuthn ceremony and a review of the library, which come after the opening. The table exists now so that adding
+-- The place passkeys will be kept. Nothing writes to it yet: sign-in with a passkey needs the
+-- WebAuthn ceremony and a review of the library, which come later. The table exists now so that adding
 -- passkeys later needs no change to what is already there.
 CREATE TABLE webauthn_credentials (
     id            uuid PRIMARY KEY,

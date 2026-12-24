@@ -16,13 +16,13 @@ type propEnv struct {
 
 func propSetup(t *testing.T) *propEnv {
 	t.Helper()
-	f := newFixture(t, [2]string{"OG", "Offers"}, [2]string{"WEB", "Web"})
+	f := newFixture(t, [2]string{"OG", "Outreach"}, [2]string{"WEB", "Web"})
 	bob, gus := f.login("bob@example.com"), f.login("gus@example.com")
 	f.sql(`INSERT INTO workspace_members (workspace_id, user_id, role) SELECT id, $1, 'member' FROM workspaces WHERE slug='acme'`, bob.id())
 	f.sql(`INSERT INTO workspace_members (workspace_id, user_id, role) SELECT id, $1, 'guest' FROM workspaces WHERE slug='acme'`, gus.id())
 	x := &propEnv{fixture: f, bob: bob, gus: gus, ws: "/api/v2/workspaces/acme"}
-	f.create(t, "OG", "Beta program", nil)
-	f.create(t, "OG", "Launch offer", nil)
+	f.create(t, "OG", "Photo community", nil)
+	f.create(t, "OG", "Photo contest", nil)
 	f.create(t, "WEB", "Site", nil)
 	if code, r := f.ada.do("POST", x.ws+"/projects/OG/labels", map[string]any{"name": "growth"}, nil); code != 201 {
 		t.Fatalf("label: %d %v", code, r)
@@ -72,17 +72,17 @@ func (x *propEnv) apply(p *person, id string, refs ...string) (int, map[string]a
 
 func scenarioF() (map[string]any, []op) {
 	extra := map[string]any{
-		"title": "Beta launch: 25 hours plus one free month", "source_idea": "Beta launch: 25 hours plus one free month",
-		"summary": "Terms, three companies, a brief", "assumptions": []any{"Three companies is proposed, not approved", "Quota and pricing remain proposed"},
+		"title": "Launch the photo contest", "source_idea": "Launch the photo contest",
+		"summary": "Rules, two judges, a brief", "assumptions": []any{"Two judges is proposed, not approved", "The closing date remains proposed"},
 		"new_labels": []any{map[string]any{"name": "beta"}},
 	}
 	return extra, []op{
 		{"ref": "metadata", "kind": "update_work_item", "target": "OG-2", "priority": "high", "add_labels": []any{"beta", "growth"}},
-		{"ref": "offer", "kind": "create_work_item", "title": "Finalize beta terms", "parent": "OG-2", "labels": []any{"beta"}, "acceptance_criteria": []any{"Terms signed off"}},
-		{"ref": "companies", "kind": "create_work_item", "title": "Recruit three companies (proposed)", "parent": "OG-2"},
+		{"ref": "offer", "kind": "create_work_item", "title": "Write the contest rules", "parent": "OG-2", "labels": []any{"beta"}, "acceptance_criteria": []any{"Rules signed off"}},
+		{"ref": "companies", "kind": "create_work_item", "title": "Invite two judges (proposed)", "parent": "OG-2"},
 		{"ref": "relate", "kind": "add_relation", "from": op{"ref": "offer"}, "to": "OG-1", "relation": "relates_to"},
-		{"ref": "brief", "kind": "create_page", "title": "Beta offer brief", "content": "# Offer\n\nThe terms.", "work_item": "OG-2"},
-		{"ref": "crit", "kind": "add_criteria", "work_item": "OG-2", "items": []any{"Offer approved", "Companies chosen"}},
+		{"ref": "brief", "kind": "create_page", "title": "Contest brief", "content": "# Contest\n\nThe rules.", "work_item": "OG-2"},
+		{"ref": "crit", "kind": "add_criteria", "work_item": "OG-2", "items": []any{"Rules approved", "Judges chosen"}},
 	}
 }
 

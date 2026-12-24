@@ -1,6 +1,6 @@
 -- +goose Up
--- The link between something in Alur and the same thing in another system (Product Hub, Helpdesk, a payment provider).
--- Prepared before the bridge is built (D2: the bridge is P1, after cutover) so that nothing needs reshaping then.
+-- The link between something in Alur and the same thing in another system (a help desk, a payment provider).
+-- Prepared before any such bridge is built, so that nothing needs reshaping then.
 -- Both directions are unique: an Alur thing has one counterpart per system, and an outside thing maps to one Alur thing,
 -- which is what makes "create or link" safe to repeat.
 CREATE TABLE external_mapping (
