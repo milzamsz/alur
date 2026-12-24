@@ -11,25 +11,46 @@ permissions:
   contents: read
 
 jobs:
+  # A tag can point at any commit. Only one that passed CI on main may become a signed image.
+  tested:
+    runs-on: ubuntu-24.04
+    permissions:
+      actions: read
+    steps:
+      - name: Require a successful CI run on main for this commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          runs="$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/v2-ci.yml/runs?head_sha=$GITHUB_SHA&branch=main&event=push&status=success" --jq .total_count)"
+          if [[ "$runs" -lt 1 ]]; then
+            echo "::error::CI has not passed on main for $GITHUB_SHA. Wait for it, or run it again, then run this workflow again."
+            exit 1
+          fi
+
   images:
+    needs: tested
     runs-on: ubuntu-24.04
     permissions:
       contents: read
       packages: write
       id-token: write   # the keyless signature
-    env:
-      REGISTRY: ghcr.io/${{ github.repository }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
       - uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7
         with:
           go-version-file: go.mod
           cache: false
+      - name: Name the registry   # image names must be lowercase, which a fork's owner may not be
+        run: echo "REGISTRY=ghcr.io/${GITHUB_REPOSITORY,,}" >> "$GITHUB_ENV"
       - name: Install cosign
         # built from source at a release that exists (v2.6.5, August 2026) rather than through a third-party action
         run: go install github.com/sigstore/cosign/v2/cmd/cosign@v2.6.5
       - name: Log in to the registry
-        run: echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: echo "$GITHUB_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
       - name: Build
         run: |
           VERSION="${GITHUB_REF_NAME}"
