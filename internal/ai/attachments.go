@@ -223,14 +223,13 @@ func (s *Service) filesFor(ctx context.Context, a tenant.Actor, ids []uuid.UUID)
 	return out, nil
 }
 
-// bindFiles ties the files to the question they were asked with, so the conversation shows them.
-func (s *Service) bindFiles(ctx context.Context, a tenant.Actor, thread uuid.UUID, ids []uuid.UUID) error {
+// bindFiles ties the files to the question they were asked with, so the conversation shows them and they go
+// when it is deleted. It runs in the transaction that stores the question.
+func bindFiles(ctx context.Context, tx pgx.Tx, a tenant.Actor, question uuid.UUID, ids []uuid.UUID) error {
 	if len(ids) == 0 {
 		return nil
 	}
-	_, err := s.Pool.Exec(ctx, `
-		UPDATE ai_attachments SET message_id = (SELECT id FROM ai_messages WHERE thread_id = $1 AND role = 'user' ORDER BY created_at DESC, id LIMIT 1)
-		WHERE id = ANY($2) AND workspace_id = $3 AND user_id = $4 AND message_id IS NULL`, thread, ids, a.WorkspaceID, a.UserID)
+	_, err := tx.Exec(ctx, `UPDATE ai_attachments SET message_id = $1 WHERE id = ANY($2) AND workspace_id = $3 AND user_id = $4 AND message_id IS NULL`, question, ids, a.WorkspaceID, a.UserID)
 	return err
 }
 

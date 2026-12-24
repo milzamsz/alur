@@ -23,6 +23,6 @@ SELECT * FROM attachments WHERE workspace_id = $1 AND work_item_id = $2 AND embe
 -- name: MarkAttachmentSeen :exec
 UPDATE attachments SET seen_in_text_at = now() WHERE workspace_id = $1 AND id = $2 AND seen_in_text_at IS NULL;
 
--- name: StaleAttachments :many
--- Uploads that were allowed more than an hour ago and never finished.
-SELECT * FROM attachments WHERE workspace_id = $1 AND work_item_id = $2 AND status = 'pending' AND created_at < now() - interval '1 hour';
+-- name: DeleteStaleAttachments :many
+-- Uploads that were allowed more than an hour ago and never finished. One statement, so an upload completed meanwhile stays.
+DELETE FROM attachments WHERE workspace_id = $1 AND work_item_id = $2 AND status = 'pending' AND created_at < now() - interval '1 hour' RETURNING object_key;

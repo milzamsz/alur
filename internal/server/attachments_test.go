@@ -2,6 +2,7 @@ package server_test
 
 import (
 	"bytes"
+	"context"
 	"io"
 	"net/http"
 	"strings"
@@ -41,6 +42,21 @@ func withStorage(t *testing.T, max int64) *storagetest.Server {
 	}
 	t.Cleanup(func() { configure = nil })
 	return fake
+}
+
+// waitForLock returns once a statement that contains text waits for a lock.
+func waitForLock(t *testing.T, e *env, text string) {
+	t.Helper()
+	for end := time.Now().Add(20 * time.Second); time.Now().Before(end); time.Sleep(10 * time.Millisecond) {
+		var n int
+		if err := e.pool.QueryRow(context.Background(), `SELECT count(*) FROM pg_stat_activity WHERE datname = current_database() AND pid <> pg_backend_pid() AND wait_event_type = 'Lock' AND strpos(query, $1) > 0`, text).Scan(&n); err != nil {
+			t.Fatal(err)
+		}
+		if n > 0 {
+			return
+		}
+	}
+	t.Fatalf("no statement with %q waits for a lock", text)
 }
 
 func TestAttachmentsSayWhenThereIsNoStorage(t *testing.T) {
@@ -280,5 +296,73 @@ func TestAttachmentLimitsAbandonedUploadsAndMoves(t *testing.T) {
 	}
 	if code, _ := ada.do("GET", "/api/v2/workspaces/acme/projects/WEB/work-items/1/attachments/"+id, nil, nil); code != 200 {
 		t.Fatalf("download after the move = %d", code)
+	}
+}
+
+// oldUpload is a work item with one upload that has its bytes, is two hours old and was never completed.
+func oldUpload(t *testing.T) (e *env, ada *person, sql func(string, ...any), base, id string, inBucket func() bool) {
+	t.Helper()
+	fake := withStorage(t, 1024)
+	e, login, sql := setup(t)
+	ada = login("ada@example.com")
+	ada.do("POST", "/api/v2/workspaces", map[string]string{"slug": "acme", "name": "Acme"}, nil)
+	ada.do("POST", "/api/v2/workspaces/acme/projects", map[string]any{"identifier": "ALUR", "name": "Alur"}, nil)
+	ada.do("POST", "/api/v2/workspaces/acme/projects/ALUR/work-items", map[string]any{"title": "x"}, nil)
+	base = "/api/v2/workspaces/acme/projects/ALUR/work-items/1/attachments"
+	_, grant := ada.do("POST", base, map[string]any{"filename": "f.txt", "content_type": "text/plain", "size": 1}, nil)
+	if put(t, grant, []byte("x")) != 200 {
+		t.Fatal("the upload was refused")
+	}
+	sql(`UPDATE attachments SET created_at = now() - interval '2 hours'`)
+	key := fake.Keys()[0]
+	return e, ada, sql, base, grant["attachment"].(map[string]any)["id"].(string), func() bool { return fake.Has(key) }
+}
+
+func TestAnUploadCompletedDuringTheCleanupIsKept(t *testing.T) {
+	e, ada, _, base, id, inBucket := oldUpload(t)
+	ctx := context.Background()
+	// Completing marks the file ready and then writes its event: holding the outbox stops it between the two.
+	hold, err := e.pool.Begin(ctx)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer func() { _ = hold.Rollback(ctx) }()
+	if _, err := hold.Exec(ctx, `LOCK TABLE outbox_events IN EXCLUSIVE MODE`); err != nil {
+		t.Fatal(err)
+	}
+	completed, asked := make(chan int, 1), make(chan int, 1)
+	go func() {
+		code, _ := ada.do("POST", base+"/"+id+"/complete", nil, nil)
+		completed <- code
+	}()
+	waitForLock(t, e, "outbox_events")
+	go func() {
+		code, _ := ada.do("POST", base, map[string]any{"filename": "g.txt", "content_type": "text/plain", "size": 1}, nil)
+		asked <- code
+	}()
+	waitForLock(t, e, "DELETE FROM attachments")
+	if err := hold.Rollback(ctx); err != nil {
+		t.Fatal(err)
+	}
+	if c, a := <-completed, <-asked; c != 200 || a != 201 {
+		t.Fatalf("complete = %d, ask = %d", c, a)
+	}
+	if code, _ := ada.do("GET", base+"/"+id, nil, nil); code != 200 || !inBucket() {
+		t.Fatalf("the completed file = %d, in the bucket: %v", code, inBucket())
+	}
+}
+
+func TestARefusedUploadLeavesOldUploadsAlone(t *testing.T) {
+	_, ada, sql, base, id, inBucket := oldUpload(t)
+	sql(`INSERT INTO attachments (id, workspace_id, work_item_id, object_key, filename, content_type, size_bytes, created_by, status)
+		SELECT gen_random_uuid(), workspace_id, work_item_id, 'full/' || n, filename, content_type, size_bytes, created_by, 'ready' FROM attachments, generate_series(1, 50) n`)
+	if code, _ := ada.do("POST", base, map[string]any{"filename": "g.txt", "content_type": "text/plain", "size": 1}, nil); code != 422 {
+		t.Fatalf("ask on a full work item = %d, want 422", code)
+	}
+	if !inBucket() {
+		t.Fatal("the refused request deleted the object of an upload whose row is still there")
+	}
+	if code, r := ada.do("POST", base+"/"+id+"/complete", nil, nil); code != 200 {
+		t.Fatalf("complete = %d %v", code, r)
 	}
 }

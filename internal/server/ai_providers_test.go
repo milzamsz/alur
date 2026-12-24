@@ -1239,6 +1239,65 @@ func TestAQuestionCanCarryAnImageAndNothingElseLeaks(t *testing.T) {
 	}
 }
 
+func TestAFileGoesWithAConversationDeletedAsSoonAsItExists(t *testing.T) {
+	withStorage(t, 1024)
+	e, login, _ := setup(t)
+	ada := login("ada@example.com")
+	ada.do("POST", "/api/v2/workspaces", map[string]string{"slug": "acme", "name": "Acme"}, nil)
+	base := "/api/v2/workspaces/acme"
+	compat := &fakeCompat{reply: "I see a tiny picture."}
+	srv := httptest.NewServer(compat.handler())
+	defer srv.Close()
+	ada.do("POST", base+"/ai/providers", map[string]any{"kind": "openai_compatible", "name": "Gateway", "base_url": srv.URL + "/v1", "model": "vision", "api_key": "sk-test-1234567890"}, nil)
+	png := []byte("\x89PNG\r\n\x1a\n")
+	_, g := ada.do("POST", base+"/ai/attachments", map[string]any{"filename": "pixel.png", "content_type": "image/png", "size": len(png)}, nil)
+	id := g["attachment"].(map[string]any)["id"].(string)
+	put(t, g, png)
+	if c, r := ada.do("POST", base+"/ai/attachments/"+id+"/complete", nil, nil); c != 200 {
+		t.Fatalf("complete = %d %v", c, r)
+	}
+
+	deleteAll := func() (n int) {
+		_, l := ada.do("GET", base+"/ai/threads", nil, nil)
+		for _, th := range l["items"].([]any) {
+			if c, _ := ada.do("DELETE", base+"/ai/threads/"+th.(map[string]any)["id"].(string), nil, nil); c != 204 {
+				t.Fatalf("delete the conversation = %d", c)
+			}
+			n++
+		}
+		return n
+	}
+	// Holding the file stops the question right where its files are bound to it.
+	ctx := context.Background()
+	hold, err := e.pool.Begin(ctx)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer func() { _ = hold.Rollback(ctx) }()
+	if _, err := hold.Exec(ctx, `SELECT 1 FROM ai_attachments WHERE id = $1 FOR UPDATE`, id); err != nil {
+		t.Fatal(err)
+	}
+	asked := make(chan int, 1)
+	go func() {
+		c, _ := ada.do("POST", base+"/ai/ask", map[string]any{"question": "what is in this picture?", "attachment_ids": []string{id}}, nil)
+		asked <- c
+	}()
+	waitForLock(t, e, "UPDATE ai_attachments")
+	n := deleteAll()
+	if err := hold.Rollback(ctx); err != nil {
+		t.Fatal(err)
+	}
+	code := <-asked
+	n += deleteAll()
+	var left int
+	if err := e.pool.QueryRow(ctx, `SELECT count(*) FROM ai_attachments`).Scan(&left); err != nil {
+		t.Fatal(err)
+	}
+	if code != 200 || n != 1 || left != 0 {
+		t.Fatalf("ask = %d, conversations deleted = %d, files left = %d, want 200, 1 and 0", code, n, left)
+	}
+}
+
 func TestAProjectCanBePublishedAsAReadOnlyPage(t *testing.T) {
 	_, login, sql := setup(t)
 	ada, bob := login("ada@example.com"), login("bob@example.com")
