@@ -41,6 +41,36 @@ func (q *Queries) DeleteAttachment(ctx context.Context, arg DeleteAttachmentPara
 	return err
 }
 
+const deleteStaleAttachments = `-- name: DeleteStaleAttachments :many
+DELETE FROM attachments WHERE workspace_id = $1 AND work_item_id = $2 AND status = 'pending' AND created_at < now() - interval '1 hour' RETURNING object_key
+`
+
+type DeleteStaleAttachmentsParams struct {
+	WorkspaceID uuid.UUID `json:"workspace_id"`
+	WorkItemID  uuid.UUID `json:"work_item_id"`
+}
+
+// Uploads that were allowed more than an hour ago and never finished. One statement, so an upload completed meanwhile stays.
+func (q *Queries) DeleteStaleAttachments(ctx context.Context, arg DeleteStaleAttachmentsParams) ([]string, error) {
+	rows, err := q.db.Query(ctx, deleteStaleAttachments, arg.WorkspaceID, arg.WorkItemID)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var items []string
+	for rows.Next() {
+		var object_key string
+		if err := rows.Scan(&object_key); err != nil {
+			return nil, err
+		}
+		items = append(items, object_key)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
+}
+
 const getAttachment = `-- name: GetAttachment :one
 SELECT id, workspace_id, work_item_id, object_key, filename, content_type, size_bytes, status, created_by, created_at, embedded, seen_in_text_at FROM attachments WHERE workspace_id = $1 AND work_item_id = $2 AND id = $3
 `
@@ -243,47 +273,4 @@ type MarkAttachmentSeenParams struct {
 func (q *Queries) MarkAttachmentSeen(ctx context.Context, arg MarkAttachmentSeenParams) error {
 	_, err := q.db.Exec(ctx, markAttachmentSeen, arg.WorkspaceID, arg.ID)
 	return err
-}
-
-const staleAttachments = `-- name: StaleAttachments :many
-SELECT id, workspace_id, work_item_id, object_key, filename, content_type, size_bytes, status, created_by, created_at, embedded, seen_in_text_at FROM attachments WHERE workspace_id = $1 AND work_item_id = $2 AND status = 'pending' AND created_at < now() - interval '1 hour'
-`
-
-type StaleAttachmentsParams struct {
-	WorkspaceID uuid.UUID `json:"workspace_id"`
-	WorkItemID  uuid.UUID `json:"work_item_id"`
-}
-
-// Uploads that were allowed more than an hour ago and never finished.
-func (q *Queries) StaleAttachments(ctx context.Context, arg StaleAttachmentsParams) ([]Attachment, error) {
-	rows, err := q.db.Query(ctx, staleAttachments, arg.WorkspaceID, arg.WorkItemID)
-	if err != nil {
-		return nil, err
-	}
-	defer rows.Close()
-	var items []Attachment
-	for rows.Next() {
-		var i Attachment
-		if err := rows.Scan(
-			&i.ID,
-			&i.WorkspaceID,
-			&i.WorkItemID,
-			&i.ObjectKey,
-			&i.Filename,
-			&i.ContentType,
-			&i.SizeBytes,
-			&i.Status,
-			&i.CreatedBy,
-			&i.CreatedAt,
-			&i.Embedded,
-			&i.SeenInTextAt,
-		); err != nil {
-			return nil, err
-		}
-		items = append(items, i)
-	}
-	if err := rows.Err(); err != nil {
-		return nil, err
-	}
-	return items, nil
 }

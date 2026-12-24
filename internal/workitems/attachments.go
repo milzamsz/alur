@@ -112,15 +112,9 @@ func (s *Service) RequestUpload(ctx context.Context, a tenant.Actor, projectRef 
 			return err
 		}
 		q := workitemsdb.New(tx)
-		old, err := q.StaleAttachments(ctx, workitemsdb.StaleAttachmentsParams{WorkspaceID: a.WorkspaceID, WorkItemID: item.ID})
+		stale, err = q.DeleteStaleAttachments(ctx, workitemsdb.DeleteStaleAttachmentsParams{WorkspaceID: a.WorkspaceID, WorkItemID: item.ID})
 		if err != nil {
 			return err
-		}
-		for _, o := range old {
-			if err := q.DeleteAttachment(ctx, workitemsdb.DeleteAttachmentParams{WorkspaceID: a.WorkspaceID, ID: o.ID}); err != nil {
-				return err
-			}
-			stale = append(stale, o.ObjectKey)
 		}
 		n, err := q.CountAttachments(ctx, workitemsdb.CountAttachmentsParams{WorkspaceID: a.WorkspaceID, WorkItemID: item.ID})
 		if err != nil {
@@ -142,10 +136,11 @@ func (s *Service) RequestUpload(ctx context.Context, a tenant.Actor, projectRef 
 		out = UploadGrant{Attachment: attachmentOut(row), Upload: up}
 		return nil
 	})
-	for _, k := range stale { // objects of abandoned uploads; a failure here only leaves bytes nobody can reach
-		_ = s.Store.Delete(ctx, k)
+	if err != nil { // the rows of the abandoned uploads are back, so their objects stay
+		return UploadGrant{}, err
 	}
-	return out, err
+	s.deleteObjects(ctx, stale)
+	return out, nil
 }
 
 // CompleteUpload makes an upload count once the bucket holds the object at the announced size. Only the person who asked

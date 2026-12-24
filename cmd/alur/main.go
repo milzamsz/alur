@@ -25,6 +25,7 @@ import (
 	"alur.work/v2/etl"
 	"alur.work/v2/internal/ai"
 	"alur.work/v2/internal/auth"
+	"alur.work/v2/internal/filecleanup"
 	"alur.work/v2/internal/membership"
 	"alur.work/v2/internal/notify"
 	"alur.work/v2/internal/planning"
@@ -33,6 +34,7 @@ import (
 	"alur.work/v2/internal/platform/mail"
 	"alur.work/v2/internal/platform/metrics"
 	"alur.work/v2/internal/platform/outbox"
+	"alur.work/v2/internal/platform/storage"
 	"alur.work/v2/internal/server"
 	"alur.work/v2/internal/webhooks"
 	"alur.work/v2/internal/webui"
@@ -127,6 +129,15 @@ func run(cmd string, log *slog.Logger) error {
 			go workitems.RunPurge(ctx, pool, log)   // what has been in the trash for 30 days goes for good
 			go planning.RunRollover(ctx, pool, log) // what is unfinished when a cycle ends moves on, where the project asks for it
 			go agents.RunSchedules(ctx, log)        // agents with a schedule run when it is due
+			if cfg.Storage.Configured() {
+				store, err := storage.NewS3(cfg.Storage)
+				if err != nil {
+					return err
+				}
+				go filecleanup.Run(ctx, pool, store, log) // files whose row is gone leave the bucket after 7 days
+			} else {
+				log.Info("no bucket is configured: files of deleted work are not removed")
+			}
 			log.Info("worker started")
 		}
 		if cmd == "worker" {

@@ -89,8 +89,8 @@ func (s *Service) history(ctx context.Context, a tenant.Actor, thread *uuid.UUID
 	return sb.String(), rows.Err()
 }
 
-// keep stores a question and its answer, in the conversation it belongs to or in a new one.
-func (s *Service) keep(ctx context.Context, a tenant.Actor, thread *uuid.UUID, question, answer string, sources []Source, plan ...Action) (uuid.UUID, uuid.UUID, error) {
+// keep stores a question with its files and its answer, in the conversation it belongs to or in a new one.
+func (s *Service) keep(ctx context.Context, a tenant.Actor, thread *uuid.UUID, question, answer string, sources []Source, files []uuid.UUID, plan ...Action) (uuid.UUID, uuid.UUID, error) {
 	tx, err := s.Pool.Begin(ctx)
 	if err != nil {
 		return uuid.Nil, uuid.Nil, err
@@ -118,7 +118,11 @@ func (s *Service) keep(ctx context.Context, a tenant.Actor, thread *uuid.UUID, q
 	raw, _ := json.Marshal(sources)
 	// created_at is set apart so the question always sorts before its answer.
 	now := time.Now()
-	if _, err := tx.Exec(ctx, `INSERT INTO ai_messages (id, thread_id, role, body, created_at) VALUES ($1, $2, 'user', $3, $4)`, uuid.New(), id, question, now); err != nil {
+	asked := uuid.New()
+	if _, err := tx.Exec(ctx, `INSERT INTO ai_messages (id, thread_id, role, body, created_at) VALUES ($1, $2, 'user', $3, $4)`, asked, id, question, now); err != nil {
+		return uuid.Nil, uuid.Nil, err
+	}
+	if err := bindFiles(ctx, tx, a, asked, files); err != nil {
 		return uuid.Nil, uuid.Nil, err
 	}
 	reply := uuid.New()

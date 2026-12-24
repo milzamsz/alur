@@ -104,7 +104,7 @@ func (s *Service) Build(ctx context.Context, a tenant.Actor, in AskInput) (Plan,
 	if summary == "" {
 		summary = "-"
 	}
-	thread, msg, err := s.keep(ctx, a, in.Thread, request, summary, []Source{}, p.Actions...)
+	thread, msg, err := s.keep(ctx, a, in.Thread, request, summary, []Source{}, nil, p.Actions...)
 	if err != nil {
 		return Plan{}, err
 	}

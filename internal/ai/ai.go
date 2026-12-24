@@ -351,11 +351,8 @@ func (s *Service) Ask(ctx context.Context, a tenant.Actor, in AskInput) (Answer,
 			sources = append(sources, it)
 		}
 	}
-	thread, _, err := s.keep(ctx, a, in.Thread, question, text, sources)
+	thread, _, err := s.keep(ctx, a, in.Thread, question, text, sources, in.Files)
 	if err != nil {
-		return Answer{}, err
-	}
-	if err := s.bindFiles(ctx, a, thread, in.Files); err != nil {
 		return Answer{}, err
 	}
 	return Answer{Text: text, Sources: sources, Thread: &thread}, nil

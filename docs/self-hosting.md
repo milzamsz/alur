@@ -113,6 +113,16 @@ The browser uploads straight to the bucket, so the bucket needs a CORS rule: all
 `BASE_URL` with any header, and expose `Content-Disposition` and `ETag`. Files are only reachable through links signed for
 five minutes, after an access check.
 
+When a workspace, a purged work item or an assistant conversation is deleted, its files stay in the bucket for 7 days. Then
+`alur worker`, which looks once an hour, deletes them for good. Give the worker the same `STORAGE_*` variables as the server:
+without them, or while the bucket cannot be reached, the files wait. A file that someone removes by itself goes at once.
+
+- **Never run a copy of the database with the bucket of the original.** Deleting a workspace in the copy would delete the
+  real files. See also [restoring a backup](../backup/README.md#restore-for-real).
+- If the bucket keeps old versions of its objects, add a lifecycle rule that removes them, or deleted files stay there.
+- A database backup can bring back work whose files are gone: always when they were removed one by one since, and when the
+  backup is older than 7 days also when they went with a workspace, a work item or a conversation.
+
 ### Live editing
 
 Generate two different secrets of at least 32 characters. Give the server `COLLAB_TOKEN_SECRET`,
