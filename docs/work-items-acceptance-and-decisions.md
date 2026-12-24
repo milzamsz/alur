@@ -185,7 +185,7 @@ them and names their tests — linked here, not restated:
 
 ## When to revisit
 
-This is a trial (D05). Revisit — and consider proposing independent criteria
+This is a trial. Revisit — and consider proposing independent criteria
 rows — when usage shows:
 
 - readers repeatedly need to find unchecked criteria across items, or

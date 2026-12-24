@@ -89,7 +89,7 @@ Refusal shapes, one byte past the cap (`TestWorkItemMarkdownLengthLimit`):
    format marker, and every consumer interprets it as Markdown: a stored
    `# heading?` is a heading in the editor and in preview, and legacy plain
    text gets no literal exemption either. True literal support would need an
-   explicit opt-in with provenance (per D01), which does not exist.
+   explicit opt-in with provenance, which does not exist.
 2. The editor schema does not sanitize link or image targets: `javascript:`
    and `data:` hrefs and sources survive into the document JSON and back into
    serialized Markdown (they are inert text there, and the preview renderer

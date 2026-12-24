@@ -11,7 +11,7 @@
 #  - /oauth/* and /.well-known/* are the standard OAuth 2.1 endpoints for MCP clients (RFC 6749,
 #    7591, 8414, 9728): form bodies, redirects and their own error shape.
 #  - /internal/collab/* is the API of the collaboration server (Hocuspocus), called with a shared secret and never by
-#    a browser; it is described in docs/next/adr/014.md.
+#    a browser; it is described in docs/architecture.md.
 CONNECT /mcp
 DELETE /mcp
 GET /.well-known/oauth-authorization-server

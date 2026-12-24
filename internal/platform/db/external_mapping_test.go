@@ -9,7 +9,7 @@ import (
 	"alur.work/v2/internal/platform/testdb"
 )
 
-// The table that will let Alur and another system point at each other (D2, the bridge is built after cutover). Its
+// The table that will let Alur and another system point at each other (no such bridge exists yet). Its
 // constraints are what make "create or link" safe to repeat, so they are what is tested.
 func TestExternalMappingIsUniqueInBothDirectionsAndPerWorkspace(t *testing.T) {
 	pool := testdb.New(t)
