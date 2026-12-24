@@ -21,8 +21,8 @@ scripts/ci/local.sh quick     # formatting, vet, Go tests, web and collaboration
 scripts/ci/local.sh           # the same, then the browser end-to-end test
 ```
 
-These are the checks CI runs. They use the database at `ALUR_V2_TEST_POSTGRES_URL`, by default the one `make db-up`
-starts. Give them a throw-away PostgreSQL 19: they create and drop databases. Without that variable, plain `go test`
+CI runs the same checks, except formatting. They use the database at `ALUR_V2_TEST_POSTGRES_URL`, by default the one
+`make db-up` starts. Give them a throw-away PostgreSQL 19: they create and drop databases. Without that variable, plain `go test`
 **skips** the database tests.
 
 Some files are generated and committed. Regenerate them when you change their source:
