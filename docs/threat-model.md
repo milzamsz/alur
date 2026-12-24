@@ -42,3 +42,4 @@ database, its environment, the header named in `CLIENT_IP_HEADER`, and the holde
 - MCP tools that write but can be undone, such as editing a work item, run without approval.
 - There is no built-in export or deletion of a person's data on request.
 - The provided backup covers the database, not the attachment bucket.
+- Files of deleted workspaces, purged work items and deleted conversations stay in the private bucket for 7 days.

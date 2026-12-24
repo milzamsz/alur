@@ -112,6 +112,20 @@ func TestRuntimeRoleCannotChangeTheSchema(t *testing.T) {
 			}
 		}
 	}
+	// Deleting a workspace as the app role hands its files to the worker role (migration 085).
+	for _, q := range []string{
+		`INSERT INTO workspaces (id, slug, name, created_by) SELECT gen_random_uuid(), 'acme', 'Acme', id FROM users WHERE name = 'x' LIMIT 1`,
+		`INSERT INTO ai_attachments (id, workspace_id, user_id, object_key, filename, content_type, size_bytes)
+			SELECT gen_random_uuid(), w.id, u.id, 'key', 'a.png', 'image/png', 1 FROM workspaces w JOIN users u ON u.id = w.created_by`,
+		`DELETE FROM workspaces`,
+	} {
+		if _, err := app.Exec(ctx, q); err != nil {
+			t.Fatalf("alur_app: %s: %v", q, err)
+		}
+	}
+	if tag, err := worker.Exec(ctx, `DELETE FROM deleted_files WHERE object_key = 'key'`); err != nil || tag.RowsAffected() != 1 {
+		t.Errorf("alur_worker finds %d deleted files, want 1: %v", tag.RowsAffected(), err)
+	}
 	// And the app role cannot hand out rights. PostgreSQL only warns when a non-owner
 	// grants, so check the effect: nothing was granted to PUBLIC.
 	_, _ = app.Exec(ctx, `GRANT ALL ON users TO PUBLIC`)

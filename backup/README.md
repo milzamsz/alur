@@ -52,7 +52,14 @@ restic -r "$R2_REPOSITORY" --password-file "$R2_PASSWORD_FILE" check
 restic -r "$DRIVE_REPOSITORY" --password-file "$DRIVE_PASSWORD_FILE" check
 ```
 
-Then run `alur migrate` and open the app on the restored database.
+Then run `alur migrate` and open the app on the restored database. Leave the `STORAGE_*` variables out: with them, the copy
+could delete files from the real bucket.
+
+## Restore for real
+
+Stop every Alur process (`server`, `worker`, `dev`) that uses the old database **before** you restore, and do not start them on it
+again. They share the bucket with the restored database but do not know what it holds, so they would go on deleting files
+that it needs.
 
 ## Retention
 

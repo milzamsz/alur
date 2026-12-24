@@ -326,3 +326,14 @@ sql:
         emit_json_tags: true
         omit_unused_structs: true
         overrides: *ov
+  - engine: postgresql
+    schema: db/migrations
+    queries: internal/filecleanup/queries
+    gen:
+      go:
+        package: filecleanupdb
+        out: internal/filecleanup/filecleanupdb
+        sql_package: pgx/v5
+        emit_json_tags: true
+        omit_unused_structs: true
+        overrides: *ov
