@@ -9,6 +9,7 @@ import (
 	"fmt"
 	"github.com/jackc/pgx/v5/pgconn"
 	"log/slog"
+	"time"
 
 	"github.com/google/uuid"
 	"github.com/jackc/pgx/v5"
@@ -83,6 +84,9 @@ func New(pool *pgxpool.Pool, handlers map[string][]Handler, log *slog.Logger) (*
 		Queues:  map[string]river.QueueConfig{river.QueueDefault: {MaxWorkers: 10}},
 		Workers: workers,
 		Logger:  log,
+		// On a stop signal, let running handlers finish: one that is cut off runs again and repeats its webhook
+		// calls. Docker kills a container after 10 seconds, so give up just before that.
+		SoftStopTimeout: 8 * time.Second,
 	})
 	if err != nil {
 		return nil, err
