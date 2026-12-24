@@ -26,7 +26,8 @@ trial, use `APP_ENV=development` with `alur dev`, and do not expose it to the in
    docker build -t alur-collab -f collab/Dockerfile collab
    ```
 
-2. Create the database, then its three roles, as a superuser. Choose three passwords:
+2. Create the database `alur`, then its three roles, as a superuser. Choose three passwords. `ADMIN_URL` must connect to
+   the new `alur` database, not to `postgres`: the script changes the database it is connected to.
 
    ```bash
    psql "$ADMIN_URL" -v migrator_password="'...'" -v app_password="'...'" -v worker_password="'...'" \
