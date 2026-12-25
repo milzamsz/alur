@@ -1,11 +1,11 @@
-# Builds the two images of Alur v2 for a tag, scans them, publishes them to GitHub's registry and signs them without a
+# Builds the two images of Alur for a version tag (v3.0.0), scans them, publishes them to GitHub's registry and signs them without a
 # key: the signature comes from this workflow's own identity (GitHub's OIDC), so there is no key to guard or rotate.
 # It publishes to the registry of the repository it runs in, so a fork that pushes a tag publishes to its own.
 name: Release
 
 on:
   push:
-    tags: ["v2.*"]
+    tags: ["v*.*.*"]
 
 permissions:
   contents: read
