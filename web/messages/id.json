@@ -52,6 +52,8 @@
   "title_inbox": "Kotak masuk · Alur",
   "title_projects": "Proyek · Alur",
   "auth_oauth_failed": "Masuk dengan akun itu gagal. Coba lagi, atau gunakan tautan email.",
+  "auth_not_invited": "Server ini hanya untuk yang diundang. Minta seorang anggota mengundang alamat ini.",
+  "auth_invite_only": "Server ini hanya untuk yang diundang. Gunakan alamat yang menerima undangan.",
   "auth_invalid_email": "Masukkan alamat email yang valid.",
   "auth_sent": "Jika {email} dapat masuk, sebuah tautan sedang dikirim. Tautan hanya berlaku sekali dan kedaluwarsa dalam 15 menit.",
   "auth_no_password": "Tanpa kata sandi. Kami mengirim tautan lewat email.",

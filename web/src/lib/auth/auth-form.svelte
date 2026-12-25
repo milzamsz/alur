@@ -18,7 +18,9 @@
 
 	let email = $state('');
 	let sent = $state(false);
-	const oauthFailed = page.url.searchParams.get('error') === 'oauth' ? m.auth_oauth_failed() : '';
+	const error = page.url.searchParams.get('error');
+	const oauthFailed = error === 'oauth' ? m.auth_oauth_failed() : error === 'not_invited' ? m.auth_not_invited() : '';
+	let inviteOnly = $state(false);
 	let providers = $state<string[]>([]);
 	const labels: Record<string, string> = { google: 'Google', github: 'GitHub' };
 	const label = (p: string) => labels[p] ?? p.charAt(0).toUpperCase() + p.slice(1); // an identity provider of the deployment, such as Casdoor
@@ -26,7 +28,9 @@
 
 	onMount(async () => {
 		try {
-			providers = (await ok(client.GET('/api/v2/auth/providers'))).items;
+			const got = await ok(client.GET('/api/v2/auth/providers'));
+			providers = got.items;
+			inviteOnly = got.invite_only;
 		} catch {
 			providers = [];
 		}
@@ -53,6 +57,7 @@
 				{up ? m.auth_up_title() : m.auth_in_title()}
 				<span class="block text-muted-foreground">{up ? m.auth_up_subtitle() : m.auth_in_subtitle()}</span>
 			</h1>
+			{#if inviteOnly && up}<p class="mt-4 rounded-md border bg-muted/40 p-3 text-sm" role="status" data-testid="invite-only">{m.auth_invite_only()}</p>{/if}
 			{#if linkSent}<p class="mt-4 rounded-md border bg-muted/40 p-3 text-sm" role="status" data-testid="link-sent">{m.auth_link_sent()}</p>{/if}
 			{#if providers.length}
 				<div class="mt-6 space-y-3">
@@ -86,7 +91,7 @@
 			<p class="mt-5 text-center text-xs text-muted-foreground">{m.auth_no_password()}</p>
 			<p class="mt-4 text-center text-sm text-muted-foreground">
 				{#if up}{m.auth_have_account()} <a class="font-medium text-foreground underline underline-offset-4" href="/auth">{m.auth_in_link()}</a>
-				{:else}{m.auth_new_here()} <a class="font-medium text-foreground underline underline-offset-4" href="/auth/signup">{m.auth_up_link()}</a>{/if}
+				{:else if !inviteOnly}{m.auth_new_here()} <a class="font-medium text-foreground underline underline-offset-4" href="/auth/signup">{m.auth_up_link()}</a>{/if}
 			</p>
 		{/if}
 	</div>

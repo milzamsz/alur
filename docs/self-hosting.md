@@ -66,6 +66,9 @@ trial, use `APP_ENV=development` with `alur dev`, and do not expose it to the in
 
 Check `GET /readyz`, then sign in. Whoever creates a workspace owns it.
 
+To keep strangers out of a private server, set `SIGNUP=invite`, and put your own address in `OPERATOR_EMAILS` so that you can
+make the first account. Everyone else needs an invitation to a workspace.
+
 ## Upgrade
 
 Back up, build the new image, run `migrate` with it, then restart the server and the worker. A server refuses to start on a
@@ -98,6 +101,7 @@ All settings are environment variables. [`.env.schema`](../.env.schema) lists th
 | `RATE_LIMIT_API_PER_MINUTE`, `RATE_LIMIT_AUTH_PER_MINUTE`, `RATE_LIMIT_MCP_PER_MINUTE` | defaults 600, 20 and 300. They count per server process |
 | `METRICS_ADDR`, `METRICS_TOKEN` | Prometheus metrics on their own address. The token is required unless the address is loopback |
 | `BACKUP_STATUS_FILE` | the file `backup/backup.sh` writes, to show the age of backups in the metrics |
+| `SIGNUP` | `open` (default): anyone who can reach the server can make an account. `invite`: only people invited to a workspace, and the addresses in `OPERATOR_EMAILS`. Accounts that exist keep working |
 | `OPERATOR_EMAILS` | comma-separated addresses that may open `/operator` |
 | `OPERATOR_REQUIRE_MFA` | operators must sign in with a second factor. On by default in production |
 | `OPERATOR_BREAKGLASS_UNTIL` | sets that rule aside until a time at most 24 hours away, for an emergency. Every use is recorded in `operator_audit` |

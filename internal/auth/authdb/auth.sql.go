@@ -223,6 +223,18 @@ func (q *Queries) GetUserByEmail(ctx context.Context, email string) (GetUserByEm
 	return i, err
 }
 
+const hasAccountOrInvitation = `-- name: HasAccountOrInvitation :one
+SELECT (EXISTS (SELECT 1 FROM users u WHERE u.email = $1)
+  OR EXISTS (SELECT 1 FROM workspace_invitations i WHERE i.email = $1 AND i.accepted_at IS NULL AND i.revoked_at IS NULL AND i.expires_at > now()))::boolean AS allowed
+`
+
+func (q *Queries) HasAccountOrInvitation(ctx context.Context, email string) (bool, error) {
+	row := q.db.QueryRow(ctx, hasAccountOrInvitation, email)
+	var allowed bool
+	err := row.Scan(&allowed)
+	return allowed, err
+}
+
 const insertIdentityLinkRequest = `-- name: InsertIdentityLinkRequest :exec
 INSERT INTO identity_link_requests (token_hash, user_id, provider, subject, issuer, email, expires_at)
 VALUES ($1, $2, $3, $4, $5, $6, $7)

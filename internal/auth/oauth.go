@@ -275,6 +275,9 @@ func (s *Service) exchangeOAuth2(ctx context.Context, p Provider, code, verifier
 	return Profile{Subject: u.Sub, Email: u.Email, EmailVerified: u.EmailVerified, Name: u.Name}, nil
 }
 
+// errNotInvited may be told to the person: the provider has just vouched that the address is theirs.
+var errNotInvited = httpx.Forbidden("this server is by invitation only")
+
 // FinishOAuth completes a sign-in. The state must be unused, unexpired and the one this browser started, and the
 // provider's address must be verified. It returns a session token, or linkSent when this identity is new to us but its
 // address already has an account: that account is never signed in on the strength of an address alone. The address is
@@ -317,6 +320,11 @@ func (s *Service) FinishOAuth(ctx context.Context, name, code, state, cookie, us
 			}
 			uid = known.UserID
 		} else if errors.Is(err, pgx.ErrNoRows) {
+			if ok, err := s.mayEnter(ctx, q, email); err != nil {
+				return err
+			} else if !ok {
+				return errNotInvited
+			}
 			id, err := q.InsertNewUser(ctx, authdb.InsertNewUserParams{ID: uuid.New(), Email: email})
 			if errors.Is(err, pgx.ErrNoRows) { // the address already has an account
 				u, err := q.GetUserByEmail(ctx, email)

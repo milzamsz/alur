@@ -52,6 +52,8 @@
   "title_inbox": "Inbox · Alur",
   "title_projects": "Projects · Alur",
   "auth_oauth_failed": "Sign-in with that account did not work. Try again, or use an email link.",
+  "auth_not_invited": "This server is by invitation. Ask a member to invite this address.",
+  "auth_invite_only": "This server is by invitation. Use the address your invitation was sent to.",
   "auth_invalid_email": "Enter a valid email address.",
   "auth_sent": "If {email} can sign in, a link is on its way. It works once and expires in 15 minutes.",
   "auth_no_password": "No password. We email you a link.",

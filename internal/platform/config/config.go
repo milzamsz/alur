@@ -77,6 +77,9 @@ type Config struct {
 	OperatorRequireMFA      bool
 	OperatorBreakGlassUntil time.Time
 
+	// InviteOnly (SIGNUP=invite) gives an account only to people invited to a workspace, and to OperatorEmails.
+	InviteOnly bool
+
 	// Funding. Payssion is on when its keys are set; without it contributions are settled by an operator.
 	PayssionAPIKey, PayssionSecretKey, PayssionMethod string
 	PayssionSandbox                                   bool
@@ -163,6 +166,13 @@ func Load(getenv func(string) string) (Config, error) {
 		c.OperatorRequireMFA = c.IsProduction()
 	default:
 		return Config{}, errors.New("OPERATOR_REQUIRE_MFA must be 1 or 0")
+	}
+	switch getenv("SIGNUP") {
+	case "", "open":
+	case "invite":
+		c.InviteOnly = true
+	default:
+		return Config{}, errors.New("SIGNUP must be open or invite")
 	}
 	if v := getenv("OPERATOR_BREAKGLASS_UNTIL"); v != "" {
 		until, err := time.Parse(time.RFC3339, v)
