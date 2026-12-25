@@ -105,10 +105,6 @@ All settings are environment variables. [`.env.schema`](../.env.schema) lists th
 | `OPERATOR_EMAILS` | comma-separated addresses that may open `/operator` |
 | `OPERATOR_REQUIRE_MFA` | operators must sign in with a second factor. On by default in production |
 | `OPERATOR_BREAKGLASS_UNTIL` | sets that rule aside until a time at most 24 hours away, for an emergency. Every use is recorded in `operator_audit` |
-| `BILLING_ENFORCE` | `1` makes a workspace without a contribution read-only after its trial and grace period. **Off by default**: leave it off to use Alur without billing |
-| `PAYSSION_API_KEY`, `PAYSSION_SECRET_KEY`, `PAYSSION_PM_ID` | contributions through Payssion; callback `POST /webhooks/payssion`. Without keys an operator confirms contributions by hand |
-| `PAYSSION_SANDBOX`, `PAYSSION_BASE_URL` | for tests; refused in production |
-| `PUBLIC_SITE_ORIGINS` | sites that may read the public funding totals from a browser |
 | `WEB_DIR` | development only: serve the web app from this folder instead of the binary |
 
 ### Attachments
@@ -142,7 +138,7 @@ The containers must share a Docker network to reach each other by name.
 
 ### Operators
 
-Operators see installation-wide funding and adoption numbers; the role gives no access to workspaces. In production they
+Operators see installation-wide adoption numbers; the role gives no access to workspaces. In production they
 need a second factor, which only an OpenID Connect provider can prove. Set up the provider and enrol the person there
 first, then add the address to `OPERATOR_EMAILS` and restart.
 

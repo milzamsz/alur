@@ -80,8 +80,7 @@ func (s *Service) Get(r *http.Request) (Preferences, error) {
 	return p, nil
 }
 
-// Mount registers GET and PUT /preferences. It belongs outside the read-only guard: a workspace that has not
-// contributed still lets a person arrange their own sidebar.
+// Mount registers GET and PUT /preferences.
 func (s *Service) Mount(r chi.Router) {
 	r.Get("/preferences", httpx.Wrap(func(w http.ResponseWriter, r *http.Request) error {
 		p, err := s.Get(r)

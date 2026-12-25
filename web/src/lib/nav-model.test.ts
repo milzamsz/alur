@@ -6,17 +6,17 @@ import { arrange, canHide, effective, move, orderOf } from './nav-model.ts';
 describe('sidebar arrangement', () => {
 	it('shows the default order when nothing was chosen', () => {
 		assert.deepEqual(arrange('main', [], []), { shown: ['home', 'inbox', 'drafts', 'my-work', 'stickies', 'ask'], more: [] });
-		// the workspace section starts short: the rest waits under More, and Members and Contribution live in Settings
-		assert.deepEqual(arrange('workspace', [], []), { shown: ['projects', 'views', 'analytics', 'cycles', 'initiatives', 'teamspaces'], more: ['dashboards', 'customers', 'updates', 'members', 'contribution'] });
+		// the workspace section starts short: the rest waits under More, and Members lives in Settings
+		assert.deepEqual(arrange('workspace', [], []), { shown: ['projects', 'views', 'analytics', 'cycles', 'initiatives', 'teamspaces'], more: ['dashboards', 'customers', 'updates', 'members'] });
 	});
 	it('stops using the start once a person has arranged anything', () => {
-		assert.deepEqual(effective([], []).hidden, ['dashboards', 'customers', 'updates', 'members', 'contribution']);
+		assert.deepEqual(effective([], []).hidden, ['dashboards', 'customers', 'updates', 'members']);
 		assert.deepEqual(effective(['inbox'], []), { order: ['inbox'], hidden: [] });
 		assert.deepEqual(effective([], ['inbox']), { order: [], hidden: ['inbox'] });
-		assert.equal(arrange('workspace', ['projects'], []).shown.length, 11);
+		assert.equal(arrange('workspace', ['projects'], []).shown.length, 10);
 	});
 	it('puts a hidden item under More, in its place', () => {
-		assert.deepEqual(arrange('workspace', [], ['updates', 'members']), { shown: ['projects', 'views', 'analytics', 'dashboards', 'cycles', 'initiatives', 'teamspaces', 'customers', 'contribution'], more: ['updates', 'members'] });
+		assert.deepEqual(arrange('workspace', [], ['updates', 'members']), { shown: ['projects', 'views', 'analytics', 'dashboards', 'cycles', 'initiatives', 'teamspaces', 'customers'], more: ['updates', 'members'] });
 	});
 	it('never hides Home, even when asked', () => {
 		assert.deepEqual(arrange('main', [], ['home', 'inbox']).shown, ['home', 'drafts', 'my-work', 'stickies', 'ask']);

@@ -11,10 +11,8 @@ const byCode: Record<string, () => string> = {
 	conflict: m.err_conflict,
 	validation_failed: m.err_validation,
 	rate_limited: m.err_rate_limited,
-	workspace_read_only: m.banner_read_only,
 	insufficient_scope: m.err_scope,
-	csrf_token_invalid: m.err_csrf,
-	payment_unavailable: m.err_payment
+	csrf_token_invalid: m.err_csrf
 };
 
 export function errorText(e: unknown, fallback: string = m.common_something_wrong()): string {

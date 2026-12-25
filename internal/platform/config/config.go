@@ -80,23 +80,14 @@ type Config struct {
 	// InviteOnly (SIGNUP=invite) gives an account only to people invited to a workspace, and to OperatorEmails.
 	InviteOnly bool
 
-	// Funding. Payssion is on when its keys are set; without it contributions are settled by an operator.
-	PayssionAPIKey, PayssionSecretKey, PayssionMethod string
-	PayssionSandbox                                   bool
-	// PayssionBaseURL replaces the Payssion API address, for a sandbox proxy or a test double.
-	PayssionBaseURL string
-	// OperatorEmails may open the operator pages (funding costs, manual settlement). Browser session only.
+	// OperatorEmails may open the operator pages. Browser session only.
 	OperatorEmails []string
-	// BillingEnforce makes a workspace without a contribution read-only after its trial and grace period.
-	BillingEnforce bool
 	// Collaborative editing is on when both secrets are set (each at least 32 characters, and different). The first signs
 	// the short-lived tokens browsers get; the second is what the collaboration server shows to call the internal API.
 	CollabTokenSecret, CollabInternalSecret string
 	// CollabURL is where the collaboration server answers, so that a change to a page's text made another way can tell it to
 	// drop the live document (for example http://127.0.0.1:8091).
 	CollabURL string
-	// PublicSiteOrigins may read the public funding totals from a browser, without credentials.
-	PublicSiteOrigins []string
 
 	// Object storage for attachments (an S3-compatible bucket, R2 in production). Attachments are off, and say so, until
 	// all four of endpoint, bucket and the two keys are set. AttachmentMaxBytes caps one file.
@@ -130,9 +121,8 @@ func Load(getenv func(string) string) (Config, error) {
 		OIDCIssuer: getenv("OIDC_ISSUER"), OIDCClientID: getenv("OIDC_CLIENT_ID"), OIDCClientSecret: getenv("OIDC_CLIENT_SECRET"), OIDCName: getenv("OIDC_NAME"),
 		OIDCAllowUnverifiedEmail: getenv("OIDC_ALLOW_UNVERIFIED_EMAIL") == "true", OIDCMFAClaim: getenv("OIDC_MFA_CLAIM"),
 
-		PayssionAPIKey: getenv("PAYSSION_API_KEY"), PayssionSecretKey: getenv("PAYSSION_SECRET_KEY"), PayssionMethod: or(getenv("PAYSSION_PM_ID"), "paypal"),
-		PayssionSandbox: getenv("PAYSSION_SANDBOX") == "1", PayssionBaseURL: getenv("PAYSSION_BASE_URL"), OperatorEmails: csv(getenv("OPERATOR_EMAILS")),
-		BillingEnforce: getenv("BILLING_ENFORCE") == "1", CollabTokenSecret: getenv("COLLAB_TOKEN_SECRET"), CollabInternalSecret: getenv("COLLAB_INTERNAL_SECRET"), CollabURL: getenv("COLLAB_URL"), PublicSiteOrigins: csv(getenv("PUBLIC_SITE_ORIGINS")),
+		OperatorEmails:    csv(getenv("OPERATOR_EMAILS")),
+		CollabTokenSecret: getenv("COLLAB_TOKEN_SECRET"), CollabInternalSecret: getenv("COLLAB_INTERNAL_SECRET"), CollabURL: getenv("COLLAB_URL"),
 
 		Storage: storage.Config{Endpoint: getenv("STORAGE_ENDPOINT"), Bucket: getenv("STORAGE_BUCKET"), AccessKeyID: getenv("STORAGE_ACCESS_KEY_ID"),
 			SecretAccessKey: getenv("STORAGE_SECRET_ACCESS_KEY"), Region: getenv("STORAGE_REGION")},
@@ -184,9 +174,6 @@ func Load(getenv func(string) string) (Config, error) {
 		}
 		c.OperatorBreakGlassUntil = until
 	}
-	if (c.PayssionAPIKey == "") != (c.PayssionSecretKey == "") {
-		return Config{}, errors.New("set both PAYSSION_API_KEY and PAYSSION_SECRET_KEY, or neither")
-	}
 	if c.CollabTokenSecret != "" || c.CollabInternalSecret != "" {
 		if len(c.CollabTokenSecret) < 32 || len(c.CollabInternalSecret) < 32 {
 			return Config{}, errors.New("COLLAB_TOKEN_SECRET and COLLAB_INTERNAL_SECRET must both be set, each at least 32 characters")
@@ -229,9 +216,6 @@ func Load(getenv func(string) string) (Config, error) {
 	switch c.Env {
 	case EnvDevelopment, EnvTest:
 	case EnvProduction:
-		if c.PayssionSandbox || c.PayssionBaseURL != "" {
-			return Config{}, errors.New("PAYSSION_SANDBOX and PAYSSION_BASE_URL are not for production: contributions would go to a test provider")
-		}
 		if c.SMTPHost == "" {
 			return Config{}, errors.New("APP_ENV=production needs an SMTP relay: set SMTP_HOST and SMTP_FROM")
 		}

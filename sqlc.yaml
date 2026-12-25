@@ -251,17 +251,6 @@ sql:
         overrides: *ov
   - engine: postgresql
     schema: db/migrations
-    queries: internal/billing/queries
-    gen:
-      go:
-        package: billingdb
-        out: internal/billing/billingdb
-        sql_package: pgx/v5
-        emit_json_tags: true
-        omit_unused_structs: true
-        overrides: *ov
-  - engine: postgresql
-    schema: db/migrations
     queries: internal/onboarding/queries
     gen:
       go:

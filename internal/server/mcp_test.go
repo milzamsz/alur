@@ -67,8 +67,8 @@ func TestImplementedToolsMatchTheV1Catalog(t *testing.T) {
 	if err := json.Unmarshal(raw, &base); err != nil {
 		t.Fatal(err)
 	}
-	if len(base.Tools) != 66 {
-		t.Fatalf("the baseline has %d tools, want 66", len(base.Tools))
+	if len(base.Tools) != 65 {
+		t.Fatalf("the baseline has %d tools, want 65", len(base.Tools))
 	}
 	byName := map[string]int{}
 	for i, b := range base.Tools {
@@ -92,7 +92,7 @@ func TestImplementedToolsMatchTheV1Catalog(t *testing.T) {
 			t.Errorf("%s: description differs from the v1 catalog", b.Name)
 		}
 	}
-	t.Logf("%d of 66 v1 tools implemented", len(listed))
+	t.Logf("%d of 65 catalog tools implemented", len(listed))
 }
 
 func TestMCPNeedsAValidToken(t *testing.T) {

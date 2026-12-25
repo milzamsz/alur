@@ -1,6 +1,6 @@
 # MCP contract parity matrix
 
-Catalog contract version **1.15.0** (`internal/mcp/baseline-tools.json`), 66 tools: 57 implemented, 9 not built (the
+Catalog contract version **1.16.0** (`internal/mcp/baseline-tools.json`), 65 tools: 56 implemented, 9 not built (the
 GitHub, agent and triage tools, which the server deliberately does not list until they exist).
 
 This table is generated from the catalog and the Go tables in `internal/mcp/contract.go` and `outputs.go`; the
@@ -54,7 +54,6 @@ tests in `internal/mcp/contract_test.go` and `internal/server/mcp_contract_test.
 | `delete_module` | write | Implemented | `module`, `project` | — | destructive, idempotent | no | Needs a person's approval. |
 | `delete_state` | write | Implemented | `project`, `state` | — | destructive, idempotent | no | Needs a person's approval. |
 | `get_attention` | read | Implemented | `project` | — | read-only | yes | **Catalog 1.14.0.** What needs a look in a project, in five groups of at most ten open items each with the group total: `blocked` (a `blocked_by` relation to an item that is still open; `blockers` lists their identifiers), `urgent` (urgent or high, not blocked), `overdue` (due before today), `stale` (started, not updated for 14 days) and `unassigned_started`. Plain rules, no scores. A blocker in a project the caller cannot see does not count. Anyone who can see the project may read it. |
-| `get_billing` | read | Implemented | — | — | read-only | no | Workspace owners only. |
 | `get_cycle_report` | read | Implemented | `cycle`, `project` | — | read-only | no |  |
 | `get_page` | read | Implemented | `page_id` | — | read-only | no |  |
 | `get_project` | read | Implemented | `project` | — | read-only | yes | Returns `work_item_counts` and `workflow` (states with group, labels, cycles and modules with progress, assignable members). |

@@ -20,7 +20,6 @@ import (
 	"alur.work/v2/internal/approvals"
 	"alur.work/v2/internal/auditapi"
 	"alur.work/v2/internal/auth"
-	"alur.work/v2/internal/billing"
 	"alur.work/v2/internal/collab"
 	"alur.work/v2/internal/customers"
 	"alur.work/v2/internal/dashboards"
@@ -37,6 +36,7 @@ import (
 	"alur.work/v2/internal/notify"
 	"alur.work/v2/internal/oauthmcp"
 	"alur.work/v2/internal/onboarding"
+	"alur.work/v2/internal/operator"
 	"alur.work/v2/internal/planning"
 	"alur.work/v2/internal/platform/buildinfo"
 	"alur.work/v2/internal/platform/config"
@@ -171,19 +171,6 @@ func New(cfg config.Config, pool *pgxpool.Pool, authSvc *auth.Service, mailer me
 	}()
 	onboardingSvc := &onboarding.Service{Pool: pool}
 	customersSvc := &customers.Service{Pool: pool, Projects: projectsSvc, Items: workItemsSvc}
-	billingSvc := &billing.Service{Pool: pool, Events: events, Enforce: cfg.BillingEnforce, OperatorExtra: onboardingSvc.AdoptionRoute}
-	var payssion *billing.Payssion
-	if cfg.PayssionAPIKey != "" {
-		base := billing.LivePayssionURL
-		if cfg.PayssionSandbox {
-			base = billing.SandboxPayssionURL
-		}
-		if cfg.PayssionBaseURL != "" {
-			base = cfg.PayssionBaseURL
-		}
-		payssion = &billing.Payssion{APIKey: cfg.PayssionAPIKey, SecretKey: cfg.PayssionSecretKey, PaymentMethod: cfg.PayssionMethod, BaseURL: base, ReturnURL: cfg.BaseURL + "/app"}
-		billingSvc.Provider = payssion
-	}
 	// Rate limits: sign-in and token calls per client address, the API per person or token, MCP per token.
 	noLimit := func(next http.Handler) http.Handler { return next }
 	authLimit, apiLimit, mcpLimit, publicLimit := noLimit, noLimit, noLimit, noLimit
@@ -202,11 +189,10 @@ func New(cfg config.Config, pool *pgxpool.Pool, authSvc *auth.Service, mailer me
 		r.Mount("/tokens", authSvc.TokenRoutes())
 		r.Mount("/account", authSvc.AccountRoutes())
 		r.Mount("/approvals", approvalsSvc.Routes())
-		r.Mount("/operator", billingSvc.OperatorRoutes(billing.OperatorPolicy{Emails: cfg.OperatorEmails, RequireMFA: cfg.OperatorRequireMFA, BreakGlassUntil: cfg.OperatorBreakGlassUntil}))
+		r.Mount("/operator", operator.Routes(pool, operator.Policy{Emails: cfg.OperatorEmails, RequireMFA: cfg.OperatorRequireMFA, BreakGlassUntil: cfg.OperatorBreakGlassUntil}, onboardingSvc.AdoptionRoute))
 		intakeSvc.MountPublic(r.With(publicLimit))
 		publicationSvc.MountPublic(r.With(publicLimit))
 		githubSvc.MountPublic(r.With(publicLimit))
-		r.Get("/public/funding", billingSvc.PublicFunding(cfg.PublicSiteOrigins, false))
 		r.Mount("/invitations", membershipSvc.AcceptRoutes())
 		r.Mount("/oauth", oauthSvc.ConsentRoutes())
 		r.With(auth.Require).Get("/me", httpx.Wrap(func(w http.ResponseWriter, r *http.Request) error {
@@ -219,45 +205,39 @@ func New(cfg config.Config, pool *pgxpool.Pool, authSvc *auth.Service, mailer me
 			return nil
 		}))
 		r.Mount("/workspaces", tenant.Routes(pool, func(r chi.Router) {
-			// A workspace that has not contributed is read-only: every change is refused with 402, except what is
-			// mounted outside this group, the billing routes, which a read-only workspace needs in order to pay.
-			r.Group(func(r chi.Router) {
-				r.Use(billingSvc.WriteGuard)
-				projectsSvc.Mount(r)
-				workItemsSvc.Mount(r)
-				workItemsSvc.MountExtras(r)
-				workItemsSvc.MountPages(r)
-				workItemsSvc.MountCriteria(r)
-				proposalsSvc.Mount(r)
-				(&drafts.Service{Pool: pool, Projects: projectsSvc}).Mount(r)
-				(&stickies.Service{Pool: pool}).Mount(r)
-				(&home.Service{Pool: pool, Projects: projectsSvc}).Mount(r)
-				planningSvc.Mount(r)
-				auditapi.Mount(r, pool)
-				knowledgeSvc.Mount(r)
-				membershipSvc.Mount(r)
-				searchSvc.Mount(r)
-				(&views.Service{Pool: pool, Projects: projectsSvc}).Mount(r)
-				(&initiatives.Service{Pool: pool, Projects: projectsSvc}).Mount(r)
-				(&releases.Service{Pool: pool, Projects: projectsSvc}).Mount(r)
-				(&teamspaces.Service{Pool: pool, Projects: projectsSvc}).Mount(r)
-				analyticsSvc.Mount(r)
-				intakeSvc.Mount(r)
-				publicationSvc.Mount(r)
-				(&ai.Service{Pool: pool, Store: aiStore, Provider: aiProvider, Search: searchSvc, Items: workItemsSvc, Mine: workItemsSvc, Pages: knowledgeSvc, Intake: intakeSvc, AllowPrivate: !cfg.IsProduction()}).Mount(r)
-				githubSvc.Mount(r)
-				(&governance.Service{Pool: pool}).Mount(r)
-				(&imports.Service{Pool: pool, Projects: projectsSvc, Items: workItemsSvc}).Mount(r)
-				webhooks.New(pool, webhooks.Options{AllowPrivate: !cfg.IsProduction()}).Mount(r)
-				(&dashboards.Service{Pool: pool, Insights: analyticsSvc}).Mount(r)
-				customersSvc.Mount(r)
-				(&templates.Service{Pool: pool}).Mount(r)
-				(&notify.Service{Pool: pool}).Mount(r)
-				streams.Mount(r)
-				onboardingSvc.Mount(r)
-				collabSvc.Mount(r)
-			})
-			billingSvc.Mount(r)
+			projectsSvc.Mount(r)
+			workItemsSvc.Mount(r)
+			workItemsSvc.MountExtras(r)
+			workItemsSvc.MountPages(r)
+			workItemsSvc.MountCriteria(r)
+			proposalsSvc.Mount(r)
+			(&drafts.Service{Pool: pool, Projects: projectsSvc}).Mount(r)
+			(&stickies.Service{Pool: pool}).Mount(r)
+			(&home.Service{Pool: pool, Projects: projectsSvc}).Mount(r)
+			planningSvc.Mount(r)
+			auditapi.Mount(r, pool)
+			knowledgeSvc.Mount(r)
+			membershipSvc.Mount(r)
+			searchSvc.Mount(r)
+			(&views.Service{Pool: pool, Projects: projectsSvc}).Mount(r)
+			(&initiatives.Service{Pool: pool, Projects: projectsSvc}).Mount(r)
+			(&releases.Service{Pool: pool, Projects: projectsSvc}).Mount(r)
+			(&teamspaces.Service{Pool: pool, Projects: projectsSvc}).Mount(r)
+			analyticsSvc.Mount(r)
+			intakeSvc.Mount(r)
+			publicationSvc.Mount(r)
+			(&ai.Service{Pool: pool, Store: aiStore, Provider: aiProvider, Search: searchSvc, Items: workItemsSvc, Mine: workItemsSvc, Pages: knowledgeSvc, Intake: intakeSvc, AllowPrivate: !cfg.IsProduction()}).Mount(r)
+			githubSvc.Mount(r)
+			(&governance.Service{Pool: pool}).Mount(r)
+			(&imports.Service{Pool: pool, Projects: projectsSvc, Items: workItemsSvc}).Mount(r)
+			webhooks.New(pool, webhooks.Options{AllowPrivate: !cfg.IsProduction()}).Mount(r)
+			(&dashboards.Service{Pool: pool, Insights: analyticsSvc}).Mount(r)
+			customersSvc.Mount(r)
+			(&templates.Service{Pool: pool}).Mount(r)
+			(&notify.Service{Pool: pool}).Mount(r)
+			streams.Mount(r)
+			onboardingSvc.Mount(r)
+			collabSvc.Mount(r)
 			(&preferences.Service{Pool: pool}).Mount(r)
 		}))
 	})
@@ -266,21 +246,17 @@ func New(cfg config.Config, pool *pgxpool.Pool, authSvc *auth.Service, mailer me
 	if cfg.CollabURL != "" && cfg.CollabTokenSecret != "" {
 		r.Handle("/collab", collabSvc.Proxy()) // the browser's live-editing connection, let in by its token
 	}
-	// The public site still reads the v1 address and shape of the funding totals.
-	r.With(apiLimit).Get("/api/v1/public/funding", billingSvc.PublicFunding(cfg.PublicSiteOrigins, true))
-	r.With(authLimit).Post("/webhooks/payssion", billingSvc.PayssionWebhook(payssion, log.Warn))
 	mcpSrv, err := mcp.New(authSvc)
 	if err != nil {
 		panic(err) // the embedded catalog is part of the binary; failing here is a build bug
 	}
 	mcpSrv.MetadataURL = cfg.BaseURL + "/.well-known/oauth-protected-resource"
 	mcpSrv.Approver = approvalsSvc
-	mcpSrv.WriteGuard = billingSvc.Guard
 	r.Group(func(r chi.Router) {
 		r.Use(authLimit)
 		oauthSvc.Mount(r)
 	})
-	mcpDeps := mcp.Deps{Pool: pool, Projects: projectsSvc, WorkItems: workItemsSvc, Planning: planningSvc, Knowledge: knowledgeSvc, Membership: membershipSvc, Search: searchSvc, Billing: billingSvc, Customers: customersSvc, Analytics: analyticsSvc, Proposals: proposalsSvc}
+	mcpDeps := mcp.Deps{Pool: pool, Projects: projectsSvc, WorkItems: workItemsSvc, Planning: planningSvc, Knowledge: knowledgeSvc, Membership: membershipSvc, Search: searchSvc, Customers: customersSvc, Analytics: analyticsSvc, Proposals: proposalsSvc}
 	mcp.Register(mcpSrv, mcpDeps)
 	mcp.RegisterSetup(mcpSrv, mcpDeps)
 	mcp.RegisterPages(mcpSrv, mcpDeps)

@@ -15,7 +15,6 @@
 	import InboxIcon from '@lucide/svelte/icons/inbox';
 	import PlusIcon from '@lucide/svelte/icons/plus';
 	import SettingsIcon from '@lucide/svelte/icons/settings';
-	import HeartIcon from '@lucide/svelte/icons/heart';
 	import UsersIcon from '@lucide/svelte/icons/users';
 	import RepeatIcon from '@lucide/svelte/icons/refresh-cw';
 	import BoxIcon from '@lucide/svelte/icons/box';
@@ -84,8 +83,7 @@
 		teamspaces: { label: m.nav_teamspaces(), href: `${base}/teamspaces`, icon: UsersRoundIcon },
 		customers: { label: m.nav_customers(), href: `${base}/customers`, icon: HandshakeIcon },
 		updates: { label: m.nav_updates(), href: `${base}/updates`, icon: ActivityIcon },
-		members: { label: m.nav_members(), href: `${base}/settings/members`, icon: UsersIcon, tour: 'members' },
-		contribution: { label: m.nav_contribution(), href: `${base}/settings/billing`, icon: HeartIcon }
+		members: { label: m.nav_members(), href: `${base}/settings/members`, icon: UsersIcon, tour: 'members' }
 	});
 	const full = (keys: NavKey[]) => keys.map((k) => ({ k, ...items[k] }));
 	const main = $derived(arrange('main', prefs.nav.order, prefs.nav.hidden));

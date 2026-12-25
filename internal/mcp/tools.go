@@ -11,7 +11,6 @@ import (
 	"github.com/google/uuid"
 	"github.com/jackc/pgx/v5/pgxpool"
 
-	"alur.work/v2/internal/billing"
 	"alur.work/v2/internal/customers"
 	"alur.work/v2/internal/knowledge"
 	"alur.work/v2/internal/membership"
@@ -35,7 +34,6 @@ type Deps struct {
 	Knowledge  *knowledge.Service
 	Membership *membership.Service
 	Search     *search.Service
-	Billing    *billing.Service
 	Customers  *customers.Service
 	Analytics  *analytics.Service
 	Proposals  *proposals.Service

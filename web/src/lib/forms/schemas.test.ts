@@ -1,7 +1,7 @@
 // @ts-nocheck -- runs under node:test, and this project carries no node typings
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
-import { contribution, costs, invite, newCycle, newModule, newPage, newProject, newState, newWorkspace, projectCode, projectGeneral, saveView, signIn } from './schemas.ts';
+import { invite, newCycle, newModule, newPage, newProject, newState, newWorkspace, projectCode, projectGeneral, saveView, signIn } from './schemas.ts';
 import { fieldText } from './field-text.ts';
 
 const bad = (schema, values) => Object.fromEntries(schema.safeParse(values).error?.issues.map((i) => [String(i.path[0]), i.message]) ?? []);
@@ -32,17 +32,6 @@ describe('form schemas', () => {
 		assert.ok(bad(invite(), { ...base, role: 'guest', projectRef: '' }).projectRef);
 		assert.ok(bad(invite(), { ...base, email: 'x', role: 'member', projectRef: '' }).email);
 	});
-	it('a contribution becomes whole cents and never rounds', () => {
-		const s = contribution(100, (c) => '$' + c / 100);
-		assert.deepEqual(s.parse({ amount: '5.50', months: 1 }), { cents: 550, months: 1 });
-		assert.deepEqual(s.parse({ amount: '$12', months: 3 }), { cents: 1200, months: 3 });
-		assert.ok(bad(s, { amount: '5.005', months: 1 }).amount, 'a third decimal');
-		assert.ok(bad(s, { amount: 'five', months: 1 }).amount);
-		assert.ok(bad(s, { amount: '0.99', months: 1 }).amount, 'under the minimum');
-		assert.ok(bad(s, { amount: '2.00', months: 3 }).amount, 'the minimum is per month');
-		assert.ok(s.safeParse({ amount: '3.00', months: 3 }).success);
-		assert.ok(bad(s, { amount: '5', months: 25 }).months);
-	});
 	it('a view needs a name of at most 80 characters', () => {
 		assert.ok(saveView().safeParse({ name: 'Urgent', visibility: 'shared' }).success);
 		assert.ok(bad(saveView(), { name: ' ', visibility: 'shared' }).name);
@@ -72,12 +61,6 @@ describe('the other forms', () => {
 		assert.ok(newState().safeParse({ name: 'Review', group: 'started', color: '#a1a1aa' }).success);
 		for (const color of ['', 'red', '#fff', '#12345g']) assert.ok(bad(newState(), { name: 'Review', group: 'started', color }).color, color);
 		assert.ok(bad(newState(), { name: 'Review', group: 'doing', color: '#a1a1aa' }).group);
-	});
-	it('costs become whole cents and refuse anything else', () => {
-		assert.deepEqual(costs().parse({ infra: '200', people: '500.50', support: '0' }), { infra: 20000, people: 50050, support: 0 });
-		assert.ok(bad(costs(), { infra: '1.234', people: '1', support: '1' }).infra);
-		assert.ok(bad(costs(), { infra: '1', people: 'x', support: '1' }).people);
-		assert.ok(bad(costs(), { infra: '1', people: '1', support: '-3' }).support);
 	});
 });
 

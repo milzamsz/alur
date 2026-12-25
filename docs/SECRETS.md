@@ -6,7 +6,7 @@ secret unless it is marked `@public`.
 
 - `npm install --ignore-scripts` then `npm run env:check` validates the current environment
   against the schema. A `COLLAB_*` secret under 32 characters, an `OIDC_NAME` that is not
-  lowercase, an unknown `APP_ENV`, or a `BILLING_ENFORCE` other than 0 or 1 fails. Sensitive
+  lowercase, an unknown `APP_ENV`, or an `OPERATOR_REQUIRE_MFA` other than 0 or 1 fails. Sensitive
   values are masked in the output.
 - `npm run env:scan` fails if a loaded secret appears in tracked files. It matches whole values
   it has loaded, so it adds to `gitleaks` and does not replace it.

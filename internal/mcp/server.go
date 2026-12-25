@@ -20,7 +20,6 @@ import (
 	_ "embed"
 	"encoding/json"
 	"errors"
-	"github.com/google/uuid"
 	"net/http"
 	"sort"
 	"strings"
@@ -79,12 +78,9 @@ type Server struct {
 	// Approver, when set, makes sensitive tools wait for a person (see needsApproval). Without one they run
 	// as before, which only the tests and an unconfigured server do.
 	Approver Approver
-	// WriteGuard, when set, is asked before a write tool runs: it refuses writes to a workspace that may not be
-	// changed, such as one that is read-only until it contributes.
-	WriteGuard func(ctx context.Context, workspaceID uuid.UUID) error
-	tools      map[string]Tool
-	handlers   map[string]Handler
-	inputs     map[string]*schemaNode // the compiled input schema of each tool
+	tools    map[string]Tool
+	handlers map[string]Handler
+	inputs   map[string]*schemaNode // the compiled input schema of each tool
 
 	once sync.Once
 	sdk  http.Handler
@@ -215,11 +211,6 @@ func (s *Server) toolHandler(name string) sdk.ToolHandler {
 		t, h := s.tools[name], s.handlers[name]
 		if t.Access == "write" && who.tok.Scope != auth.ScopeWrite {
 			return toolError(&httpx.Error{Status: 403, Code: "insufficient_scope", Message: "this token can only read"}), nil
-		}
-		if t.Access == "write" && s.WriteGuard != nil {
-			if err := s.WriteGuard(ctx, who.tok.WorkspaceID); err != nil {
-				return toolError(err), nil
-			}
 		}
 		args := map[string]json.RawMessage{}
 		if raw := req.Params.Arguments; len(raw) > 0 && string(raw) != "null" {

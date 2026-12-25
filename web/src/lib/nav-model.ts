@@ -1,6 +1,6 @@
 // The sidebar's items are named by keys; a person's arrangement is an order and a list of hidden keys. This turns the
 // default list and that arrangement into what is shown and what waits under "More".
-export type NavKey = 'home' | 'inbox' | 'drafts' | 'my-work' | 'stickies' | 'ask' | 'projects' | 'views' | 'analytics' | 'dashboards' | 'cycles' | 'initiatives' | 'teamspaces' | 'customers' | 'updates' | 'members' | 'contribution';
+export type NavKey = 'home' | 'inbox' | 'drafts' | 'my-work' | 'stickies' | 'ask' | 'projects' | 'views' | 'analytics' | 'dashboards' | 'cycles' | 'initiatives' | 'teamspaces' | 'customers' | 'updates' | 'members';
 
 // Every key, in its default order, and the section it belongs to. A key stays in its section.
 export const defaults: { key: NavKey; section: 'main' | 'workspace' }[] = [
@@ -19,17 +19,16 @@ export const defaults: { key: NavKey; section: 'main' | 'workspace' }[] = [
 	{ key: 'teamspaces', section: 'workspace' },
 	{ key: 'customers', section: 'workspace' },
 	{ key: 'updates', section: 'workspace' },
-	{ key: 'members', section: 'workspace' },
-	{ key: 'contribution', section: 'workspace' }
+	{ key: 'members', section: 'workspace' }
 ];
 
 // Home cannot be hidden: it is the way back.
 const pinned = new Set<NavKey>(['home']);
 
-// What a person who never arranged the sidebar sees: the places they use most, with the rest under "More". Members and
-// Contribution are settings pages and are reachable from Settings and the command palette. Once anyone saves an
-// arrangement it is theirs, and this list no longer applies.
-const startHidden: NavKey[] = ['dashboards', 'customers', 'updates', 'members', 'contribution'];
+// What a person who never arranged the sidebar sees: the places they use most, with the rest under "More". Members is
+// a settings page and is reachable from Settings and the command palette. Once anyone saves an arrangement it is theirs,
+// and this list no longer applies.
+const startHidden: NavKey[] = ['dashboards', 'customers', 'updates', 'members'];
 
 // The order and the hidden keys that apply: the person's own, or the start for someone who has not arranged anything.
 export function effective(order: string[], hidden: string[]): { order: string[]; hidden: string[] } {

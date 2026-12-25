@@ -73,26 +73,3 @@ func TestMCPListActivity(t *testing.T) {
 		t.Fatalf("member = %q", code)
 	}
 }
-
-// get_billing is for owners only, and never starts a checkout.
-func TestMCPGetBilling(t *testing.T) {
-	e, login, sql := setup(t)
-	ada, gus := login("ada@example.com"), login("gus@example.com")
-	ada.do("POST", "/api/v2/workspaces", map[string]string{"slug": "acme", "name": "Acme"}, nil)
-	sql(`INSERT INTO workspace_members (workspace_id, user_id, role) SELECT id, $1, 'admin' FROM workspaces WHERE slug='acme'`, gus.id())
-	tok := func(p *person) *person {
-		_, r := p.do("POST", "/api/v2/tokens", map[string]any{"name": "t", "workspace": "acme", "scope": "read"}, nil)
-		return bearer(e, r["token"].(string))
-	}
-	r := tool(t, tok(ada), "get_billing", map[string]any{})
-	st := structured(r)
-	if r["isError"] == true || st["status"] != "trial" || st["enforced"] != false {
-		t.Fatalf("owner = %v", r)
-	}
-	if _, ok := st["checkout_url"]; ok {
-		t.Fatalf("billing must not hand out payment links: %v", st)
-	}
-	if code := toolErrCode(tool(t, tok(gus), "get_billing", map[string]any{})); code != "forbidden" {
-		t.Fatalf("an admin is not an owner: %q", code)
-	}
-}
