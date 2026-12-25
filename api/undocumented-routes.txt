@@ -6,8 +6,6 @@
 #    the tool catalog, not by this REST contract.
 #  - /api/openapi.yaml serves the contract itself and /api/docs is the page that renders it; neither is an
 #    operation of the API they describe.
-#  - /webhooks/payssion is the payment provider's callback: a signed form post, answered 200 or 400, not JSON.
-#    /api/v1/public/funding is the v1 address and shape of the public totals, kept for the public site.
 #  - /oauth/* and /.well-known/* are the standard OAuth 2.1 endpoints for MCP clients (RFC 6749,
 #    7591, 8414, 9728): form bodies, redirects and their own error shape.
 #  - /internal/collab/* is the API of the collaboration server (Hocuspocus), called with a shared secret and never by
@@ -18,7 +16,6 @@ GET /.well-known/oauth-authorization-server
 GET /.well-known/oauth-protected-resource
 GET /api/docs
 GET /api/openapi.yaml
-GET /api/v1/public/funding
 GET /internal/collab/workspaces/{ws}/pages/{id}/state
 GET /mcp
 GET /oauth/authorize
@@ -33,7 +30,6 @@ POST /internal/collab/workspaces/{ws}/pages/{id}/updates
 POST /mcp
 POST /oauth/register
 POST /oauth/token
-POST /webhooks/payssion
 PUT /mcp
 QUERY /mcp
 TRACE /mcp

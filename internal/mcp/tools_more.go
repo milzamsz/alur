@@ -12,10 +12,9 @@ import (
 	"alur.work/v2/internal/planning"
 	"alur.work/v2/internal/platform/httpx"
 	"alur.work/v2/internal/platform/page"
-	"alur.work/v2/internal/tenant"
 )
 
-// RegisterMore adds update_label, rename_workspace, create_cycles, get_cycle_report, search, list_activity and get_billing.
+// RegisterMore adds update_label, rename_workspace, create_cycles, get_cycle_report, search and list_activity.
 func RegisterMore(s *Server, d Deps) {
 	s.Register("list_activity", func(ctx context.Context, c Call) (string, any, error) {
 		in := args(c.Args)
@@ -188,20 +187,6 @@ func RegisterMore(s *Server, d Deps) {
 			return "", nil, err
 		}
 		return fmt.Sprintf("%d customer requests.", len(list)), map[string]any{"items": list}, nil
-	})
-	s.Register("get_billing", func(ctx context.Context, c Call) (string, any, error) {
-		a, err := d.actor(ctx, c)
-		if err != nil {
-			return "", nil, err
-		}
-		if a.Role != tenant.RoleOwner {
-			return "", nil, httpx.Forbidden("only workspace owners can view billing")
-		}
-		st, err := d.Billing.Status(ctx, a)
-		if err != nil {
-			return "", nil, err
-		}
-		return "The workspace is " + st.Status + ".", st, nil
 	})
 	s.Register("update_label", func(ctx context.Context, c Call) (string, any, error) {
 		in := args(c.Args)

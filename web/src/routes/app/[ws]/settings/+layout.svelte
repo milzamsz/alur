@@ -12,7 +12,7 @@
 	const slug = $derived(page.params.ws ?? '');
 	const groups = $derived([
 		{ label: m.nav_workspace(), links: [
-			['general', m.set_general()], ['members', m.nav_members()], ['billing', m.nav_contribution()]
+			['general', m.set_general()], ['members', m.nav_members()]
 		] },
 		{ label: m.set_group_work(), links: [['templates', m.tp_title()], ['rules', m.set_rules()]] },
 		{ label: m.set_group_wiki(), links: [['wiki-labels', m.wl_title()]] },

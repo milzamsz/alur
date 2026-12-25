@@ -5,7 +5,6 @@
 	import { ApiError } from '#lib/api';
 	import { loadSession, session } from '#lib/session.svelte';
 	import { loadProjects, loadProjectOrder, workspace } from '#lib/workspace.svelte';
-	import { billing, loadBilling } from '#lib/billing.svelte';
 	import { connectLive, disconnectLive, onLive } from '#lib/live.svelte';
 	import { onDestroy, tick } from 'svelte';
 	import PanelLeftIcon from '@lucide/svelte/icons/panel-left';
@@ -51,7 +50,7 @@
 			/* a browser that will not keep it just starts open next time */
 		}
 	}
-	const navNames = $derived<Record<NavKey, string>>({ home: m.nav_home(), inbox: m.nav_inbox(), drafts: m.nav_drafts(), 'my-work': m.nav_your_work(), stickies: m.nav_stickies(), ask: m.nav_ask(), projects: m.nav_projects(), views: m.nav_views(), analytics: m.nav_analytics(), dashboards: m.nav_dashboards(), cycles: m.nav_active_cycles(), initiatives: m.nav_initiatives(), teamspaces: m.nav_teamspaces(), customers: m.nav_customers(), updates: m.nav_updates(), members: m.nav_members(), contribution: m.nav_contribution() });
+	const navNames = $derived<Record<NavKey, string>>({ home: m.nav_home(), inbox: m.nav_inbox(), drafts: m.nav_drafts(), 'my-work': m.nav_your_work(), stickies: m.nav_stickies(), ask: m.nav_ask(), projects: m.nav_projects(), views: m.nav_views(), analytics: m.nav_analytics(), dashboards: m.nav_dashboards(), cycles: m.nav_active_cycles(), initiatives: m.nav_initiatives(), teamspaces: m.nav_teamspaces(), customers: m.nav_customers(), updates: m.nav_updates(), members: m.nav_members() });
 	// On a narrow screen the places list is a sheet over the page; choosing a place closes it.
 	$effect(() => {
 		void page.url.pathname;
@@ -67,7 +66,7 @@
 			if (e instanceof ApiError && e.status === 404) return goto('/', { replaceState: true });
 			throw e;
 		}
-		await Promise.all([loadBilling(slug), loadPreferences(slug), loadFavorites(slug), loadProjectOrder(slug)]);
+		await Promise.all([loadPreferences(slug), loadFavorites(slug), loadProjectOrder(slug)]);
 		try {
 			folded = localStorage.getItem(FOLD_KEY) === 'folded';
 		} catch {
@@ -82,7 +81,6 @@
 		connectLive(slug);
 		return onLive((e) => {
 			if (e.type === 'revoked') goto('/', { replaceState: true });
-			if (e.type.startsWith('contribution.') || e.type === 'resync') loadBilling(slug);
 			if (e.type === 'project.created' || e.type === 'project.updated' || e.type === 'resync') loadProjects(slug).catch(() => {});
 		});
 	});
@@ -91,7 +89,6 @@
 	$effect(() => {
 		if (ready && slug && workspace.slug !== slug) {
 			loadProjects(slug);
-			loadBilling(slug);
 			loadPreferences(slug);
 		}
 	});
@@ -187,16 +184,6 @@
 			<main bind:this={mainEl} class="relative flex min-w-0 flex-1 flex-col overflow-hidden bg-card">
 				{#if isFolded}
 					<button class="absolute left-2.5 top-2 z-10 hidden size-8 place-items-center rounded-md text-muted-foreground hover:bg-foreground/5 md:grid" aria-label={m.nav_show_sidebar()} title={m.nav_show_sidebar()} onclick={() => (setFolded(false), (askShowsPlaces = true))} data-testid="unfold"><PanelLeftIcon class="size-4" /></button>
-				{/if}
-				{#if billing.status?.enforced && (billing.status.status === 'grace' || billing.status.status === 'read_only')}
-					<p class="shrink-0 border-b px-4 py-2 text-sm {billing.status.status === 'read_only' ? 'bg-destructive/10 text-destructive' : 'bg-amber-50 text-amber-900'}" role="status" data-testid="billing-banner">
-						{#if billing.status.status === 'read_only'}
-							{m.banner_read_only()}
-						{:else}
-							{m.banner_grace({ date: billing.status.read_only_from })}
-						{/if}
-						<a class="font-medium underline" href="/app/{slug}/settings/billing">{m.banner_contribute()}</a>
-					</p>
 				{/if}
 				<div class="min-h-0 flex-1 overflow-hidden">{@render children()}</div>
 			</main>

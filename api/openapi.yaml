@@ -22,7 +22,6 @@ security:
   - bearer: []
 tags:
   - name: health
-  - name: billing
   - name: operator
   - name: auth
   - name: workspaces
@@ -322,7 +321,6 @@ paths:
         "403": { $ref: "#/components/responses/Forbidden" }
         "404": { $ref: "#/components/responses/NotFound" }
         "422": { $ref: "#/components/responses/ValidationFailed" }
-        "402": { $ref: "#/components/responses/ReadOnly" }
         "200":
           description: Done
           content: { application/json: { schema: { $ref: "#/components/schemas/WorkspaceProfile" } } }
@@ -495,7 +493,6 @@ paths:
                 lead_id: { type: string, format: uuid, description: A member of the workspace to lead the project }
       responses:
         "429": { $ref: "#/components/responses/TooManyRequests" }
-        "402": { $ref: "#/components/responses/ReadOnly" }
         "201":
           description: Created
           content: { application/json: { schema: { $ref: "#/components/schemas/Project" } } }
@@ -530,7 +527,6 @@ paths:
         "401": { $ref: "#/components/responses/Unauthorized" }
         "403": { $ref: "#/components/responses/Forbidden" }
         "404": { $ref: "#/components/responses/NotFound" }
-        "402": { $ref: "#/components/responses/ReadOnly" }
         "204": { description: "Joined, or already in" }
   /api/v2/workspaces/{ws}/projects/{ref}:
     get:
@@ -571,7 +567,6 @@ paths:
                 lead_id: { type: string, description: "A member's user id; an empty string takes the lead away" }
       responses:
         "429": { $ref: "#/components/responses/TooManyRequests" }
-        "402": { $ref: "#/components/responses/ReadOnly" }
         "200":
           description: The updated project
           content: { application/json: { schema: { $ref: "#/components/schemas/Project" } } }
@@ -587,7 +582,6 @@ paths:
       parameters: [{ $ref: "#/components/parameters/Workspace" }, { $ref: "#/components/parameters/ProjectRef" }]
       responses:
         "429": { $ref: "#/components/responses/TooManyRequests" }
-        "402": { $ref: "#/components/responses/ReadOnly" }
         "200":
           description: The archived project
           content: { application/json: { schema: { $ref: "#/components/schemas/Project" } } }
@@ -602,7 +596,6 @@ paths:
       parameters: [{ $ref: "#/components/parameters/Workspace" }, { $ref: "#/components/parameters/ProjectRef" }]
       responses:
         "429": { $ref: "#/components/responses/TooManyRequests" }
-        "402": { $ref: "#/components/responses/ReadOnly" }
         "200":
           description: The restored project
           content: { application/json: { schema: { $ref: "#/components/schemas/Project" } } }
@@ -628,7 +621,6 @@ paths:
                 identifier: { type: string, minLength: 1, maxLength: 10 }
       responses:
         "429": { $ref: "#/components/responses/TooManyRequests" }
-        "402": { $ref: "#/components/responses/ReadOnly" }
         "200":
           description: The updated project
           content: { application/json: { schema: { $ref: "#/components/schemas/Project" } } }
@@ -659,7 +651,6 @@ paths:
                 role: { type: string, enum: [admin, member, editor, commenter, viewer] }
       responses:
         "429": { $ref: "#/components/responses/TooManyRequests" }
-        "402": { $ref: "#/components/responses/ReadOnly" }
         "204": { description: Role set }
         "401": { $ref: "#/components/responses/Unauthorized" }
         "403": { $ref: "#/components/responses/Forbidden" }
@@ -697,7 +688,6 @@ paths:
             schema: { $ref: "#/components/schemas/StateInput" }
       responses:
         "429": { $ref: "#/components/responses/TooManyRequests" }
-        "402": { $ref: "#/components/responses/ReadOnly" }
         "201":
           description: Created
           content: { application/json: { schema: { $ref: "#/components/schemas/State" } } }
@@ -724,7 +714,6 @@ paths:
                 ids: { type: array, uniqueItems: true, items: { type: string, format: uuid } }
       responses:
         "429": { $ref: "#/components/responses/TooManyRequests" }
-        "402": { $ref: "#/components/responses/ReadOnly" }
         "200":
           description: States in the saved order
           content:
@@ -755,7 +744,6 @@ paths:
             schema: { $ref: "#/components/schemas/StateInput" }
       responses:
         "429": { $ref: "#/components/responses/TooManyRequests" }
-        "402": { $ref: "#/components/responses/ReadOnly" }
         "200":
           description: The updated state
           content: { application/json: { schema: { $ref: "#/components/schemas/State" } } }
@@ -774,7 +762,6 @@ paths:
         - { name: id, in: path, required: true, schema: { type: string, format: uuid } }
       responses:
         "429": { $ref: "#/components/responses/TooManyRequests" }
-        "402": { $ref: "#/components/responses/ReadOnly" }
         "204": { description: Deleted }
         "401": { $ref: "#/components/responses/Unauthorized" }
         "403": { $ref: "#/components/responses/Forbidden" }
@@ -825,7 +812,6 @@ paths:
             schema: { $ref: "#/components/schemas/WorkItemCreate" }
       responses:
         "429": { $ref: "#/components/responses/TooManyRequests" }
-        "402": { $ref: "#/components/responses/ReadOnly" }
         "201":
           description: Created
           content: { application/json: { schema: { $ref: "#/components/schemas/WorkItem" } } }
@@ -842,7 +828,6 @@ paths:
       parameters: [{ $ref: "#/components/parameters/Workspace" }, { $ref: "#/components/parameters/ProjectRef" }, { $ref: "#/components/parameters/Seq" }]
       responses:
         "429": { $ref: "#/components/responses/TooManyRequests" }
-        "402": { $ref: "#/components/responses/ReadOnly" }
         "204": { description: In the trash }
         "401": { $ref: "#/components/responses/Unauthorized" }
         "403": { $ref: "#/components/responses/Forbidden" }
@@ -880,7 +865,6 @@ paths:
             schema: { $ref: "#/components/schemas/WorkItemUpdate" }
       responses:
         "429": { $ref: "#/components/responses/TooManyRequests" }
-        "402": { $ref: "#/components/responses/ReadOnly" }
         "200":
           description: OK
           content: { application/json: { schema: { $ref: "#/components/schemas/WorkItem" } } }
@@ -936,7 +920,6 @@ paths:
         content: { application/json: { schema: { $ref: "#/components/schemas/QuickLinkInput" } } }
       responses:
         "429": { $ref: "#/components/responses/TooManyRequests" }
-        "402": { $ref: "#/components/responses/ReadOnly" }
         "201":
           description: Added
           content: { application/json: { schema: { $ref: "#/components/schemas/QuickLink" } } }
@@ -959,7 +942,6 @@ paths:
         content: { application/json: { schema: { $ref: "#/components/schemas/QuickLinkInput" } } }
       responses:
         "429": { $ref: "#/components/responses/TooManyRequests" }
-        "402": { $ref: "#/components/responses/ReadOnly" }
         "200":
           description: Changed
           content: { application/json: { schema: { $ref: "#/components/schemas/QuickLink" } } }
@@ -976,7 +958,6 @@ paths:
         - { name: id, in: path, required: true, schema: { type: string, format: uuid } }
       responses:
         "429": { $ref: "#/components/responses/TooManyRequests" }
-        "402": { $ref: "#/components/responses/ReadOnly" }
         "204": { description: Removed }
         "401": { $ref: "#/components/responses/Unauthorized" }
         "403": { $ref: "#/components/responses/Forbidden" }
@@ -1173,7 +1154,7 @@ paths:
       tags: [account]
       operationId: recordVisit
       summary: Note that the caller opened a work item, page or project
-      description: "Opening it again moves it to the top. The caller's newest 50 are kept. Allowed in a read-only workspace."
+      description: "Opening it again moves it to the top. The caller's newest 50 are kept."
       parameters: [{ $ref: "#/components/parameters/Workspace" }]
       requestBody:
         required: true
@@ -1228,7 +1209,6 @@ paths:
         content: { application/json: { schema: { $ref: "#/components/schemas/StickyInput" } } }
       responses:
         "429": { $ref: "#/components/responses/TooManyRequests" }
-        "402": { $ref: "#/components/responses/ReadOnly" }
         "201":
           description: Added
           content: { application/json: { schema: { $ref: "#/components/schemas/Sticky" } } }
@@ -1251,7 +1231,6 @@ paths:
         content: { application/json: { schema: { $ref: "#/components/schemas/StickyInput" } } }
       responses:
         "429": { $ref: "#/components/responses/TooManyRequests" }
-        "402": { $ref: "#/components/responses/ReadOnly" }
         "200":
           description: Changed
           content: { application/json: { schema: { $ref: "#/components/schemas/Sticky" } } }
@@ -1268,7 +1247,6 @@ paths:
         - { name: id, in: path, required: true, schema: { type: string, format: uuid } }
       responses:
         "429": { $ref: "#/components/responses/TooManyRequests" }
-        "402": { $ref: "#/components/responses/ReadOnly" }
         "204": { description: Deleted }
         "401": { $ref: "#/components/responses/Unauthorized" }
         "403": { $ref: "#/components/responses/Forbidden" }
@@ -1305,7 +1283,6 @@ paths:
         content: { application/json: { schema: { $ref: "#/components/schemas/DraftInput" } } }
       responses:
         "429": { $ref: "#/components/responses/TooManyRequests" }
-        "402": { $ref: "#/components/responses/ReadOnly" }
         "201":
           description: Kept
           content: { application/json: { schema: { $ref: "#/components/schemas/Draft" } } }
@@ -1328,7 +1305,6 @@ paths:
         content: { application/json: { schema: { $ref: "#/components/schemas/DraftInput" } } }
       responses:
         "429": { $ref: "#/components/responses/TooManyRequests" }
-        "402": { $ref: "#/components/responses/ReadOnly" }
         "200":
           description: Changed
           content: { application/json: { schema: { $ref: "#/components/schemas/Draft" } } }
@@ -1346,7 +1322,6 @@ paths:
         - { name: id, in: path, required: true, schema: { type: string, format: uuid } }
       responses:
         "429": { $ref: "#/components/responses/TooManyRequests" }
-        "402": { $ref: "#/components/responses/ReadOnly" }
         "204": { description: Deleted }
         "401": { $ref: "#/components/responses/Unauthorized" }
         "403": { $ref: "#/components/responses/Forbidden" }
@@ -1370,7 +1345,7 @@ paths:
       tags: [account]
       operationId: putPreferences
       summary: Replace the caller's sidebar and Home arrangement in this workspace
-      description: "Keys belong to the web app (home, inbox, my-work...): lower-case words, each once, at most 50 per list. Allowed in a read-only workspace."
+      description: "Keys belong to the web app (home, inbox, my-work...): lower-case words, each once, at most 50 per list."
       parameters: [{ $ref: "#/components/parameters/Workspace" }]
       requestBody:
         required: true
@@ -1437,7 +1412,6 @@ paths:
             schema: { $ref: "#/components/schemas/LabelInput" }
       responses:
         "429": { $ref: "#/components/responses/TooManyRequests" }
-        "402": { $ref: "#/components/responses/ReadOnly" }
         "201":
           description: Created
           content: { application/json: { schema: { $ref: "#/components/schemas/Label" } } }
@@ -1459,7 +1433,6 @@ paths:
             schema: { $ref: "#/components/schemas/LabelPatch" }
       responses:
         "429": { $ref: "#/components/responses/TooManyRequests" }
-        "402": { $ref: "#/components/responses/ReadOnly" }
         "200":
           description: OK
           content: { application/json: { schema: { $ref: "#/components/schemas/Label" } } }
@@ -1475,7 +1448,6 @@ paths:
       parameters: [{ $ref: "#/components/parameters/Workspace" }, { $ref: "#/components/parameters/ProjectRef" }, { name: id, in: path, required: true, schema: { type: string, format: uuid } }]
       responses:
         "429": { $ref: "#/components/responses/TooManyRequests" }
-        "402": { $ref: "#/components/responses/ReadOnly" }
         "204": { description: Deleted }
         "401": { $ref: "#/components/responses/Unauthorized" }
         "403": { $ref: "#/components/responses/Forbidden" }
@@ -1514,7 +1486,6 @@ paths:
             schema: { $ref: "#/components/schemas/ViewInput" }
       responses:
         "429": { $ref: "#/components/responses/TooManyRequests" }
-        "402": { $ref: "#/components/responses/ReadOnly" }
         "201":
           description: Created
           content: { application/json: { schema: { $ref: "#/components/schemas/View" } } }
@@ -1551,7 +1522,6 @@ paths:
             schema: { $ref: "#/components/schemas/ViewPatch" }
       responses:
         "429": { $ref: "#/components/responses/TooManyRequests" }
-        "402": { $ref: "#/components/responses/ReadOnly" }
         "200":
           description: OK
           content: { application/json: { schema: { $ref: "#/components/schemas/View" } } }
@@ -1567,7 +1537,6 @@ paths:
       parameters: [{ $ref: "#/components/parameters/Workspace" }, { $ref: "#/components/parameters/ProjectRef" }, { name: id, in: path, required: true, schema: { type: string, format: uuid } } ]
       responses:
         "429": { $ref: "#/components/responses/TooManyRequests" }
-        "402": { $ref: "#/components/responses/ReadOnly" }
         "204": { description: Deleted }
         "401": { $ref: "#/components/responses/Unauthorized" }
         "403": { $ref: "#/components/responses/Forbidden" }
@@ -1598,7 +1567,6 @@ paths:
             schema: { $ref: "#/components/schemas/LabelIds" }
       responses:
         "429": { $ref: "#/components/responses/TooManyRequests" }
-        "402": { $ref: "#/components/responses/ReadOnly" }
         "200":
           description: OK
           content: { application/json: { schema: { $ref: "#/components/schemas/LabelIds" } } }
@@ -1619,7 +1587,6 @@ paths:
             schema: { $ref: "#/components/schemas/LabelDelta" }
       responses:
         "429": { $ref: "#/components/responses/TooManyRequests" }
-        "402": { $ref: "#/components/responses/ReadOnly" }
         "200":
           description: OK
           content: { application/json: { schema: { $ref: "#/components/schemas/LabelIds" } } }
@@ -1641,7 +1608,6 @@ paths:
             schema: { $ref: "#/components/schemas/MoveWorkItemInput" }
       responses:
         "429": { $ref: "#/components/responses/TooManyRequests" }
-        "402": { $ref: "#/components/responses/ReadOnly" }
         "200":
           description: Moved
           content: { application/json: { schema: { $ref: "#/components/schemas/MoveResult" } } }
@@ -1683,7 +1649,6 @@ paths:
             schema: { $ref: "#/components/schemas/AttachmentRequest" }
       responses:
         "429": { $ref: "#/components/responses/TooManyRequests" }
-        "402": { $ref: "#/components/responses/ReadOnly" }
         "201":
           description: Created
           content: { application/json: { schema: { $ref: "#/components/schemas/UploadGrant" } } }
@@ -1701,7 +1666,6 @@ paths:
       parameters: [{ $ref: "#/components/parameters/Workspace" }, { $ref: "#/components/parameters/ProjectRef" }, { $ref: "#/components/parameters/Seq" }, { name: id, in: path, required: true, schema: { type: string, format: uuid } }]
       responses:
         "429": { $ref: "#/components/responses/TooManyRequests" }
-        "402": { $ref: "#/components/responses/ReadOnly" }
         "200":
           description: Ready
           content: { application/json: { schema: { $ref: "#/components/schemas/Attachment" } } }
@@ -1734,7 +1698,6 @@ paths:
       parameters: [{ $ref: "#/components/parameters/Workspace" }, { $ref: "#/components/parameters/ProjectRef" }, { $ref: "#/components/parameters/Seq" }, { name: id, in: path, required: true, schema: { type: string, format: uuid } }]
       responses:
         "429": { $ref: "#/components/responses/TooManyRequests" }
-        "402": { $ref: "#/components/responses/ReadOnly" }
         "204": { description: Removed }
         "401": { $ref: "#/components/responses/Unauthorized" }
         "403": { $ref: "#/components/responses/Forbidden" }
@@ -1793,7 +1756,6 @@ paths:
       parameters: [{ $ref: "#/components/parameters/Workspace" }, { $ref: "#/components/parameters/ProjectRef" }, { $ref: "#/components/parameters/Seq" }]
       responses:
         "429": { $ref: "#/components/responses/TooManyRequests" }
-        "402": { $ref: "#/components/responses/ReadOnly" }
         "204": { description: Archived }
         "401": { $ref: "#/components/responses/Unauthorized" }
         "403": { $ref: "#/components/responses/Forbidden" }
@@ -1805,7 +1767,6 @@ paths:
       parameters: [{ $ref: "#/components/parameters/Workspace" }, { $ref: "#/components/parameters/ProjectRef" }, { $ref: "#/components/parameters/Seq" }]
       responses:
         "429": { $ref: "#/components/responses/TooManyRequests" }
-        "402": { $ref: "#/components/responses/ReadOnly" }
         "204": { description: Restored }
         "401": { $ref: "#/components/responses/Unauthorized" }
         "403": { $ref: "#/components/responses/Forbidden" }
@@ -1861,7 +1822,6 @@ paths:
       parameters: [{ $ref: "#/components/parameters/Workspace" }, { $ref: "#/components/parameters/ProjectRef" }, { name: id, in: path, required: true, schema: { type: string, format: uuid } }]
       responses:
         "429": { $ref: "#/components/responses/TooManyRequests" }
-        "402": { $ref: "#/components/responses/ReadOnly" }
         "204": { description: Restored }
         "401": { $ref: "#/components/responses/Unauthorized" }
         "403": { $ref: "#/components/responses/Forbidden" }
@@ -1875,7 +1835,6 @@ paths:
       parameters: [{ $ref: "#/components/parameters/Workspace" }, { $ref: "#/components/parameters/ProjectRef" }, { name: id, in: path, required: true, schema: { type: string, format: uuid } }]
       responses:
         "429": { $ref: "#/components/responses/TooManyRequests" }
-        "402": { $ref: "#/components/responses/ReadOnly" }
         "204": { description: Removed }
         "401": { $ref: "#/components/responses/Unauthorized" }
         "403": { $ref: "#/components/responses/Forbidden" }
@@ -1945,7 +1904,6 @@ paths:
         "401": { $ref: "#/components/responses/Unauthorized" }
         "403": { $ref: "#/components/responses/Forbidden" }
         "404": { $ref: "#/components/responses/NotFound" }
-        "402": { $ref: "#/components/responses/ReadOnly" }
         "201":
           description: Created
           content: { application/json: { schema: { $ref: "#/components/schemas/Initiative" } } }
@@ -1980,7 +1938,6 @@ paths:
         "429": { $ref: "#/components/responses/TooManyRequests" }
         "401": { $ref: "#/components/responses/Unauthorized" }
         "403": { $ref: "#/components/responses/Forbidden" }
-        "402": { $ref: "#/components/responses/ReadOnly" }
         "200":
           description: The initiative
           content: { application/json: { schema: { $ref: "#/components/schemas/Initiative" } } }
@@ -1997,7 +1954,6 @@ paths:
         "429": { $ref: "#/components/responses/TooManyRequests" }
         "401": { $ref: "#/components/responses/Unauthorized" }
         "403": { $ref: "#/components/responses/Forbidden" }
-        "402": { $ref: "#/components/responses/ReadOnly" }
         "204": { description: Deleted }
         "404": { $ref: "#/components/responses/NotFound" }
   /api/v2/workspaces/{ws}/initiatives/{id}/projects/{project}:
@@ -2011,7 +1967,6 @@ paths:
         "429": { $ref: "#/components/responses/TooManyRequests" }
         "401": { $ref: "#/components/responses/Unauthorized" }
         "403": { $ref: "#/components/responses/Forbidden" }
-        "402": { $ref: "#/components/responses/ReadOnly" }
         "204": { description: Linked }
         "404": { $ref: "#/components/responses/NotFound" }
     delete:
@@ -2023,7 +1978,6 @@ paths:
         "429": { $ref: "#/components/responses/TooManyRequests" }
         "401": { $ref: "#/components/responses/Unauthorized" }
         "403": { $ref: "#/components/responses/Forbidden" }
-        "402": { $ref: "#/components/responses/ReadOnly" }
         "204": { description: Unlinked }
         "404": { $ref: "#/components/responses/NotFound" }
   /api/v2/workspaces/{ws}/initiatives/{id}/updates:
@@ -2067,7 +2021,6 @@ paths:
         "429": { $ref: "#/components/responses/TooManyRequests" }
         "401": { $ref: "#/components/responses/Unauthorized" }
         "403": { $ref: "#/components/responses/Forbidden" }
-        "402": { $ref: "#/components/responses/ReadOnly" }
         "201":
           description: Posted
           content: { application/json: { schema: { $ref: "#/components/schemas/InitiativeUpdate" } } }
@@ -2109,7 +2062,6 @@ paths:
         "429": { $ref: "#/components/responses/TooManyRequests" }
         "401": { $ref: "#/components/responses/Unauthorized" }
         "403": { $ref: "#/components/responses/Forbidden" }
-        "402": { $ref: "#/components/responses/ReadOnly" }
         "201":
           description: Created
           content: { application/json: { schema: { $ref: "#/components/schemas/Release" } } }
@@ -2145,7 +2097,6 @@ paths:
         "429": { $ref: "#/components/responses/TooManyRequests" }
         "401": { $ref: "#/components/responses/Unauthorized" }
         "403": { $ref: "#/components/responses/Forbidden" }
-        "402": { $ref: "#/components/responses/ReadOnly" }
         "200":
           description: The release
           content: { application/json: { schema: { $ref: "#/components/schemas/ReleaseDetail" } } }
@@ -2162,7 +2113,6 @@ paths:
         "429": { $ref: "#/components/responses/TooManyRequests" }
         "401": { $ref: "#/components/responses/Unauthorized" }
         "403": { $ref: "#/components/responses/Forbidden" }
-        "402": { $ref: "#/components/responses/ReadOnly" }
         "204": { description: Deleted }
         "404": { $ref: "#/components/responses/NotFound" }
   /api/v2/workspaces/{ws}/projects/{ref}/releases/{id}/items/{seq}:
@@ -2176,7 +2126,6 @@ paths:
         "429": { $ref: "#/components/responses/TooManyRequests" }
         "401": { $ref: "#/components/responses/Unauthorized" }
         "403": { $ref: "#/components/responses/Forbidden" }
-        "402": { $ref: "#/components/responses/ReadOnly" }
         "204": { description: Added }
         "404": { $ref: "#/components/responses/NotFound" }
     delete:
@@ -2188,7 +2137,6 @@ paths:
         "429": { $ref: "#/components/responses/TooManyRequests" }
         "401": { $ref: "#/components/responses/Unauthorized" }
         "403": { $ref: "#/components/responses/Forbidden" }
-        "402": { $ref: "#/components/responses/ReadOnly" }
         "204": { description: Removed }
         "404": { $ref: "#/components/responses/NotFound" }
   /api/v2/workspaces/{ws}/teamspaces:
@@ -2228,7 +2176,6 @@ paths:
         "401": { $ref: "#/components/responses/Unauthorized" }
         "403": { $ref: "#/components/responses/Forbidden" }
         "404": { $ref: "#/components/responses/NotFound" }
-        "402": { $ref: "#/components/responses/ReadOnly" }
         "201":
           description: Created
           content: { application/json: { schema: { $ref: "#/components/schemas/Teamspace" } } }
@@ -2262,7 +2209,6 @@ paths:
         "429": { $ref: "#/components/responses/TooManyRequests" }
         "401": { $ref: "#/components/responses/Unauthorized" }
         "403": { $ref: "#/components/responses/Forbidden" }
-        "402": { $ref: "#/components/responses/ReadOnly" }
         "200":
           description: The teamspace
           content: { application/json: { schema: { $ref: "#/components/schemas/Teamspace" } } }
@@ -2279,7 +2225,6 @@ paths:
         "429": { $ref: "#/components/responses/TooManyRequests" }
         "401": { $ref: "#/components/responses/Unauthorized" }
         "403": { $ref: "#/components/responses/Forbidden" }
-        "402": { $ref: "#/components/responses/ReadOnly" }
         "204": { description: Deleted }
         "404": { $ref: "#/components/responses/NotFound" }
   /api/v2/workspaces/{ws}/teamspaces/{id}/members/{user}:
@@ -2293,7 +2238,6 @@ paths:
         "429": { $ref: "#/components/responses/TooManyRequests" }
         "401": { $ref: "#/components/responses/Unauthorized" }
         "403": { $ref: "#/components/responses/Forbidden" }
-        "402": { $ref: "#/components/responses/ReadOnly" }
         "204": { description: Added }
         "404": { $ref: "#/components/responses/NotFound" }
     delete:
@@ -2305,7 +2249,6 @@ paths:
         "429": { $ref: "#/components/responses/TooManyRequests" }
         "401": { $ref: "#/components/responses/Unauthorized" }
         "403": { $ref: "#/components/responses/Forbidden" }
-        "402": { $ref: "#/components/responses/ReadOnly" }
         "204": { description: Removed }
         "404": { $ref: "#/components/responses/NotFound" }
   /api/v2/workspaces/{ws}/teamspaces/{id}/projects/{project}:
@@ -2319,7 +2262,6 @@ paths:
         "429": { $ref: "#/components/responses/TooManyRequests" }
         "401": { $ref: "#/components/responses/Unauthorized" }
         "403": { $ref: "#/components/responses/Forbidden" }
-        "402": { $ref: "#/components/responses/ReadOnly" }
         "204": { description: Added }
         "404": { $ref: "#/components/responses/NotFound" }
     delete:
@@ -2331,7 +2273,6 @@ paths:
         "429": { $ref: "#/components/responses/TooManyRequests" }
         "401": { $ref: "#/components/responses/Unauthorized" }
         "403": { $ref: "#/components/responses/Forbidden" }
-        "402": { $ref: "#/components/responses/ReadOnly" }
         "204": { description: Removed }
         "404": { $ref: "#/components/responses/NotFound" }
   /api/v2/workspaces/{ws}/projects/{ref}/cycle-settings:
@@ -2365,7 +2306,6 @@ paths:
         "429": { $ref: "#/components/responses/TooManyRequests" }
         "401": { $ref: "#/components/responses/Unauthorized" }
         "403": { $ref: "#/components/responses/Forbidden" }
-        "402": { $ref: "#/components/responses/ReadOnly" }
         "200":
           description: The settings
           content: { application/json: { schema: { $ref: "#/components/schemas/CycleSettings" } } }
@@ -2392,7 +2332,6 @@ paths:
         "429": { $ref: "#/components/responses/TooManyRequests" }
         "401": { $ref: "#/components/responses/Unauthorized" }
         "403": { $ref: "#/components/responses/Forbidden" }
-        "402": { $ref: "#/components/responses/ReadOnly" }
         "200":
           description: How many work items moved
           content:
@@ -2486,7 +2425,6 @@ paths:
         "401": { $ref: "#/components/responses/Unauthorized" }
         "403": { $ref: "#/components/responses/Forbidden" }
         "404": { $ref: "#/components/responses/NotFound" }
-        "402": { $ref: "#/components/responses/ReadOnly" }
         "201":
           description: Created
           content: { application/json: { schema: { $ref: "#/components/schemas/DashboardSummary" } } }
@@ -2522,7 +2460,6 @@ paths:
         "429": { $ref: "#/components/responses/TooManyRequests" }
         "401": { $ref: "#/components/responses/Unauthorized" }
         "403": { $ref: "#/components/responses/Forbidden" }
-        "402": { $ref: "#/components/responses/ReadOnly" }
         "200":
           description: Done
           content: { application/json: { schema: { $ref: "#/components/schemas/DashboardSummary" } } }
@@ -2538,7 +2475,6 @@ paths:
         "429": { $ref: "#/components/responses/TooManyRequests" }
         "401": { $ref: "#/components/responses/Unauthorized" }
         "403": { $ref: "#/components/responses/Forbidden" }
-        "402": { $ref: "#/components/responses/ReadOnly" }
         "204": { description: Deleted }
         "404": { $ref: "#/components/responses/NotFound" }
   /api/v2/workspaces/{ws}/dashboards/{id}/widgets:
@@ -2557,7 +2493,6 @@ paths:
         "429": { $ref: "#/components/responses/TooManyRequests" }
         "401": { $ref: "#/components/responses/Unauthorized" }
         "403": { $ref: "#/components/responses/Forbidden" }
-        "402": { $ref: "#/components/responses/ReadOnly" }
         "201":
           description: Created
           content: { application/json: { schema: { $ref: "#/components/schemas/DashboardWidget" } } }
@@ -2578,7 +2513,6 @@ paths:
         "429": { $ref: "#/components/responses/TooManyRequests" }
         "401": { $ref: "#/components/responses/Unauthorized" }
         "403": { $ref: "#/components/responses/Forbidden" }
-        "402": { $ref: "#/components/responses/ReadOnly" }
         "200":
           description: Done
           content: { application/json: { schema: { $ref: "#/components/schemas/DashboardWidget" } } }
@@ -2593,7 +2527,6 @@ paths:
         "429": { $ref: "#/components/responses/TooManyRequests" }
         "401": { $ref: "#/components/responses/Unauthorized" }
         "403": { $ref: "#/components/responses/Forbidden" }
-        "402": { $ref: "#/components/responses/ReadOnly" }
         "204": { description: Removed }
         "404": { $ref: "#/components/responses/NotFound" }
   /api/v2/workspaces/{ws}/webhooks:
@@ -2634,7 +2567,6 @@ paths:
         "401": { $ref: "#/components/responses/Unauthorized" }
         "403": { $ref: "#/components/responses/Forbidden" }
         "404": { $ref: "#/components/responses/NotFound" }
-        "402": { $ref: "#/components/responses/ReadOnly" }
         "201":
           description: Created, with its secret
           content: { application/json: { schema: { $ref: "#/components/schemas/Webhook" } } }
@@ -2655,7 +2587,6 @@ paths:
         "429": { $ref: "#/components/responses/TooManyRequests" }
         "401": { $ref: "#/components/responses/Unauthorized" }
         "403": { $ref: "#/components/responses/Forbidden" }
-        "402": { $ref: "#/components/responses/ReadOnly" }
         "200":
           description: Done
           content: { application/json: { schema: { $ref: "#/components/schemas/Webhook" } } }
@@ -2670,7 +2601,6 @@ paths:
         "429": { $ref: "#/components/responses/TooManyRequests" }
         "401": { $ref: "#/components/responses/Unauthorized" }
         "403": { $ref: "#/components/responses/Forbidden" }
-        "402": { $ref: "#/components/responses/ReadOnly" }
         "204": { description: Removed }
         "404": { $ref: "#/components/responses/NotFound" }
   /api/v2/workspaces/{ws}/webhooks/{id}/deliveries:
@@ -2705,7 +2635,6 @@ paths:
         "429": { $ref: "#/components/responses/TooManyRequests" }
         "401": { $ref: "#/components/responses/Unauthorized" }
         "403": { $ref: "#/components/responses/Forbidden" }
-        "402": { $ref: "#/components/responses/ReadOnly" }
         "200":
           description: Done
           content: { application/json: { schema: { $ref: "#/components/schemas/WebhookDelivery" } } }
@@ -2750,7 +2679,6 @@ paths:
         "429": { $ref: "#/components/responses/TooManyRequests" }
         "401": { $ref: "#/components/responses/Unauthorized" }
         "403": { $ref: "#/components/responses/Forbidden" }
-        "402": { $ref: "#/components/responses/ReadOnly" }
         "201":
           description: Created
           content: { application/json: { schema: { $ref: "#/components/schemas/IntakeRequest" } } }
@@ -2772,7 +2700,6 @@ paths:
         "429": { $ref: "#/components/responses/TooManyRequests" }
         "401": { $ref: "#/components/responses/Unauthorized" }
         "403": { $ref: "#/components/responses/Forbidden" }
-        "402": { $ref: "#/components/responses/ReadOnly" }
         "200":
           description: Done
           content: { application/json: { schema: { $ref: "#/components/schemas/IntakeRequest" } } }
@@ -2816,7 +2743,6 @@ paths:
         "429": { $ref: "#/components/responses/TooManyRequests" }
         "401": { $ref: "#/components/responses/Unauthorized" }
         "403": { $ref: "#/components/responses/Forbidden" }
-        "402": { $ref: "#/components/responses/ReadOnly" }
         "200":
           description: Done
           content: { application/json: { schema: { $ref: "#/components/schemas/IntakeSettings" } } }
@@ -2872,7 +2798,6 @@ paths:
         "401": { $ref: "#/components/responses/Unauthorized" }
         "403": { $ref: "#/components/responses/Forbidden" }
         "404": { $ref: "#/components/responses/NotFound" }
-        "402": { $ref: "#/components/responses/ReadOnly" }
         "200":
           description: The status
           content: { application/json: { schema: { $ref: "#/components/schemas/ProjectPublication" } } }
@@ -2887,7 +2812,6 @@ paths:
         "401": { $ref: "#/components/responses/Unauthorized" }
         "403": { $ref: "#/components/responses/Forbidden" }
         "404": { $ref: "#/components/responses/NotFound" }
-        "402": { $ref: "#/components/responses/ReadOnly" }
         "200":
           description: The status
           content: { application/json: { schema: { $ref: "#/components/schemas/ProjectPublication" } } }
@@ -2966,7 +2890,6 @@ paths:
         "429": { $ref: "#/components/responses/TooManyRequests" }
         "401": { $ref: "#/components/responses/Unauthorized" }
         "403": { $ref: "#/components/responses/Forbidden" }
-        "402": { $ref: "#/components/responses/ReadOnly" }
         "201":
           description: Imported
           content: { application/json: { schema: { $ref: "#/components/schemas/ImportOutcome" } } }
@@ -3004,7 +2927,6 @@ paths:
         "429": { $ref: "#/components/responses/TooManyRequests" }
         "401": { $ref: "#/components/responses/Unauthorized" }
         "403": { $ref: "#/components/responses/Forbidden" }
-        "402": { $ref: "#/components/responses/ReadOnly" }
         "200":
           description: Done
           content: { application/json: { schema: { $ref: "#/components/schemas/ImportRecord" } } }
@@ -3038,7 +2960,6 @@ paths:
             schema: { $ref: "#/components/schemas/WorkspacePolicies" }
       responses:
         "429": { $ref: "#/components/responses/TooManyRequests" }
-        "402": { $ref: "#/components/responses/ReadOnly" }
         "200":
           description: The rules
           content: { application/json: { schema: { $ref: "#/components/schemas/WorkspacePolicies" } } }
@@ -3080,7 +3001,6 @@ paths:
                 rotate: { type: boolean }
       responses:
         "429": { $ref: "#/components/responses/TooManyRequests" }
-        "402": { $ref: "#/components/responses/ReadOnly" }
         "200":
           description: The state
           content: { application/json: { schema: { $ref: "#/components/schemas/GithubSettings" } } }
@@ -3197,7 +3117,6 @@ paths:
         "404": { $ref: "#/components/responses/NotFound" }
         "409": { $ref: "#/components/responses/Conflict" }
         "422": { $ref: "#/components/responses/ValidationFailed" }
-        "402": { $ref: "#/components/responses/ReadOnly" }
         "201":
           description: Done
           content: { application/json: { schema: { $ref: "#/components/schemas/WorkspaceTemplate" } } }
@@ -3218,7 +3137,6 @@ paths:
         "404": { $ref: "#/components/responses/NotFound" }
         "409": { $ref: "#/components/responses/Conflict" }
         "422": { $ref: "#/components/responses/ValidationFailed" }
-        "402": { $ref: "#/components/responses/ReadOnly" }
         "200":
           description: Done
           content: { application/json: { schema: { $ref: "#/components/schemas/WorkspaceTemplate" } } }
@@ -3233,7 +3151,6 @@ paths:
         "401": { $ref: "#/components/responses/Unauthorized" }
         "403": { $ref: "#/components/responses/Forbidden" }
         "404": { $ref: "#/components/responses/NotFound" }
-        "402": { $ref: "#/components/responses/ReadOnly" }
         "204": { description: Removed }
   /api/v2/workspaces/{ws}/ai/models:
     get:
@@ -3305,7 +3222,6 @@ paths:
         "404": { $ref: "#/components/responses/NotFound" }
         "409": { $ref: "#/components/responses/Conflict" }
         "422": { $ref: "#/components/responses/ValidationFailed" }
-        "402": { $ref: "#/components/responses/ReadOnly" }
         "201":
           description: Done
           content: { application/json: { schema: { $ref: "#/components/schemas/AiProvider" } } }
@@ -3321,7 +3237,6 @@ paths:
         "401": { $ref: "#/components/responses/Unauthorized" }
         "403": { $ref: "#/components/responses/Forbidden" }
         "404": { $ref: "#/components/responses/NotFound" }
-        "402": { $ref: "#/components/responses/ReadOnly" }
         "204": { description: Removed }
   /api/v2/workspaces/{ws}/ai/providers/{id}/default:
     put:
@@ -3335,7 +3250,6 @@ paths:
         "401": { $ref: "#/components/responses/Unauthorized" }
         "403": { $ref: "#/components/responses/Forbidden" }
         "404": { $ref: "#/components/responses/NotFound" }
-        "402": { $ref: "#/components/responses/ReadOnly" }
         "204": { description: Done }
   /api/v2/workspaces/{ws}/ai/usage:
     get:
@@ -3495,7 +3409,6 @@ paths:
         "401": { $ref: "#/components/responses/Unauthorized" }
         "403": { $ref: "#/components/responses/Forbidden" }
         "404": { $ref: "#/components/responses/NotFound" }
-        "402": { $ref: "#/components/responses/ReadOnly" }
         "200":
           description: Done
           content: { application/json: { schema: { $ref: "#/components/schemas/AiSettings" } } }
@@ -3536,7 +3449,6 @@ paths:
         "404": { $ref: "#/components/responses/NotFound" }
         "409": { $ref: "#/components/responses/Conflict" }
         "422": { $ref: "#/components/responses/ValidationFailed" }
-        "402": { $ref: "#/components/responses/ReadOnly" }
         "201":
           description: Done
           content: { application/json: { schema: { $ref: "#/components/schemas/AiSkill" } } }
@@ -3552,7 +3464,6 @@ paths:
         "401": { $ref: "#/components/responses/Unauthorized" }
         "403": { $ref: "#/components/responses/Forbidden" }
         "404": { $ref: "#/components/responses/NotFound" }
-        "402": { $ref: "#/components/responses/ReadOnly" }
         "204": { description: Removed }
   /api/v2/workspaces/{ws}/ai/memories:
     get:
@@ -3591,7 +3502,6 @@ paths:
         "401": { $ref: "#/components/responses/Unauthorized" }
         "403": { $ref: "#/components/responses/Forbidden" }
         "404": { $ref: "#/components/responses/NotFound" }
-        "402": { $ref: "#/components/responses/ReadOnly" }
         "201":
           description: Done
           content: { application/json: { schema: { $ref: "#/components/schemas/AiMemory" } } }
@@ -3607,7 +3517,6 @@ paths:
         "401": { $ref: "#/components/responses/Unauthorized" }
         "403": { $ref: "#/components/responses/Forbidden" }
         "404": { $ref: "#/components/responses/NotFound" }
-        "402": { $ref: "#/components/responses/ReadOnly" }
         "204": { description: Forgotten }
   /api/v2/workspaces/{ws}/ai/agents:
     get:
@@ -3646,7 +3555,6 @@ paths:
         "401": { $ref: "#/components/responses/Unauthorized" }
         "403": { $ref: "#/components/responses/Forbidden" }
         "404": { $ref: "#/components/responses/NotFound" }
-        "402": { $ref: "#/components/responses/ReadOnly" }
         "201":
           description: Done
           content: { application/json: { schema: { $ref: "#/components/schemas/AiAgent" } } }
@@ -3671,7 +3579,6 @@ paths:
         "404": { $ref: "#/components/responses/NotFound" }
         "409": { $ref: "#/components/responses/Conflict" }
         "422": { $ref: "#/components/responses/ValidationFailed" }
-        "402": { $ref: "#/components/responses/ReadOnly" }
         "200":
           description: Done
           content: { application/json: { schema: { $ref: "#/components/schemas/AiAgent" } } }
@@ -3685,7 +3592,6 @@ paths:
         "401": { $ref: "#/components/responses/Unauthorized" }
         "403": { $ref: "#/components/responses/Forbidden" }
         "404": { $ref: "#/components/responses/NotFound" }
-        "402": { $ref: "#/components/responses/ReadOnly" }
         "204": { description: Removed }
   /api/v2/workspaces/{ws}/ai/agents/{id}/runs:
     get:
@@ -3720,7 +3626,6 @@ paths:
         "401": { $ref: "#/components/responses/Unauthorized" }
         "403": { $ref: "#/components/responses/Forbidden" }
         "404": { $ref: "#/components/responses/NotFound" }
-        "402": { $ref: "#/components/responses/ReadOnly" }
         "200":
           description: The run
           content: { application/json: { schema: { $ref: "#/components/schemas/AiAgentRun" } } }
@@ -3749,7 +3654,6 @@ paths:
         "401": { $ref: "#/components/responses/Unauthorized" }
         "403": { $ref: "#/components/responses/Forbidden" }
         "404": { $ref: "#/components/responses/NotFound" }
-        "402": { $ref: "#/components/responses/ReadOnly" }
         "201":
           description: The file, waiting for its bytes
           content: { application/json: { schema: { $ref: "#/components/schemas/AiAttachmentGrant" } } }
@@ -3767,7 +3671,6 @@ paths:
         "401": { $ref: "#/components/responses/Unauthorized" }
         "403": { $ref: "#/components/responses/Forbidden" }
         "404": { $ref: "#/components/responses/NotFound" }
-        "402": { $ref: "#/components/responses/ReadOnly" }
         "200":
           description: The file
           content: { application/json: { schema: { $ref: "#/components/schemas/AiAttachment" } } }
@@ -3967,7 +3870,6 @@ paths:
             schema: { $ref: "#/components/schemas/WorkspaceViewInput" }
       responses:
         "429": { $ref: "#/components/responses/TooManyRequests" }
-        "402": { $ref: "#/components/responses/ReadOnly" }
         "201":
           description: Created
           content: { application/json: { schema: { $ref: "#/components/schemas/WorkspaceView" } } }
@@ -3990,7 +3892,6 @@ paths:
             schema: { $ref: "#/components/schemas/WorkspaceViewPatch" }
       responses:
         "429": { $ref: "#/components/responses/TooManyRequests" }
-        "402": { $ref: "#/components/responses/ReadOnly" }
         "200":
           description: The view
           content: { application/json: { schema: { $ref: "#/components/schemas/WorkspaceView" } } }
@@ -4007,7 +3908,6 @@ paths:
       parameters: [{ $ref: "#/components/parameters/Workspace" }, { name: id, in: path, required: true, schema: { type: string, format: uuid } }]
       responses:
         "429": { $ref: "#/components/responses/TooManyRequests" }
-        "402": { $ref: "#/components/responses/ReadOnly" }
         "204": { description: Removed }
         "401": { $ref: "#/components/responses/Unauthorized" }
         "403": { $ref: "#/components/responses/Forbidden" }
@@ -4067,7 +3967,6 @@ paths:
             schema: { $ref: "#/components/schemas/TemplateInput" }
       responses:
         "429": { $ref: "#/components/responses/TooManyRequests" }
-        "402": { $ref: "#/components/responses/ReadOnly" }
         "201":
           description: Created
           content: { application/json: { schema: { $ref: "#/components/schemas/Template" } } }
@@ -4084,7 +3983,6 @@ paths:
       parameters: [{ $ref: "#/components/parameters/Workspace" }, { $ref: "#/components/parameters/ProjectRef" }]
       responses:
         "429": { $ref: "#/components/responses/TooManyRequests" }
-        "402": { $ref: "#/components/responses/ReadOnly" }
         "200":
           description: What was added and what was already there
           content:
@@ -4113,7 +4011,6 @@ paths:
             schema: { $ref: "#/components/schemas/TemplateInput" }
       responses:
         "429": { $ref: "#/components/responses/TooManyRequests" }
-        "402": { $ref: "#/components/responses/ReadOnly" }
         "200":
           description: The template
           content: { application/json: { schema: { $ref: "#/components/schemas/Template" } } }
@@ -4129,7 +4026,6 @@ paths:
       parameters: [{ $ref: "#/components/parameters/Workspace" }, { $ref: "#/components/parameters/ProjectRef" }, { name: id, in: path, required: true, schema: { type: string, format: uuid } }]
       responses:
         "429": { $ref: "#/components/responses/TooManyRequests" }
-        "402": { $ref: "#/components/responses/ReadOnly" }
         "204": { description: Removed }
         "401": { $ref: "#/components/responses/Unauthorized" }
         "403": { $ref: "#/components/responses/Forbidden" }
@@ -4162,7 +4058,6 @@ paths:
             schema: { $ref: "#/components/schemas/EstimateInput" }
       responses:
         "429": { $ref: "#/components/responses/TooManyRequests" }
-        "402": { $ref: "#/components/responses/ReadOnly" }
         "200":
           description: The scale
           content: { application/json: { schema: { $ref: "#/components/schemas/Estimate" } } }
@@ -4204,7 +4099,6 @@ paths:
             schema: { $ref: "#/components/schemas/ItemTypeInput" }
       responses:
         "429": { $ref: "#/components/responses/TooManyRequests" }
-        "402": { $ref: "#/components/responses/ReadOnly" }
         "201":
           description: Created
           content: { application/json: { schema: { $ref: "#/components/schemas/ItemType" } } }
@@ -4226,7 +4120,6 @@ paths:
             schema: { $ref: "#/components/schemas/ItemTypeInput" }
       responses:
         "429": { $ref: "#/components/responses/TooManyRequests" }
-        "402": { $ref: "#/components/responses/ReadOnly" }
         "200":
           description: The type
           content: { application/json: { schema: { $ref: "#/components/schemas/ItemType" } } }
@@ -4242,7 +4135,6 @@ paths:
       parameters: [{ $ref: "#/components/parameters/Workspace" }, { $ref: "#/components/parameters/ProjectRef" }, { name: id, in: path, required: true, schema: { type: string, format: uuid } }]
       responses:
         "429": { $ref: "#/components/responses/TooManyRequests" }
-        "402": { $ref: "#/components/responses/ReadOnly" }
         "204": { description: Removed }
         "401": { $ref: "#/components/responses/Unauthorized" }
         "403": { $ref: "#/components/responses/Forbidden" }
@@ -4275,7 +4167,6 @@ paths:
             schema: { $ref: "#/components/schemas/Workflow" }
       responses:
         "429": { $ref: "#/components/responses/TooManyRequests" }
-        "402": { $ref: "#/components/responses/ReadOnly" }
         "200":
           description: The workflow
           content: { application/json: { schema: { $ref: "#/components/schemas/Workflow" } } }
@@ -4312,7 +4203,6 @@ paths:
             schema: { $ref: "#/components/schemas/WorklogInput" }
       responses:
         "429": { $ref: "#/components/responses/TooManyRequests" }
-        "402": { $ref: "#/components/responses/ReadOnly" }
         "201":
           description: Logged
           content: { application/json: { schema: { $ref: "#/components/schemas/Worklog" } } }
@@ -4329,7 +4219,6 @@ paths:
       parameters: [{ $ref: "#/components/parameters/Workspace" }, { $ref: "#/components/parameters/ProjectRef" }, { $ref: "#/components/parameters/Seq" }, { name: id, in: path, required: true, schema: { type: string, format: uuid } }]
       responses:
         "429": { $ref: "#/components/responses/TooManyRequests" }
-        "402": { $ref: "#/components/responses/ReadOnly" }
         "204": { description: Removed }
         "401": { $ref: "#/components/responses/Unauthorized" }
         "403": { $ref: "#/components/responses/Forbidden" }
@@ -4414,7 +4303,6 @@ paths:
       parameters: [{ $ref: "#/components/parameters/Workspace" }, { $ref: "#/components/parameters/ProjectRef" }, { $ref: "#/components/parameters/Seq" }, { name: emoji, in: path, required: true, schema: { $ref: "#/components/schemas/ReactionName" } }]
       responses:
         "429": { $ref: "#/components/responses/TooManyRequests" }
-        "402": { $ref: "#/components/responses/ReadOnly" }
         "204": { description: Added }
         "401": { $ref: "#/components/responses/Unauthorized" }
         "403": { $ref: "#/components/responses/Forbidden" }
@@ -4427,7 +4315,6 @@ paths:
       parameters: [{ $ref: "#/components/parameters/Workspace" }, { $ref: "#/components/parameters/ProjectRef" }, { $ref: "#/components/parameters/Seq" }, { name: emoji, in: path, required: true, schema: { $ref: "#/components/schemas/ReactionName" } }]
       responses:
         "429": { $ref: "#/components/responses/TooManyRequests" }
-        "402": { $ref: "#/components/responses/ReadOnly" }
         "204": { description: Removed }
         "401": { $ref: "#/components/responses/Unauthorized" }
         "403": { $ref: "#/components/responses/Forbidden" }
@@ -4442,7 +4329,6 @@ paths:
       parameters: [{ $ref: "#/components/parameters/Workspace" }, { $ref: "#/components/parameters/ProjectRef" }, { $ref: "#/components/parameters/Seq" }, { name: id, in: path, required: true, schema: { type: string, format: uuid } }, { name: emoji, in: path, required: true, schema: { $ref: "#/components/schemas/ReactionName" } }]
       responses:
         "429": { $ref: "#/components/responses/TooManyRequests" }
-        "402": { $ref: "#/components/responses/ReadOnly" }
         "204": { description: Added }
         "401": { $ref: "#/components/responses/Unauthorized" }
         "403": { $ref: "#/components/responses/Forbidden" }
@@ -4455,7 +4341,6 @@ paths:
       parameters: [{ $ref: "#/components/parameters/Workspace" }, { $ref: "#/components/parameters/ProjectRef" }, { $ref: "#/components/parameters/Seq" }, { name: id, in: path, required: true, schema: { type: string, format: uuid } }, { name: emoji, in: path, required: true, schema: { $ref: "#/components/schemas/ReactionName" } }]
       responses:
         "429": { $ref: "#/components/responses/TooManyRequests" }
-        "402": { $ref: "#/components/responses/ReadOnly" }
         "204": { description: Removed }
         "401": { $ref: "#/components/responses/Unauthorized" }
         "403": { $ref: "#/components/responses/Forbidden" }
@@ -4483,7 +4368,6 @@ paths:
       parameters: [{ $ref: "#/components/parameters/Workspace" }, { $ref: "#/components/parameters/ProjectRef" }, { $ref: "#/components/parameters/Seq" }]
       responses:
         "429": { $ref: "#/components/responses/TooManyRequests" }
-        "402": { $ref: "#/components/responses/ReadOnly" }
         "200":
           description: Subscription
           content: { application/json: { schema: { $ref: "#/components/schemas/Subscription" } } }
@@ -4497,7 +4381,6 @@ paths:
       parameters: [{ $ref: "#/components/parameters/Workspace" }, { $ref: "#/components/parameters/ProjectRef" }, { $ref: "#/components/parameters/Seq" }]
       responses:
         "429": { $ref: "#/components/responses/TooManyRequests" }
-        "402": { $ref: "#/components/responses/ReadOnly" }
         "200":
           description: Subscription
           content: { application/json: { schema: { $ref: "#/components/schemas/Subscription" } } }
@@ -4537,7 +4420,6 @@ paths:
             schema: { $ref: "#/components/schemas/ItemLinkInput" }
       responses:
         "429": { $ref: "#/components/responses/TooManyRequests" }
-        "402": { $ref: "#/components/responses/ReadOnly" }
         "201":
           description: Created
           content: { application/json: { schema: { $ref: "#/components/schemas/ItemLink" } } }
@@ -4553,7 +4435,6 @@ paths:
       parameters: [{ $ref: "#/components/parameters/Workspace" }, { $ref: "#/components/parameters/ProjectRef" }, { $ref: "#/components/parameters/Seq" }, { name: id, in: path, required: true, schema: { type: string, format: uuid } }]
       responses:
         "429": { $ref: "#/components/responses/TooManyRequests" }
-        "402": { $ref: "#/components/responses/ReadOnly" }
         "204": { description: Removed }
         "401": { $ref: "#/components/responses/Unauthorized" }
         "403": { $ref: "#/components/responses/Forbidden" }
@@ -4596,7 +4477,6 @@ paths:
                 page_id: { type: string, format: uuid }
       responses:
         "429": { $ref: "#/components/responses/TooManyRequests" }
-        "402": { $ref: "#/components/responses/ReadOnly" }
         "200":
           description: The link (new, or the one that already existed)
           content: { application/json: { schema: { $ref: "#/components/schemas/ItemPage" } } }
@@ -4613,7 +4493,6 @@ paths:
       parameters: [{ $ref: "#/components/parameters/Workspace" }, { $ref: "#/components/parameters/ProjectRef" }, { $ref: "#/components/parameters/Seq" }, { name: page_id, in: path, required: true, schema: { type: string, format: uuid } }]
       responses:
         "429": { $ref: "#/components/responses/TooManyRequests" }
-        "402": { $ref: "#/components/responses/ReadOnly" }
         "204": { description: Unlinked }
         "401": { $ref: "#/components/responses/Unauthorized" }
         "403": { $ref: "#/components/responses/Forbidden" }
@@ -4656,7 +4535,6 @@ paths:
                 text: { type: string, minLength: 1, maxLength: 500 }
       responses:
         "429": { $ref: "#/components/responses/TooManyRequests" }
-        "402": { $ref: "#/components/responses/ReadOnly" }
         "201":
           description: Created
           content: { application/json: { schema: { $ref: "#/components/schemas/Criterion" } } }
@@ -4683,7 +4561,6 @@ paths:
                 ids: { type: array, items: { type: string, format: uuid } }
       responses:
         "429": { $ref: "#/components/responses/TooManyRequests" }
-        "402": { $ref: "#/components/responses/ReadOnly" }
         "200":
           description: The criteria in their new order
           content:
@@ -4716,7 +4593,6 @@ paths:
                 done: { type: boolean }
       responses:
         "429": { $ref: "#/components/responses/TooManyRequests" }
-        "402": { $ref: "#/components/responses/ReadOnly" }
         "200":
           description: The criterion
           content: { application/json: { schema: { $ref: "#/components/schemas/Criterion" } } }
@@ -4731,7 +4607,6 @@ paths:
       parameters: [{ $ref: "#/components/parameters/Workspace" }, { $ref: "#/components/parameters/ProjectRef" }, { $ref: "#/components/parameters/Seq" }, { name: id, in: path, required: true, schema: { type: string, format: uuid } }]
       responses:
         "429": { $ref: "#/components/responses/TooManyRequests" }
-        "402": { $ref: "#/components/responses/ReadOnly" }
         "204": { description: Removed }
         "401": { $ref: "#/components/responses/Unauthorized" }
         "403": { $ref: "#/components/responses/Forbidden" }
@@ -4789,7 +4664,6 @@ paths:
             schema: { $ref: "#/components/schemas/CommentInput" }
       responses:
         "429": { $ref: "#/components/responses/TooManyRequests" }
-        "402": { $ref: "#/components/responses/ReadOnly" }
         "201":
           description: Created
           content: { application/json: { schema: { $ref: "#/components/schemas/Comment" } } }
@@ -4810,7 +4684,6 @@ paths:
             schema: { $ref: "#/components/schemas/CommentInput" }
       responses:
         "429": { $ref: "#/components/responses/TooManyRequests" }
-        "402": { $ref: "#/components/responses/ReadOnly" }
         "200":
           description: OK
           content: { application/json: { schema: { $ref: "#/components/schemas/Comment" } } }
@@ -4825,7 +4698,6 @@ paths:
       parameters: [{ $ref: "#/components/parameters/Workspace" }, { $ref: "#/components/parameters/ProjectRef" }, { $ref: "#/components/parameters/Seq" }, { name: id, in: path, required: true, schema: { type: string, format: uuid } }]
       responses:
         "429": { $ref: "#/components/responses/TooManyRequests" }
-        "402": { $ref: "#/components/responses/ReadOnly" }
         "204": { description: Deleted }
         "401": { $ref: "#/components/responses/Unauthorized" }
         "403": { $ref: "#/components/responses/Forbidden" }
@@ -4863,7 +4735,6 @@ paths:
             schema: { $ref: "#/components/schemas/RelationInput" }
       responses:
         "429": { $ref: "#/components/responses/TooManyRequests" }
-        "402": { $ref: "#/components/responses/ReadOnly" }
         "204": { description: Added }
         "401": { $ref: "#/components/responses/Unauthorized" }
         "403": { $ref: "#/components/responses/Forbidden" }
@@ -4881,7 +4752,6 @@ paths:
         - { name: target, in: query, required: true, schema: { type: string, examples: [ALUR-7] }, description: Key of the other work item }
       responses:
         "429": { $ref: "#/components/responses/TooManyRequests" }
-        "402": { $ref: "#/components/responses/ReadOnly" }
         "204": { description: Removed }
         "401": { $ref: "#/components/responses/Unauthorized" }
         "403": { $ref: "#/components/responses/Forbidden" }
@@ -4921,7 +4791,6 @@ paths:
             schema: { $ref: "#/components/schemas/CycleInput" }
       responses:
         "429": { $ref: "#/components/responses/TooManyRequests" }
-        "402": { $ref: "#/components/responses/ReadOnly" }
         "201":
           description: Created
           content: { application/json: { schema: { $ref: "#/components/schemas/Cycle" } } }
@@ -4958,7 +4827,6 @@ paths:
             schema: { $ref: "#/components/schemas/CyclePatch" }
       responses:
         "429": { $ref: "#/components/responses/TooManyRequests" }
-        "402": { $ref: "#/components/responses/ReadOnly" }
         "200":
           description: OK
           content: { application/json: { schema: { $ref: "#/components/schemas/Cycle" } } }
@@ -4975,7 +4843,6 @@ paths:
       parameters: [{ $ref: "#/components/parameters/Workspace" }, { $ref: "#/components/parameters/ProjectRef" }, { $ref: "#/components/parameters/Id" }]
       responses:
         "429": { $ref: "#/components/responses/TooManyRequests" }
-        "402": { $ref: "#/components/responses/ReadOnly" }
         "204": { description: Archived }
         "401": { $ref: "#/components/responses/Unauthorized" }
         "403": { $ref: "#/components/responses/Forbidden" }
@@ -4995,7 +4862,6 @@ paths:
             schema: { $ref: "#/components/schemas/CycleAssignment" }
       responses:
         "429": { $ref: "#/components/responses/TooManyRequests" }
-        "402": { $ref: "#/components/responses/ReadOnly" }
         "204": { description: Set }
         "401": { $ref: "#/components/responses/Unauthorized" }
         "403": { $ref: "#/components/responses/Forbidden" }
@@ -5048,7 +4914,6 @@ paths:
                 body: { type: string, maxLength: 20000 }
       responses:
         "429": { $ref: "#/components/responses/TooManyRequests" }
-        "402": { $ref: "#/components/responses/ReadOnly" }
         "201":
           description: Posted
           content: { application/json: { schema: { $ref: "#/components/schemas/ModuleUpdate" } } }
@@ -5114,7 +4979,6 @@ paths:
             schema: { $ref: "#/components/schemas/MilestoneInput" }
       responses:
         "429": { $ref: "#/components/responses/TooManyRequests" }
-        "402": { $ref: "#/components/responses/ReadOnly" }
         "201":
           description: Created
           content: { application/json: { schema: { $ref: "#/components/schemas/Milestone" } } }
@@ -5156,7 +5020,6 @@ paths:
             schema: { $ref: "#/components/schemas/ModuleInput" }
       responses:
         "429": { $ref: "#/components/responses/TooManyRequests" }
-        "402": { $ref: "#/components/responses/ReadOnly" }
         "201":
           description: Created
           content: { application/json: { schema: { $ref: "#/components/schemas/Module" } } }
@@ -5192,7 +5055,6 @@ paths:
             schema: { $ref: "#/components/schemas/ModulePatch" }
       responses:
         "429": { $ref: "#/components/responses/TooManyRequests" }
-        "402": { $ref: "#/components/responses/ReadOnly" }
         "200":
           description: OK
           content: { application/json: { schema: { $ref: "#/components/schemas/Module" } } }
@@ -5209,7 +5071,6 @@ paths:
       parameters: [{ $ref: "#/components/parameters/Workspace" }, { $ref: "#/components/parameters/ProjectRef" }, { $ref: "#/components/parameters/Id" }]
       responses:
         "429": { $ref: "#/components/responses/TooManyRequests" }
-        "402": { $ref: "#/components/responses/ReadOnly" }
         "204": { description: Deleted }
         "401": { $ref: "#/components/responses/Unauthorized" }
         "403": { $ref: "#/components/responses/Forbidden" }
@@ -5223,7 +5084,6 @@ paths:
       parameters: [{ $ref: "#/components/parameters/Workspace" }, { $ref: "#/components/parameters/ProjectRef" }, { $ref: "#/components/parameters/Id" }, { $ref: "#/components/parameters/Seq" }]
       responses:
         "429": { $ref: "#/components/responses/TooManyRequests" }
-        "402": { $ref: "#/components/responses/ReadOnly" }
         "204": { description: Added }
         "401": { $ref: "#/components/responses/Unauthorized" }
         "403": { $ref: "#/components/responses/Forbidden" }
@@ -5236,7 +5096,6 @@ paths:
       parameters: [{ $ref: "#/components/parameters/Workspace" }, { $ref: "#/components/parameters/ProjectRef" }, { $ref: "#/components/parameters/Id" }, { $ref: "#/components/parameters/Seq" }]
       responses:
         "429": { $ref: "#/components/responses/TooManyRequests" }
-        "402": { $ref: "#/components/responses/ReadOnly" }
         "204": { description: Removed }
         "401": { $ref: "#/components/responses/Unauthorized" }
         "403": { $ref: "#/components/responses/Forbidden" }
@@ -5274,7 +5133,6 @@ paths:
             schema: { $ref: "#/components/schemas/PageInput" }
       responses:
         "429": { $ref: "#/components/responses/TooManyRequests" }
-        "402": { $ref: "#/components/responses/ReadOnly" }
         "201":
           description: Created
           content: { application/json: { schema: { $ref: "#/components/schemas/Page" } } }
@@ -5315,7 +5173,6 @@ paths:
             schema: { $ref: "#/components/schemas/PageInput" }
       responses:
         "429": { $ref: "#/components/responses/TooManyRequests" }
-        "402": { $ref: "#/components/responses/ReadOnly" }
         "201":
           description: Created
           content: { application/json: { schema: { $ref: "#/components/schemas/Page" } } }
@@ -5371,7 +5228,6 @@ paths:
         "401": { $ref: "#/components/responses/Unauthorized" }
         "403": { $ref: "#/components/responses/Forbidden" }
         "404": { $ref: "#/components/responses/NotFound" }
-        "402": { $ref: "#/components/responses/ReadOnly" }
         "201":
           description: The file, waiting for its bytes
           content: { application/json: { schema: { $ref: "#/components/schemas/PageFileGrant" } } }
@@ -5389,7 +5245,6 @@ paths:
         "401": { $ref: "#/components/responses/Unauthorized" }
         "403": { $ref: "#/components/responses/Forbidden" }
         "404": { $ref: "#/components/responses/NotFound" }
-        "402": { $ref: "#/components/responses/ReadOnly" }
         "200":
           description: The file
           content: { application/json: { schema: { $ref: "#/components/schemas/PageFile" } } }
@@ -5407,7 +5262,6 @@ paths:
         "401": { $ref: "#/components/responses/Unauthorized" }
         "403": { $ref: "#/components/responses/Forbidden" }
         "404": { $ref: "#/components/responses/NotFound" }
-        "402": { $ref: "#/components/responses/ReadOnly" }
         "204": { description: Removed }
         "503": { description: The server has no storage, content: { application/json: { schema: { $ref: "#/components/schemas/Error" } } } }
   /api/v2/workspaces/{ws}/pages/{id}/files/{file}/content:
@@ -5492,7 +5346,6 @@ paths:
         "403": { $ref: "#/components/responses/Forbidden" }
         "404": { $ref: "#/components/responses/NotFound" }
         "422": { $ref: "#/components/responses/ValidationFailed" }
-        "402": { $ref: "#/components/responses/ReadOnly" }
         "204": { description: Renamed }
     delete:
       tags: [pages]
@@ -5505,7 +5358,6 @@ paths:
         "401": { $ref: "#/components/responses/Unauthorized" }
         "403": { $ref: "#/components/responses/Forbidden" }
         "404": { $ref: "#/components/responses/NotFound" }
-        "402": { $ref: "#/components/responses/ReadOnly" }
         "204": { description: Removed }
   /api/v2/workspaces/{ws}/pages/{id}/labels:
     put:
@@ -5526,7 +5378,6 @@ paths:
                 labels: { type: array, items: { type: string } }
       responses:
         "429": { $ref: "#/components/responses/TooManyRequests" }
-        "402": { $ref: "#/components/responses/ReadOnly" }
         "200":
           description: The labels, by name
           content:
@@ -5583,7 +5434,6 @@ paths:
                       role: { type: string, enum: [view, edit] }
       responses:
         "429": { $ref: "#/components/responses/TooManyRequests" }
-        "402": { $ref: "#/components/responses/ReadOnly" }
         "200":
           description: The sharing now
           content: { application/json: { schema: { $ref: "#/components/schemas/PageSharing" } } }
@@ -5651,7 +5501,6 @@ paths:
                 idempotency_key: { type: string, maxLength: 100, description: "Kept with the result so a retry can be recognised" }
       responses:
         "429": { $ref: "#/components/responses/TooManyRequests" }
-        "402": { $ref: "#/components/responses/ReadOnly" }
         "200":
           description: Applied (or already applied; the stored result)
           content: { application/json: { schema: { $ref: "#/components/schemas/Proposal" } } }
@@ -5669,7 +5518,6 @@ paths:
       parameters: [{ $ref: "#/components/parameters/Workspace" }, { $ref: "#/components/parameters/Id" }]
       responses:
         "429": { $ref: "#/components/responses/TooManyRequests" }
-        "402": { $ref: "#/components/responses/ReadOnly" }
         "200":
           description: Rejected
           content: { application/json: { schema: { $ref: "#/components/schemas/Proposal" } } }
@@ -5725,7 +5573,6 @@ paths:
             schema: { $ref: "#/components/schemas/PagePatch" }
       responses:
         "429": { $ref: "#/components/responses/TooManyRequests" }
-        "402": { $ref: "#/components/responses/ReadOnly" }
         "200":
           description: OK
           content: { application/json: { schema: { $ref: "#/components/schemas/Page" } } }
@@ -5741,7 +5588,6 @@ paths:
       parameters: [{ $ref: "#/components/parameters/Workspace" }, { $ref: "#/components/parameters/Id" }]
       responses:
         "429": { $ref: "#/components/responses/TooManyRequests" }
-        "402": { $ref: "#/components/responses/ReadOnly" }
         "204": { description: Archived }
         "401": { $ref: "#/components/responses/Unauthorized" }
         "403": { $ref: "#/components/responses/Forbidden" }
@@ -5774,7 +5620,6 @@ paths:
       parameters: [{ $ref: "#/components/parameters/Workspace" }, { $ref: "#/components/parameters/Id" }, { name: n, in: path, required: true, schema: { type: integer, minimum: 1 } }]
       responses:
         "429": { $ref: "#/components/responses/TooManyRequests" }
-        "402": { $ref: "#/components/responses/ReadOnly" }
         "200":
           description: OK
           content: { application/json: { schema: { $ref: "#/components/schemas/Page" } } }
@@ -5816,7 +5661,6 @@ paths:
             schema: { $ref: "#/components/schemas/RoleInput" }
       responses:
         "429": { $ref: "#/components/responses/TooManyRequests" }
-        "402": { $ref: "#/components/responses/ReadOnly" }
         "204": { description: Changed }
         "401": { $ref: "#/components/responses/Unauthorized" }
         "403": { $ref: "#/components/responses/Forbidden" }
@@ -5831,7 +5675,6 @@ paths:
       parameters: [{ $ref: "#/components/parameters/Workspace" }, { name: user, in: path, required: true, schema: { type: string, format: uuid } }]
       responses:
         "429": { $ref: "#/components/responses/TooManyRequests" }
-        "402": { $ref: "#/components/responses/ReadOnly" }
         "204": { description: Removed }
         "401": { $ref: "#/components/responses/Unauthorized" }
         "403": { $ref: "#/components/responses/Forbidden" }
@@ -5870,7 +5713,6 @@ paths:
             schema: { $ref: "#/components/schemas/InvitationInput" }
       responses:
         "429": { $ref: "#/components/responses/TooManyRequests" }
-        "402": { $ref: "#/components/responses/ReadOnly" }
         "201":
           description: Created
           content: { application/json: { schema: { $ref: "#/components/schemas/Invitation" } } }
@@ -5887,7 +5729,6 @@ paths:
       parameters: [{ $ref: "#/components/parameters/Workspace" }, { $ref: "#/components/parameters/Id" }]
       responses:
         "429": { $ref: "#/components/responses/TooManyRequests" }
-        "402": { $ref: "#/components/responses/ReadOnly" }
         "204": { description: Revoked }
         "401": { $ref: "#/components/responses/Unauthorized" }
         "403": { $ref: "#/components/responses/Forbidden" }
@@ -5944,7 +5785,6 @@ paths:
       parameters: [{ $ref: "#/components/parameters/Workspace" }]
       responses:
         "429": { $ref: "#/components/responses/TooManyRequests" }
-        "402": { $ref: "#/components/responses/ReadOnly" }
         "204": { description: Marked }
         "401": { $ref: "#/components/responses/Unauthorized" }
         "403": { $ref: "#/components/responses/Forbidden" }
@@ -5957,7 +5797,6 @@ paths:
       parameters: [{ $ref: "#/components/parameters/Workspace" }, { $ref: "#/components/parameters/Id" }]
       responses:
         "429": { $ref: "#/components/responses/TooManyRequests" }
-        "402": { $ref: "#/components/responses/ReadOnly" }
         "204": { description: Marked }
         "401": { $ref: "#/components/responses/Unauthorized" }
         "403": { $ref: "#/components/responses/Forbidden" }
@@ -5996,7 +5835,6 @@ paths:
             schema: { $ref: "#/components/schemas/CustomerInput" }
       responses:
         "429": { $ref: "#/components/responses/TooManyRequests" }
-        "402": { $ref: "#/components/responses/ReadOnly" }
         "201":
           description: Created
           content: { application/json: { schema: { $ref: "#/components/schemas/Customer" } } }
@@ -6045,7 +5883,6 @@ paths:
             schema: { $ref: "#/components/schemas/CustomerRequestInput" }
       responses:
         "429": { $ref: "#/components/responses/TooManyRequests" }
-        "402": { $ref: "#/components/responses/ReadOnly" }
         "201":
           description: Created
           content: { application/json: { schema: { $ref: "#/components/schemas/CustomerRequest" } } }
@@ -6237,7 +6074,6 @@ paths:
       parameters: [{ $ref: "#/components/parameters/Workspace" }]
       responses:
         "429": { $ref: "#/components/responses/TooManyRequests" }
-        "402": { $ref: "#/components/responses/ReadOnly" }
         "204": { description: Dismissed }
         "401": { $ref: "#/components/responses/Unauthorized" }
         "403": { $ref: "#/components/responses/Forbidden" }
@@ -6256,75 +6092,11 @@ paths:
         - { name: id, in: path, required: true, schema: { type: string, format: uuid } }
       responses:
         "429": { $ref: "#/components/responses/TooManyRequests" }
-        "402": { $ref: "#/components/responses/ReadOnly" }
         "200":
           description: OK
           content: { application/json: { schema: { $ref: "#/components/schemas/CollabToken" } } }
         "401": { $ref: "#/components/responses/Unauthorized" }
         "403": { $ref: "#/components/responses/Forbidden" }
-        "404": { $ref: "#/components/responses/NotFound" }
-  /api/v2/workspaces/{ws}/billing:
-    get:
-      tags: [billing]
-      operationId: getBilling
-      summary: Where the workspace stands on its contribution
-      description: The state (trial, active, grace or read_only), the dates that follow from it, and a suggested monthly amount. Owners and admins also see the history of contributions.
-      parameters: [{ $ref: "#/components/parameters/Workspace" }]
-      responses:
-        "429": { $ref: "#/components/responses/TooManyRequests" }
-        "200":
-          description: OK
-          content: { application/json: { schema: { $ref: "#/components/schemas/Billing" } } }
-        "401": { $ref: "#/components/responses/Unauthorized" }
-        "403": { $ref: "#/components/responses/Forbidden" }
-        "404": { $ref: "#/components/responses/NotFound" }
-  /api/v2/workspaces/{ws}/billing/contributions:
-    post:
-      tags: [billing]
-      operationId: createContribution
-      summary: Start a contribution
-      description: Owners and admins only. Every amount is a whole number of US cents. With a payment provider connected the answer carries the page to pay on; without one, an operator settles the contribution by hand.
-      parameters: [{ $ref: "#/components/parameters/Workspace" }]
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema: { $ref: "#/components/schemas/ContributionInput" }
-      responses:
-        "429": { $ref: "#/components/responses/TooManyRequests" }
-        "201":
-          description: Created
-          content: { application/json: { schema: { $ref: "#/components/schemas/Checkout" } } }
-        "401": { $ref: "#/components/responses/Unauthorized" }
-        "403": { $ref: "#/components/responses/Forbidden" }
-        "404": { $ref: "#/components/responses/NotFound" }
-        "422": { $ref: "#/components/responses/ValidationFailed" }
-        "502": { description: The payment provider could not start the payment, content: { application/json: { schema: { $ref: "#/components/schemas/Error" } } } }
-  /api/v2/public/funding:
-    get:
-      tags: [billing]
-      operationId: getPublicFunding
-      summary: Totals of the running month, for the public site
-      description: No sign-in. It names no workspace and leaves out the cost breakdown. Cached for a minute. Browsers on the configured site origins may read it without credentials.
-      security: []
-      responses:
-        "429": { $ref: "#/components/responses/TooManyRequests" }
-        "200":
-          description: OK
-          content: { application/json: { schema: { $ref: "#/components/schemas/PublicFunding" } } }
-  /api/v2/operator/funding:
-    get:
-      tags: [operator]
-      operationId: getOperatorFunding
-      summary: The running month of the funding ledger, with its costs and carry
-      description: Operators only, with a cookie session only. To everyone else the route does not exist.
-      responses:
-        "429": { $ref: "#/components/responses/TooManyRequests" }
-        "200":
-          description: OK
-          content: { application/json: { schema: { $ref: "#/components/schemas/FundingPeriod" } } }
-        "401": { $ref: "#/components/responses/Unauthorized" }
-        "403": { description: "The operator signed in without a second factor (code mfa_required). Sign in again through the identity provider with multi-factor authentication", content: { application/json: { schema: { $ref: "#/components/schemas/Error" } } } }
         "404": { $ref: "#/components/responses/NotFound" }
   /api/v2/operator/adoption:
     get:
@@ -6340,68 +6112,6 @@ paths:
         "401": { $ref: "#/components/responses/Unauthorized" }
         "403": { description: "The operator signed in without a second factor (code mfa_required). Sign in again through the identity provider with multi-factor authentication", content: { application/json: { schema: { $ref: "#/components/schemas/Error" } } } }
         "404": { $ref: "#/components/responses/NotFound" }
-  /api/v2/operator/funding/costs:
-    put:
-      tags: [operator]
-      operationId: setFundingCosts
-      summary: Set the operating costs of the running month
-      description: Operators only, with a cookie session only. In whole US cents.
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema: { $ref: "#/components/schemas/FundingCostsInput" }
-      responses:
-        "429": { $ref: "#/components/responses/TooManyRequests" }
-        "200":
-          description: OK
-          content: { application/json: { schema: { $ref: "#/components/schemas/FundingPeriod" } } }
-        "401": { $ref: "#/components/responses/Unauthorized" }
-        "403": { description: "The operator signed in without a second factor (code mfa_required). Sign in again through the identity provider with multi-factor authentication", content: { application/json: { schema: { $ref: "#/components/schemas/Error" } } } }
-        "404": { $ref: "#/components/responses/NotFound" }
-        "422": { $ref: "#/components/responses/ValidationFailed" }
-  /api/v2/operator/contributions/pending:
-    get:
-      tags: [operator]
-      operationId: listPendingContributions
-      summary: Contributions that wait for payment
-      description: Operators only, with a cookie session only.
-      responses:
-        "429": { $ref: "#/components/responses/TooManyRequests" }
-        "200":
-          description: Items
-          content:
-            application/json:
-              schema:
-                type: object
-                required: [items]
-                properties:
-                  items: { type: array, items: { $ref: "#/components/schemas/PendingContribution" } }
-        "401": { $ref: "#/components/responses/Unauthorized" }
-        "403": { description: "The operator signed in without a second factor (code mfa_required). Sign in again through the identity provider with multi-factor authentication", content: { application/json: { schema: { $ref: "#/components/schemas/Error" } } } }
-        "404": { $ref: "#/components/responses/NotFound" }
-  /api/v2/operator/contributions/{id}/settle:
-    post:
-      tags: [operator]
-      operationId: settleContribution
-      summary: Confirm or fail a contribution by hand
-      description: Operators only, with a cookie session only. For a payment confirmed outside a provider, such as a bank transfer. Settling twice changes nothing.
-      parameters:
-        - { name: id, in: path, required: true, schema: { type: string, format: uuid } }
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema: { $ref: "#/components/schemas/SettleInput" }
-      responses:
-        "429": { $ref: "#/components/responses/TooManyRequests" }
-        "200":
-          description: OK
-          content: { application/json: { schema: { $ref: "#/components/schemas/SettleResult" } } }
-        "401": { $ref: "#/components/responses/Unauthorized" }
-        "403": { description: "The operator signed in without a second factor (code mfa_required). Sign in again through the identity provider with multi-factor authentication", content: { application/json: { schema: { $ref: "#/components/schemas/Error" } } } }
-        "404": { $ref: "#/components/responses/NotFound" }
-        "422": { $ref: "#/components/responses/ValidationFailed" }
 components:
   securitySchemes:
     session: { type: apiKey, in: cookie, name: alur_session, description: Session cookie set at sign-in }
@@ -6713,97 +6423,6 @@ components:
         layout: { type: string, enum: [list, board, table, calendar, timeline] }
         filters: { $ref: "#/components/schemas/ViewFilters" }
         visibility: { type: string, enum: [shared, private] }
-    Contribution:
-      type: object
-      required: [id, amount_cents, months, status, provider, created_at, paid_at]
-      properties:
-        id: { type: string, format: uuid }
-        amount_cents: { type: integer, format: int64, minimum: 1 }
-        months: { type: integer, minimum: 1, maximum: 24 }
-        status: { type: string, enum: [pending, paid, failed, refunded] }
-        provider: { type: string, enum: [payssion, manual] }
-        created_at: { type: string, format: date-time }
-        paid_at: { type: [string, "null"], format: date-time }
-    Billing:
-      type: object
-      required: [status, trial_ends_at, paid_until, read_only_from, suggested_cents, minimum_cents, paid_this_month, enforced, history]
-      properties:
-        status: { type: string, enum: [trial, active, grace, read_only] }
-        trial_ends_at: { type: string, format: date }
-        paid_until: { type: [string, "null"], format: date }
-        read_only_from: { type: string, format: date }
-        suggested_cents: { type: integer, format: int64 }
-        minimum_cents: { type: integer, format: int64 }
-        paid_this_month: { type: boolean }
-        enforced: { type: boolean }
-        history: { type: array, items: { $ref: "#/components/schemas/Contribution" } }
-    ContributionInput:
-      type: object
-      required: [amount_cents, months]
-      additionalProperties: false
-      properties:
-        amount_cents: { type: integer, format: int64, minimum: 100, maximum: 10000000, examples: [500] }
-        months: { type: integer, minimum: 1, maximum: 24, examples: [1] }
-    Checkout:
-      type: object
-      required: [contribution, url]
-      properties:
-        contribution: { $ref: "#/components/schemas/Contribution" }
-        url: { type: string, description: The page to pay on; empty when an operator settles by hand. }
-    PublicFunding:
-      type: object
-      required: [month, currency, target_cents, raised_cents, days_left, contributors]
-      properties:
-        month: { type: string, examples: ["2026-11"] }
-        currency: { type: string, enum: [USD] }
-        target_cents: { type: integer, format: int64 }
-        raised_cents: { type: integer, format: int64 }
-        days_left: { type: integer }
-        contributors: { type: integer }
-    FundingPeriod:
-      type: object
-      required: [month, cost_infra_cents, cost_people_cents, cost_support_cents, carry_in_cents, missed_streak, target_cents, collected_cents, cost_share_cents, company_share_cents, days_left, contributors]
-      properties:
-        month: { type: string }
-        cost_infra_cents: { type: integer, format: int64 }
-        cost_people_cents: { type: integer, format: int64 }
-        cost_support_cents: { type: integer, format: int64 }
-        carry_in_cents: { type: integer, format: int64 }
-        missed_streak: { type: integer }
-        target_cents: { type: integer, format: int64 }
-        collected_cents: { type: integer, format: int64 }
-        cost_share_cents: { type: integer, format: int64 }
-        company_share_cents: { type: integer, format: int64 }
-        days_left: { type: integer }
-        contributors: { type: integer }
-    FundingCostsInput:
-      type: object
-      required: [infra_cents, people_cents, support_cents]
-      additionalProperties: false
-      properties:
-        infra_cents: { type: integer, format: int64, minimum: 0 }
-        people_cents: { type: integer, format: int64, minimum: 0 }
-        support_cents: { type: integer, format: int64, minimum: 0 }
-    PendingContribution:
-      allOf:
-        - { $ref: "#/components/schemas/Contribution" }
-        - type: object
-          required: [workspace_id, workspace_name, workspace_slug]
-          properties:
-            workspace_id: { type: string, format: uuid }
-            workspace_name: { type: string }
-            workspace_slug: { type: string }
-    SettleInput:
-      type: object
-      required: [paid]
-      additionalProperties: false
-      properties:
-        paid: { type: boolean }
-    SettleResult:
-      type: object
-      required: [result]
-      properties:
-        result: { type: string, enum: [applied, duplicate, ignored, rejected] }
     Onboarding:
       type: object
       required: [visible, steps, activated, activated_at, dismissed]
@@ -8493,7 +8112,6 @@ components:
     Unauthorized: { description: Not signed in, content: { application/json: { schema: { $ref: "#/components/schemas/Error" } } } }
     Forbidden: { description: "Not allowed. A request that changes data with a cookie session must send the session's token in X-CSRF-Token, or it is refused with code csrf_token_invalid", content: { application/json: { schema: { $ref: "#/components/schemas/Error" } } } }
     NotFound: { description: "Not found, or not visible to the caller", content: { application/json: { schema: { $ref: "#/components/schemas/Error" } } } }
-    ReadOnly: { description: "The workspace is read-only until it contributes (code workspace_read_only). Reading, and the billing routes, still work.", content: { application/json: { schema: { $ref: "#/components/schemas/Error" } } } }
     StorageUnavailable: { description: "The server has no storage for attachments (code storage_unavailable)", content: { application/json: { schema: { $ref: "#/components/schemas/Error" } } } }
     Conflict: { description: Conflicts with existing data, content: { application/json: { schema: { $ref: "#/components/schemas/Error" } } } }
     ValidationFailed: { description: Invalid input; see fields, content: { application/json: { schema: { $ref: "#/components/schemas/Error" } } } }

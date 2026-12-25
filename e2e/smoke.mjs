@@ -1007,45 +1007,19 @@ await page.getByRole('group', { name: 'Layout' }).getByRole('button', { name: 'L
   check(true, 'views: a view can be deleted');
 }
 
-// Funding: a workspace on trial contributes (no payment provider is connected, so an operator confirms it by
-// hand), sees it waiting, and is active once the operator confirms.
+// The operators' page: how far workspaces get.
 {
-  await page.goto(base + '/app/acme-inc/settings/billing');
-  await page.getByTestId('billing-state').filter({ hasText: 'Trial' }).waitFor();
-  await page.getByLabel('Amount in US dollars').fill('5.005');
-  await page.getByRole('button', { name: 'Contribute' }).click();
-  await page.getByTestId('amount-error').filter({ hasText: 'dollars and cents' }).waitFor();
-  check((await focused()) === 'amount', 'forms: the amount field takes focus when it is wrong');
-  check(true, 'funding: an amount that is not exact dollars and cents is refused before it is sent');
-  await page.getByLabel('Amount in US dollars').fill('5.50');
-  await page.getByRole('button', { name: 'Contribute' }).click();
-  await page.getByTestId('billing-waiting').waitFor();
-  await page.getByTestId('billing-history').getByText('$5.50 for 1 month').waitFor();
-  check(true, 'funding: a contribution without a payment page is recorded and waits for an operator');
   await page.goto(base + '/operator');
-  await page.getByTestId('operator-pending').getByText('$5.50 for 1 month').waitFor();
-  await page.getByLabel('Infrastructure').fill('1.234'); // costs are whole cents: a third decimal is refused, not rounded
-  await page.getByRole('button', { name: 'Save costs' }).click();
-  await page.getByTestId('infra-error').filter({ hasText: 'dollars and cents' }).waitFor();
-  check((await focused()) === 'infra', 'forms: a cost with a third decimal is refused and focused');
-  await page.getByLabel('Infrastructure').fill('10.00');
   const adoption = await page.getByTestId('operator-adoption').innerText();
   check(/Workspaces\s+\d+/.test(adoption) && /Activated\s+\d+/.test(adoption), 'operator: the page shows how far workspaces get, as numbers');
   await shot('3c3-operator');
-  await page.getByRole('button', { name: 'Confirm payment' }).click();
-  await confirmOk(); // the app's own confirmation dialog, not the browser's
-  await page.getByTestId('operator-pending').getByText('Nothing is waiting.').waitFor();
-  await page.goto(base + '/app/acme-inc/settings/billing');
-  await page.getByTestId('billing-state').filter({ hasText: 'Active' }).waitFor();
-  await page.getByTestId('billing-history').getByText('paid', { exact: true }).waitFor();
-  check(true, 'funding: after the operator confirms, the workspace is active and the history says paid');
   // a person who is not an operator finds no such page
   const bobCtx2 = await browser.newContext({ viewport: { width: 1440, height: 900 } });
   const nobody = await bobCtx2.newPage();
   await nobody.goto(base + '/operator');
   await nobody.waitForURL('**/auth');
   await bobCtx2.close();
-  check(true, 'funding: the operator page sends someone who is not signed in to sign in');
+  check(true, 'operator: the page sends someone who is not signed in to sign in');
   await page.goto(base + '/app/acme-inc/projects/ALUR/work-items');
   await page.getByRole('region', { name: 'Backlog' }).waitFor();
 }
@@ -1063,7 +1037,7 @@ await page.getByRole('group', { name: 'Layout' }).getByRole('button', { name: 'L
 }
 
 // Language: switch to Indonesian from the account menu. The page follows (and says so in its lang attribute), the
-// money is written the Indonesian way, the accessibility audit passes in that language too, and English comes back.
+// accessibility audit passes in that language too, and English comes back.
 {
   await page.goto(base + '/app/acme-inc/projects/ALUR/work-items');
   await page.getByRole('region', { name: 'Backlog' }).waitFor();
@@ -1075,11 +1049,6 @@ await page.getByRole('group', { name: 'Layout' }).getByRole('button', { name: 'L
   await page.getByText('Item kerja', { exact: true }).first().waitFor();
   check((await page.title()) === 'Item kerja · Alur', 'language: the page and its title are in Indonesian');
   await audit('id-work-items');
-  await page.goto(base + '/app/acme-inc/settings/billing');
-  await page.getByTestId('billing-state').filter({ hasText: 'Aktif' }).waitFor();
-  await page.getByText(/US\$5,50 untuk 1 bulan/).waitFor();
-  check(true, 'language: money is written the Indonesian way (US$5,50) and the history is translated');
-  await audit('id-billing');
   await page.goto(base + '/app/acme-inc/settings/members');
   await page.getByText('Undang seseorang').waitFor();
   await page.getByLabel('Email yang diundang').fill('bukan-email');
@@ -2619,7 +2588,7 @@ const looks = [
   ['dark', async () => { await page.evaluate(() => { localStorage.setItem('theme', 'dark'); window.themeUtils.applyTheme(); }); }],
   ['narrow', async () => { await page.evaluate(() => { localStorage.setItem('theme', 'light'); window.themeUtils.applyTheme(); }); await page.setViewportSize({ width: 390, height: 800 }); }]
 ];
-const places = [['home', '/app/acme-inc'], ['work-items', '/app/acme-inc/projects/ALUR/work-items'], ['board', '/app/acme-inc/projects/ALUR/work-items?layout=board'], ['calendar', '/app/acme-inc/projects/ALUR/work-items?layout=calendar'], ['timeline', '/app/acme-inc/projects/ALUR/work-items?layout=timeline'], ['project-settings', '/app/acme-inc/projects/ALUR/settings'], ['wiki', '/app/acme-inc/wiki'], ['members', '/app/acme-inc/settings/members'], ['billing', '/app/acme-inc/settings/billing'], ['projects', '/app/acme-inc/projects'], ['ask', '/app/acme-inc/ask'], ['ask-usage', '/app/acme-inc/ask/usage'], ['ask-agent-form', '/app/acme-inc/ask/agents/new'], ['settings-general', '/app/acme-inc/settings/general'], ['settings-rules', '/app/acme-inc/settings/rules'], ['settings-assistant', '/app/acme-inc/settings/assistant'], ['stickies', '/app/acme-inc/stickies']];
+const places = [['home', '/app/acme-inc'], ['work-items', '/app/acme-inc/projects/ALUR/work-items'], ['board', '/app/acme-inc/projects/ALUR/work-items?layout=board'], ['calendar', '/app/acme-inc/projects/ALUR/work-items?layout=calendar'], ['timeline', '/app/acme-inc/projects/ALUR/work-items?layout=timeline'], ['project-settings', '/app/acme-inc/projects/ALUR/settings'], ['wiki', '/app/acme-inc/wiki'], ['members', '/app/acme-inc/settings/members'], ['projects', '/app/acme-inc/projects'], ['ask', '/app/acme-inc/ask'], ['ask-usage', '/app/acme-inc/ask/usage'], ['ask-agent-form', '/app/acme-inc/ask/agents/new'], ['settings-general', '/app/acme-inc/settings/general'], ['settings-rules', '/app/acme-inc/settings/rules'], ['settings-assistant', '/app/acme-inc/settings/assistant'], ['stickies', '/app/acme-inc/stickies']];
 for (const [look, apply] of looks) {
   await apply();
   for (const [name, path] of places) {

@@ -30,7 +30,7 @@ func TestAnOperatorWithoutASecondFactorIsAskedForOne(t *testing.T) {
 	operatorsNeedMFA(t, time.Time{})
 	e, login, _ := setup(t)
 	ops, ada := login("ops@example.com"), login("ada@example.com") // both by magic link: one factor
-	code, body := ops.do("GET", "/api/v2/operator/funding", nil, nil)
+	code, body := ops.do("GET", "/api/v2/operator/adoption", nil, nil)
 	if code != 403 || errCode(body) != "mfa_required" {
 		t.Fatalf("an operator with one factor: %d %v", code, body)
 	}
@@ -38,7 +38,7 @@ func TestAnOperatorWithoutASecondFactorIsAskedForOne(t *testing.T) {
 		t.Fatalf("the refusal is recorded: %d", n)
 	}
 	// someone who is not an operator still finds no such page: not even the second factor is asked for
-	if code, _ := ada.do("GET", "/api/v2/operator/funding", nil, nil); code != 404 {
+	if code, _ := ada.do("GET", "/api/v2/operator/adoption", nil, nil); code != 404 {
 		t.Fatalf("a person who is not an operator: %d", code)
 	}
 }
@@ -64,7 +64,7 @@ func TestAnOperatorWhoSignedInThroughTheProviderWithTwoFactorsIsLetIn(t *testing
 				t.Fatalf("sign-in: %d %s", res.StatusCode, res.Header.Get("Location"))
 			}
 			p := &person{e: e, client: cl, email: "ops@example.com"}
-			if code, _ := p.do("GET", "/api/v2/operator/funding", nil, nil); code != c.code {
+			if code, _ := p.do("GET", "/api/v2/operator/adoption", nil, nil); code != c.code {
 				t.Fatalf("%s: %d, want %d", name, code, c.code)
 			}
 		})
@@ -83,7 +83,7 @@ func TestBreakGlassSetsTheSecondFactorAsideForAWhileAndSaysSoEachTime(t *testing
 	e, login, _ := setup(t)
 	ops := login("ops@example.com")
 	for i := 0; i < 2; i++ {
-		if code, _ := ops.do("GET", "/api/v2/operator/funding", nil, nil); code != 200 {
+		if code, _ := ops.do("GET", "/api/v2/operator/adoption", nil, nil); code != 200 {
 			t.Fatalf("during the emergency: %d", code)
 		}
 	}
@@ -92,7 +92,7 @@ func TestBreakGlassSetsTheSecondFactorAsideForAWhileAndSaysSoEachTime(t *testing
 	}
 	var path string
 	_ = e.pool.QueryRow(context.Background(), `SELECT detail->>'path' FROM operator_audit WHERE action = 'operator.mfa_set_aside' LIMIT 1`).Scan(&path)
-	if path != "/api/v2/operator/funding" {
+	if path != "/api/v2/operator/adoption" {
 		t.Fatalf("what was done is recorded: %q", path)
 	}
 }
@@ -101,7 +101,7 @@ func TestBreakGlassEndsWhenItsTimeIsUp(t *testing.T) {
 	operatorsNeedMFA(t, time.Now().Add(-time.Minute))
 	e, login, _ := setup(t)
 	ops := login("ops@example.com")
-	if code, body := ops.do("GET", "/api/v2/operator/funding", nil, nil); code != 403 || errCode(body) != "mfa_required" {
+	if code, body := ops.do("GET", "/api/v2/operator/adoption", nil, nil); code != 403 || errCode(body) != "mfa_required" {
 		t.Fatalf("after the emergency: %d %v", code, body)
 	}
 	if operatorAudit(t, e, "operator.mfa_set_aside") != 0 {
@@ -133,7 +133,7 @@ func TestAProviderWithItsOwnMFAClaimIsReadByThatName(t *testing.T) {
 				t.Fatalf("sign-in: %d %s", res.StatusCode, res.Header.Get("Location"))
 			}
 			op := &person{e: e, client: cl, email: "ops@example.com"}
-			if code, _ := op.do("GET", "/api/v2/operator/funding", nil, nil); code != c.code {
+			if code, _ := op.do("GET", "/api/v2/operator/adoption", nil, nil); code != c.code {
 				t.Fatalf("%s: %d, want %d", name, code, c.code)
 			}
 		})

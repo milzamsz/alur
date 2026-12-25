@@ -1,5 +1,12 @@
 # MCP compatibility and migration notes
 
+## Catalog 1.15.0 to 1.16.0 (billing removed)
+
+**One tool is gone: `get_billing`.** Alur no longer asks for contributions, so there is nothing to report. A client that
+calls it gets the protocol's "unknown tool" error; remove the call. No other tool changed.
+
+* A write tool is no longer refused with `workspace_read_only`: a workspace no longer becomes read-only.
+
 ## Catalog 1.13.0 to 1.14.0 (attention queue)
 
 Additive. Nothing was removed and no call that worked before fails now.

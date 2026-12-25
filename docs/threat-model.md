@@ -30,7 +30,6 @@ database, its environment, the header named in `CLIENT_IP_HEADER`, and the holde
 | An AI agent misled by the text it reads | an agent has only its token's rights; archiving a project, changing who can see it, inviting people, and deleting labels, modules or states wait until a person approves that exact action in the app |
 | Injection | bound SQL parameters, unknown JSON fields refused, request size limits, strict content security policy |
 | Using webhooks or model addresses to reach the private network | private addresses are refused in production |
-| Forged payment notifications | the signature is checked first, amounts must match exactly, and each notification is applied once |
 | Overload | rate limits, page limits, and a cap on live connections |
 | A tampered dependency | pinned versions and lock files, govulncheck, and CI actions pinned by commit |
 

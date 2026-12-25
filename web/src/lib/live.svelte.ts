@@ -17,7 +17,7 @@ const types = [
 	'work_item.created', 'work_item.updated', 'comment.created', 'comment.updated', 'comment.deleted',
 	'cycle.created', 'cycle.updated', 'module.created',
 	'page.created', 'page.updated', 'page.deleted',
-	'notification.created', 'contribution.paid', 'contribution.failed', 'contribution.refunded'
+	'notification.created'
 ];
 
 export function onLive(listener: Listener): () => void {

@@ -947,23 +947,6 @@
       "assistant": true
     },
     {
-      "name": "get_billing",
-      "title": "Get billing",
-      "description": "Returns the subscription of a workspace: the plan, the subscription status, the resolved access state (free, trial, paid, grace or blocked) with trial and access end dates, and the plans that can be bought. It never starts a checkout or returns payment links. Only workspace owners may view billing. Needs the read scope.",
-      "input_schema": {
-        "additionalProperties": false,
-        "properties": {
-          "workspace": {
-            "description": "slug of the workspace; leave empty for the workspace this token is bound to",
-            "type": "string"
-          }
-        },
-        "type": "object"
-      },
-      "access": "read",
-      "assistant": false
-    },
-    {
       "name": "get_cycle_report",
       "title": "Get cycle report",
       "description": "Reports on one cycle of a project: per day the scope, the started and the completed work (estimate points, or work item counts when the project does not estimate) and the target line; the success in percent (completed plus a quarter of the started work, over the scope); and the capacity: the average completed scope of the last three finished cycles next to the scope planned for this one. Leave cycle empty for the current cycle. Needs the read scope.",
@@ -2697,5 +2680,5 @@
       "assistant": false
     }
   ],
-  "version": "1.15.0"
+  "version": "1.16.0"
 }

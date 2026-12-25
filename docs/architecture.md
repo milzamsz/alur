@@ -9,7 +9,7 @@ optional Node process for live editing.
 | `db/migrations` | the schema, as goose migrations |
 | `internal/platform` | configuration, HTTP helpers, database, mail, storage, metrics, the outbox |
 | `internal/tenant` | who may do what: the only place that compares roles |
-| `internal/<module>` | one folder per part of the product, such as `workitems`, `planning`, `knowledge`, `billing` |
+| `internal/<module>` | one folder per part of the product, such as `workitems`, `planning`, `knowledge` |
 | `internal/server` | joins the modules into one router, and holds the API tests |
 | `internal/mcp`, `internal/oauthmcp` | the MCP server and its OAuth 2.1 sign-in |
 | `api/openapi.yaml` | the API contract |
