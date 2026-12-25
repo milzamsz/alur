@@ -22,6 +22,7 @@ database, its environment, the header named in `CLIENT_IP_HEADER`, and the holde
 | Threat | Controls |
 |---|---|
 | Guessing or reusing a sign-in link, or finding out who has an account | links are hashed, short-lived and work once; limits per address and per caller; the answer is the same for every address |
+| Strangers making accounts on a private server | `SIGNUP=invite`: only invited addresses and operators get an account, checked where the account is made. **Off by default** |
 | Taking over an account through a sign-in provider | PKCE, a `state` tied to the browser, a nonce for OpenID Connect, and only verified addresses |
 | Session theft and CSRF | `HttpOnly`, `SameSite=Lax` and `Secure` cookies; a CSRF token and an `Origin` check on every change |
 | Reaching another workspace or a private project | every query carries the workspace; one policy in `internal/tenant`; tests from another workspace |

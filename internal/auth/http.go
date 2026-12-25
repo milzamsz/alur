@@ -2,6 +2,7 @@ package auth
 
 import (
 	"context"
+	"errors"
 	"net/http"
 	"sort"
 	"strings"
@@ -138,7 +139,7 @@ func (s *Service) Routes(secureCookie bool) http.Handler {
 		}
 		sort.Strings(others)
 		names = append(names, others...)
-		httpx.WriteJSON(w, http.StatusOK, map[string]any{"items": names})
+		httpx.WriteJSON(w, http.StatusOK, map[string]any{"items": names, "invite_only": s.InviteOnly})
 		return nil
 	}))
 	r.Get("/{provider}/start", httpx.Wrap(func(w http.ResponseWriter, r *http.Request) error {
@@ -161,6 +162,10 @@ func (s *Service) Routes(secureCookie bool) http.Handler {
 			return
 		}
 		session, linkSent, err := s.FinishOAuth(r.Context(), chi.URLParam(r, "provider"), q.Get("code"), q.Get("state"), cookie, r.UserAgent())
+		if errors.Is(err, errNotInvited) {
+			http.Redirect(w, r, "/auth?error=not_invited", http.StatusFound)
+			return
+		}
 		if err != nil {
 			fail()
 			return

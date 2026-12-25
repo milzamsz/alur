@@ -91,15 +91,16 @@ paths:
             application/json:
               schema:
                 type: object
-                required: [items]
+                required: [items, invite_only]
                 properties:
                   items: { type: array, items: { type: string, enum: [google, github] } }
+                  invite_only: { type: boolean, description: "True when only invited people can make an account." }
   /api/v2/auth/magic-link:
     post:
       tags: [auth]
       operationId: requestMagicLink
       summary: E-mail a one-time sign-in link
-      description: Always answers 202, whether or not the address has an account, so it cannot be used to find accounts.
+      description: Always answers 202, whether or not the address has an account or may make one, so it cannot be used to find accounts.
       security: []
       requestBody:
         required: true

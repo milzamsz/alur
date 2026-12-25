@@ -14,6 +14,7 @@ import (
 	"log/slog"
 	"net/http"
 	"net/mail"
+	"slices"
 	"strings"
 	"time"
 
@@ -67,6 +68,10 @@ type Service struct {
 	// empty client id is treated as not configured.
 	Providers map[string]Provider
 	HTTP      *http.Client
+	// InviteOnly refuses to create an account, however the person signs in, unless their address has a live workspace
+	// invitation or is one of OperatorEmails.
+	InviteOnly     bool
+	OperatorEmails []string
 
 	oidcMu        sync.Mutex
 	oidcProviders map[string]*oidc.Provider // discovered once per provider name
@@ -77,6 +82,14 @@ func (s *Service) now() time.Time {
 		return s.Now()
 	}
 	return time.Now()
+}
+
+// mayEnter reports whether an address may sign in: it has an account already, or may get one.
+func (s *Service) mayEnter(ctx context.Context, q *authdb.Queries, email string) (bool, error) {
+	if !s.InviteOnly || slices.ContainsFunc(s.OperatorEmails, func(e string) bool { return strings.EqualFold(e, email) }) {
+		return true, nil
+	}
+	return q.HasAccountOrInvitation(ctx, email)
 }
 
 func hash(token string) []byte {
@@ -135,7 +148,24 @@ func (s *Service) RequestMagicLink(ctx context.Context, rawEmail string) error {
 	}); err != nil {
 		return err
 	}
-	return s.Mailer.SendMagicLink(ctx, email, s.BaseURL+"/auth/magic-link/"+token)
+	link := s.BaseURL + "/auth/magic-link/" + token
+	if !s.InviteOnly {
+		return s.Mailer.SendMagicLink(ctx, email, link)
+	}
+	// Up to here everyone is treated alike. The mail goes out in the background, so that neither the time the answer takes
+	// nor a failing mail server tells which addresses may enter.
+	ok, err := s.mayEnter(ctx, q, email)
+	if err != nil || !ok {
+		return err
+	}
+	go func() {
+		ctx, cancel := context.WithTimeout(context.WithoutCancel(ctx), time.Minute)
+		defer cancel()
+		if err := s.Mailer.SendMagicLink(ctx, email, link); err != nil {
+			slog.Error("sign-in link not sent", "error", err)
+		}
+	}()
+	return nil
 }
 
 // ErrInvalidLink is returned for an unknown, used or expired link.
@@ -162,6 +192,11 @@ func (s *Service) ConsumeMagicLink(ctx context.Context, token, userAgent string)
 		}
 		if err != nil {
 			return err
+		}
+		if ok, err := s.mayEnter(ctx, q, email); err != nil {
+			return err
+		} else if !ok { // the invitation ended after the link was sent
+			return ErrInvalidLink
 		}
 		u, err := q.UpsertUserByEmail(ctx, authdb.UpsertUserByEmailParams{ID: uuid.New(), Email: email})
 		if err != nil {

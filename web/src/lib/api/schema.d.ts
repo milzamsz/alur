@@ -86,7 +86,7 @@ export interface paths {
         put?: never;
         /**
          * E-mail a one-time sign-in link
-         * @description Always answers 202, whether or not the address has an account, so it cannot be used to find accounts.
+         * @description Always answers 202, whether or not the address has an account or may make one, so it cannot be used to find accounts.
          */
         post: operations["requestMagicLink"];
         delete?: never;
@@ -6778,6 +6778,8 @@ export interface operations {
                 content: {
                     "application/json": {
                         items: ("google" | "github")[];
+                        /** @description True when only invited people can make an account. */
+                        invite_only: boolean;
                     };
                 };
             };

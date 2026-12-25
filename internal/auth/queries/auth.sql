@@ -64,3 +64,7 @@ RETURNING user_id, provider, subject, issuer, email;
 -- name: InsertNewUser :one
 -- Creates the person only if nobody has this address yet: an address that exists is never taken over.
 INSERT INTO users (id, email) VALUES ($1, $2) ON CONFLICT (email) DO NOTHING RETURNING id;
+
+-- name: HasAccountOrInvitation :one
+SELECT (EXISTS (SELECT 1 FROM users u WHERE u.email = $1)
+  OR EXISTS (SELECT 1 FROM workspace_invitations i WHERE i.email = $1 AND i.accepted_at IS NULL AND i.revoked_at IS NULL AND i.expires_at > now()))::boolean AS allowed;

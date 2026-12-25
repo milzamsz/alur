@@ -170,7 +170,7 @@ func serve(ctx context.Context, cfg config.Config, pool *pgxpool.Pool, bus *outb
 		p.MFAClaim = cfg.OIDCMFAClaim
 		providers[cfg.OIDCName] = p
 	}
-	authSvc := &auth.Service{Pool: pool, Mailer: mailer, BaseURL: cfg.BaseURL, SessionTTL: cfg.SessionTTL, Providers: providers}
+	authSvc := &auth.Service{Pool: pool, Mailer: mailer, BaseURL: cfg.BaseURL, SessionTTL: cfg.SessionTTL, Providers: providers, InviteOnly: cfg.InviteOnly, OperatorEmails: cfg.OperatorEmails}
 	srv := &http.Server{Addr: cfg.Addr, Handler: server.New(cfg, pool, authSvc, mailer, bus, webFS(), log, reg, server.WithContext(ctx)), ReadHeaderTimeout: 10 * time.Second}
 	go func() {
 		<-ctx.Done()
